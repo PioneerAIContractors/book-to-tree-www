@@ -3,7 +3,7 @@
 > **Public copy (24 December 2026).** The workbench plan as it stands, cleaned for this public repo: the customer
 > and their book are not named, the people in its example tests are the made-up ones the built tests use, and
 > folder paths, storage and server names are placeholders (`<app checkout>`, `<customer bucket>`). The design specs
-> it cites are not in this repo. Release 1 is built on PR #2, and "As built" below says what changed on the way.
+> it cites are in `docs/specs/`, renamed the same way (a few names differ from this plan's). Release 1 is built on PR #2, and "As built" below says what changed on the way.
 > Upload, payment and emails join the workbench at the four places in **"Where the site plan meets this one"**,
 > near the end.
 

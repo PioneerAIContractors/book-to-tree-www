@@ -3,7 +3,7 @@
 > **Public copy (24 December 2026).** The plan for the workbench's next release, More tools, written on
 > 24 December and not started: it starts after Release 1 (PR #2) has merged. The first customer and the real
 > books are not named, the people in its example tests are made up, and local folder paths are placeholders. The
-> design specs it cites are not in this repo. The Release 1 plan it builds on is `docs/workbench-plan.md`.
+> design specs it cites are in `docs/specs/`, renamed the same way. The Release 1 plan it builds on is `docs/workbench-plan.md`.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:executing-plans, in this session. No subagents: the
 > user's standing rule is no Agent calls unless they ask for them. Steps use checkbox (`- [ ]`) syntax for tracking.
@@ -31,7 +31,8 @@ kept per book in the browser. It changes the tabs and the buttons, never the dat
 **Tech Stack:** as Release 1: Python 3.13 in the pinned pipeline's environment (FastAPI, pytest, ruff); React 18,
 react-router 7, Vite 6, vitest, TypeScript 5, Node 22. Nothing is added.
 
-**Spec:** the full-tools design spec (23 December 2026), which is not in this repo. Its eight screens, its six rules
+**Spec:** `specs/2026-12-22-book2tree-workbench-design-full-tools.html` (in `docs/specs/`), the full-tools version of
+23 December 2026. Its eight screens, its six rules
 and its words table win. The detailed spec (`…-design-detailed.html`) stays the reference for what each check looks
 for ("Everything on the list, and where it comes from"). The Release 1 plan
 (`docs/workbench-plan.md`) is the base: its decisions D1 to D38 hold unless this plan changes one
