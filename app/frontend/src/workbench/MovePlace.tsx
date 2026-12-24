@@ -92,7 +92,7 @@ export default function MovePlace({ uid, person, place, others, onDone, onCancel
               <PeopleResults rows={rows} picked={pickedId ?? ""}
                 onPick={(id) => setPicked({ id, name: rows.find((r) => r.id === id)?.name ?? "" })} />
             ) : (
-              <NoMatch q={found.q} failed={found.failed} />
+              <NoMatch q={found.q} failed={found.failed} onlyThem={found.rows.length > 0} />
             ))}
             {others > 0 && (
               <button type="button" className={`cw-new-person${pickedId === "" ? " cw-picked" : ""}`}

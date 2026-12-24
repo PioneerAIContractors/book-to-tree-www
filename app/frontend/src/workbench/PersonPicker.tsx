@@ -25,7 +25,7 @@ export default function PersonPicker({ uid, title, onPick, exclude }: Props) {
       {found && (rows.length ? (
         <div className="cw-pick-list"><PeopleResults rows={rows} onPick={onPick} /></div>
       ) : (
-        <NoMatch q={found.q} failed={found.failed} />
+        <NoMatch q={found.q} failed={found.failed} onlyThem={found.rows.length > 0} />
       ))}
     </div>
   );

@@ -26,6 +26,8 @@ export const NOT_REACHED = "We could not reach your book just now. Please try ag
 export const peopleCalled = (n: number, name: string) => `${n} people called ${name}`;
 export const pageOf = (label: string) => `page ${label}`;
 export const noMatch = (q: string) => `No one in your book matches \u201c${q}\u201d.`;
+/** When the only match is the person the list leaves out. */
+export const noOtherMatch = (q: string) => `No one else in your book matches \u201c${q}\u201d.`;
 
 // ── My tree: your family tree is ready ──
 export const TREE_READY = "Your family tree is ready";

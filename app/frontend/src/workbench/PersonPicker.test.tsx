@@ -20,4 +20,11 @@ describe("PersonPicker", () => {
     fireEvent.click(screen.getByText("born 1840 \u00b7 child of Oscar Fenwick"));
     expect(onPick).toHaveBeenCalledWith("G2");
   });
+
+  it("says no one else matches when the one left out was the only match", async () => {
+    vi.spyOn(api, "search").mockResolvedValue({ total: 1, people: ROWS.slice(0, 1), build: BUILT });
+    render(<PersonPicker uid={UID} title="Who is Eliza's father?" onPick={vi.fn()} exclude="G1" />);
+    fireEvent.change(screen.getByRole("searchbox", { name: "Who is Eliza's father?" }), { target: { value: "Oscar" } });
+    expect(await screen.findByText("No one else in your book matches \u201cOscar\u201d.")).toBeInTheDocument();
+  });
 });

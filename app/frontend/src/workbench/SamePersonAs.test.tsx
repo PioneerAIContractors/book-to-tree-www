@@ -31,6 +31,14 @@ describe("SamePersonAs", () => {
     expect(change).not.toHaveBeenCalled();
   });
 
+  it("when the only match is the person, says no one else matches", async () => {
+    personApi();
+    vi.spyOn(api, "search").mockResolvedValue({ total: 1, people: ROWS.filter((r) => r.id === "G1"), build: BUILT });
+    renderApp(`/books/${UID}/people/G1`);
+    fireEvent.click(await screen.findByRole("button", { name: "Same person as\u2026" }));
+    expect(await screen.findByText("No one else in your book matches \u201cOscar\u201d.")).toBeInTheDocument();
+  });
+
   it("a failed search says so, never that no one matches", async () => {
     personApi();
     vi.spyOn(api, "search").mockRejectedValue(new Error("network"));

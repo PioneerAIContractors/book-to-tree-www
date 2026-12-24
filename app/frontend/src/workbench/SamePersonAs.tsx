@@ -21,6 +21,7 @@ export default function SamePersonAs({ uid, person, onClose }: Props) {
   const [q, setQ] = useState(person.first);
   const [rows, setRows] = useState<PersonRow[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [onlyThem, setOnlyThem] = useState(false);
   const [picked, setPicked] = useState("");
   const title = whoElse(person.first);
 
@@ -32,6 +33,7 @@ export default function SamePersonAs({ uid, person, onClose }: Props) {
           if (!live) return;
           setFailed(false);
           setRows(r.people.filter((x) => x.id !== person.id));
+          setOnlyThem(r.people.length > 0);
         },
         () => {
           if (!live) return;
@@ -55,7 +57,7 @@ export default function SamePersonAs({ uid, person, onClose }: Props) {
         {rows && (rows.length ? (
           <PeopleResults rows={rows} onPick={setPicked} exclude={person.id} picked={picked} />
         ) : (
-          <NoMatch q={q.trim()} failed={false} />
+          <NoMatch q={q.trim()} failed={false} onlyThem={onlyThem} />
         ))}
       </div>
       <p>{PICK_ONE}</p>

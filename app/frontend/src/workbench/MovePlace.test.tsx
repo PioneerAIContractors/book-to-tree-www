@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/ApiError";
-import { UID } from "../test/fixtures";
+import { BUILT, ROWS, UID } from "../test/fixtures";
 import { expectOwnerWords } from "../test/ownerWords";
 import { place } from "../test/people";
 import { HOLLIS_LINE, ENTRIES, J244, quoteText, togetherApi } from "../test/together";
@@ -96,6 +96,17 @@ describe("MovePlace", () => {
     expect(onDone).not.toHaveBeenCalled();
     fireEvent.click(within(screen.getByRole("group")).getByRole("button", { name: "Cancel" }));
     expect(onCancel).toHaveBeenCalled();
+  });
+
+  it("when the only match is the person, says no one else matches", async () => {
+    const { search } = togetherApi();
+    const self = { ...ROWS[0], id: ENTRIES.JASPER.person.id, name: "Jasper Reed Hollis" };
+    search.mockResolvedValue({ total: 1, people: [self], build: BUILT });
+    const { container } = open();
+    expect(await screen.findByText("No one else in your book matches \u201cJasper Reed Hollis\u201d."))
+      .toBeInTheDocument();
+    expect(names()).toEqual([]);
+    expectOwnerWords(container);
   });
 
   it("a failed search says so, never that no one matches", async () => {
