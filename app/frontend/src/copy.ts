@@ -143,6 +143,31 @@ export const WOMAN = "Woman";
 export const NOT_KNOWN = "Not known";
 export const whoIs = (first: string, noun: string) => `Who is ${first}'s ${noun}?`;
 
+// ── My changes ──
+export const EVERY_CHANGE = "Every change to your tree";
+export const UNDO_ANY = "Undo any of them, in any order.";
+export const UNDO_ONE = "Undo";
+export const undoneAt = (time: string) => `Undone at ${time}`;
+export const COULD_NOT_MAKE = "This change could not be made.";
+export const NO_CHANGES_YET = "You have not changed anything yet.";
+export const CHANGES_FOOT = "The Undo button at the top of every screen takes back the last change. "
+  + "This list is for anything older.";
+
+// ── Download ──
+export const DOWNLOAD_TITLE = "Download your family tree";
+export const DOWNLOAD_SUB = "One file with everyone in your book. It opens in Ancestry, MyHeritage, RootsMagic and "
+  + "most family tree programs.";
+export const DOWNLOAD_BUTTON = "Download my family tree";
+export const DOWNLOAD_UNDER = "A .ged file. Your changes are in it, and you can download again any time.";
+export const TIP = "Tip:";
+export const TIP_TEXT = "open it in a new, empty tree first. Look it over before you add it to a tree you already keep.";
+export const GOOD_TO_KNOW = "Good to know";
+export const MAY_STILL_BE = "Our team checked your tree, but a few mistakes may still be there:";
+export const MISTAKES = ["Someone may show up twice.", "A child may be missing their parents where a page turned.",
+  "Someone the book only mentions may be in the tree."];
+export const FOUND_ONE = "Found one? Open the person and fix it, or";
+export const TELL_US_LINK = "tell us";
+
 // ── Undo ──
 export const UNDO = "\u21b6 Undo";
 export const undoThis = (label: string) => `Undo: ${label}`;
