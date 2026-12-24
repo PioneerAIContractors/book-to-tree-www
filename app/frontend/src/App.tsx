@@ -1,0 +1,40 @@
+import { lazy, Suspense } from "react";
+import { Navigate, Route, Routes, useParams } from "react-router-dom";
+import { LOADING, NOT_REACHED, OPEN_FROM_LINK, OPENING } from "./copy";
+import Notice from "./Notice";
+import { useCustomerSession } from "./session";
+import WorkbenchLayout from "./workbench/WorkbenchLayout";
+
+/* Every screen is lazy, at module scope: react-router v7 runs each navigation in a transition, and a lazy() made
+   inside a component would suspend a transition that never ends. App.routes.test.ts holds the line. */
+const Open = lazy(() => import("./screens/Open"));
+
+function BookGate() {
+  const { state } = useCustomerSession();
+  const { uid } = useParams();
+  if (state.status === "loading") return <Notice text={OPENING} />;
+  if (state.status === "failed") return <Notice text={NOT_REACHED} />;
+  if (state.status === "closed") return <Notice text={OPEN_FROM_LINK} />;
+  if (uid !== state.uid) return <Navigate to={`/books/${state.uid}`} replace />;
+  return <WorkbenchLayout />;
+}
+
+function FrontDoor() {
+  const { state } = useCustomerSession();
+  if (state.status === "open") return <Navigate to={`/books/${state.uid}`} replace />;
+  return <BookGate />;
+}
+
+export default function App() {
+  return (
+    <Suspense fallback={<Notice text={LOADING} />}>
+      <Routes>
+        <Route path="/open" element={<Open />} />
+        <Route path="/books/:uid" element={<BookGate />}>
+          <Route path="*" element={null} />
+        </Route>
+        <Route path="*" element={<FrontDoor />} />
+      </Routes>
+    </Suspense>
+  );
+}

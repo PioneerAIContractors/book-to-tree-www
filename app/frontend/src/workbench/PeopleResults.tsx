@@ -1,0 +1,46 @@
+/* A list of people: rows with one name sit together, under "{n} people called {name}" when there are two or
+   more. Each row shows the name, its line, and the page it is first on. */
+import { pageOf, peopleCalled } from "../copy";
+import type { PersonRow } from "../types";
+
+interface Props {
+  rows: PersonRow[];
+  onPick(id: string): void;
+  exclude?: string;
+}
+
+export function groupRows(rows: PersonRow[]): PersonRow[][] {
+  const groups: PersonRow[][] = [];
+  for (const r of rows) {
+    const last = groups[groups.length - 1];
+    if (last && last[0].group === r.group) last.push(r);
+    else groups.push([r]);
+  }
+  return groups;
+}
+
+export default function PeopleResults({ rows, onPick, exclude }: Props) {
+  const groups = groupRows(exclude ? rows.filter((r) => r.id !== exclude) : rows);
+  return (
+    <ul className="cw-people">
+      {groups.map((g) => (
+        <li key={g[0].id} className="cw-people-group">
+          {g.length > 1 && <p className="cw-people-head">{peopleCalled(g.length, g[0].name)}</p>}
+          <ul>
+            {g.map((r) => (
+              <li key={r.id}>
+                <button type="button" className="cw-person-row" onClick={() => onPick(r.id)}>
+                  <span className="cw-person-text">
+                    <span className="cw-person-name">{r.name}</span>
+                    <span className="cw-person-line">{r.line}</span>
+                  </span>
+                  <span className="cw-person-page">{pageOf(r.page)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  );
+}
