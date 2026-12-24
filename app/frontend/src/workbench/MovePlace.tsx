@@ -1,7 +1,7 @@
 /* Move… on a place (screen 8), opened under its card's row: the person the place goes to, found anywhere in the
    book, or a new person of its own. The entry of its own on the page comes first and is picked; on the right, the
    line the book gives the person picked; under the buttons, what happens. */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ApiError } from "@/ApiError";
 import { api } from "../api";
 import {
@@ -14,6 +14,7 @@ import NoMatch from "./NoMatch";
 import PeopleResults from "./PeopleResults";
 import Quote from "./Quote";
 import { useSearch } from "./useSearch";
+import { useSending } from "./useSending";
 
 interface Props {
   uid: string;
@@ -39,7 +40,7 @@ export default function MovePlace({ uid, person, place, others, onDone, onCancel
   const [picked, setPicked] = useState<Pick | null>(own ? { id: own.id, name: own.name } : null);
   const [quote, setQuote] = useState<{ id: string; quote: QuoteData | null } | null>(null);
   const [problem, setProblem] = useState("");
-  const sending = useRef(false);
+  const { sending, claim, release } = useSending();
   const found = useSearch(uid, q);
   const title = moveTheOne(person.first, place.label);
   const pickedId = picked?.id;
@@ -65,16 +66,15 @@ export default function MovePlace({ uid, person, place, others, onDone, onCancel
   const tail = others >= 2 ? othersStay(inWords(others)) : others === 1 ? keepsTheOther(person.first) : YOU_CAN_UNDO;
 
   const move = () => {
-    if (!picked || sending.current) return;
-    sending.current = true;
+    if (!picked || !claim()) return;
     setProblem("");
     api.change(uid, "move_entry", { person: person.id, entries: [place.entry], to: picked.id }).then(
       () => {
-        sending.current = false;
+        release();
         onDone();
       },
       (e) => {
-        sending.current = false;
+        release();
         setProblem(e instanceof ApiError ? e.message : SOMETHING_WRONG);
       },
     );
@@ -112,7 +112,7 @@ export default function MovePlace({ uid, person, place, others, onDone, onCancel
               <Quote quote={shown} />
             </>
           )}
-          <div className="cw-dialog-actions">
+          <div className="cw-dialog-actions" aria-busy={sending}>
             <button type="button" className="cw-button cw-button-yes" disabled={!picked} onClick={move}>{MOVE_HERE}</button>
             <button type="button" className="cw-button cw-button-quiet" onClick={onCancel}>{CANCEL}</button>
           </div>

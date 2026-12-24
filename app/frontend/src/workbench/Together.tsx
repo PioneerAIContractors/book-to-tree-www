@@ -22,6 +22,7 @@ import PeopleResults from "./PeopleResults";
 import PlaceCard from "./PlaceCard";
 import { TABLET, useMedia } from "./useMedia";
 import { useSearch } from "./useSearch";
+import { useSending } from "./useSending";
 
 interface Row {
   id: string;
@@ -54,7 +55,7 @@ export default function Together() {
   const [q, setQ] = useState("");
   const [seenPid, setSeenPid] = useState(pid);
   const fetching = useRef(false);
-  const sending = useRef(false);
+  const { sending, claim, release } = useSending();
   const found = useSearch(uid, q);
   const oneToARow = useMedia(TABLET);
   // The list scrolls in its own box, so Previous and Next stay in sight; a line says when people are hidden below.
@@ -161,15 +162,14 @@ export default function Together() {
   const shown = entries && entries.person.id === pid ? entries : null;
 
   const apart = () => {
-    if (!shown || sending.current) return;
-    sending.current = true;
+    if (!shown || !claim()) return;
     api.change(uid, "split", { person: shown.person.id, apart: shown.places.slice(1).map((p) => p.entry) }).then(
       () => {
-        sending.current = false;
+        release();
         changed();
       },
       (e) => {
-        sending.current = false;
+        release();
         setAskApart(false);
         setChangeProblem(e instanceof ApiError ? e.message : SOMETHING_WRONG);
       },
@@ -266,7 +266,7 @@ export default function Together() {
               {askApart && (
                 <Dialog title={ALL_DIFFERENT} onClose={() => setAskApart(false)}>
                   <p>{makeEachOwn(inWords(n))}</p>
-                  <div className="cw-dialog-actions">
+                  <div className="cw-dialog-actions" aria-busy={sending}>
                     <button type="button" className="cw-button" onClick={apart}>{YES_ALL_DIFFERENT}</button>
                     <button type="button" className="cw-button cw-button-quiet" onClick={() => setAskApart(false)}>
                       {CANCEL}

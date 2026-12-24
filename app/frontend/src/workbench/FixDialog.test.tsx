@@ -28,6 +28,25 @@ describe("FixDialog", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
+  it("while Save is on its way its row is busy and a second tap sends nothing, until it fails", async () => {
+    const { change } = personApi();
+    let fail: (e: Error) => void = () => {};
+    change.mockImplementation(() => new Promise((_, reject) => { fail = reject; }));
+    renderApp(`/books/${UID}/people/G1`);
+    fireEvent.click(await screen.findByRole("button", { name: "Fix a spelling or date" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Died" }), { target: { value: "1871" } });
+    const save = screen.getByRole("button", { name: "Save" });
+    const row = save.parentElement!;
+    expect(row).toHaveAttribute("aria-busy", "false");
+    fireEvent.click(save);
+    fireEvent.click(save);
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(row).toHaveAttribute("aria-busy", "true");
+    fail(new Error("offline"));
+    expect(await screen.findByText("Something went wrong. Please try again.")).toBeInTheDocument();
+    expect(row).toHaveAttribute("aria-busy", "false");
+  });
+
   it("the book's line follows the box being fixed", async () => {
     const died = { kind: "died", date: "1870", place: "Ohio", spouse: "", page: { scan: "050", label: "50" },
       quote: { scan: "050", label: "50", text: "He died in 1870 at his home in Ohio.", marks: ["1870", "Ohio"],

@@ -387,6 +387,8 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 .cw-dialog h2 { font-size: 22px; line-height: 1.2; }
 .cw-dialog p { color: var(--soft); font-size: 15.5px; line-height: 1.5; }
 .cw-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+/* A row whose send is on its way: its buttons dim after a moment, so a quick save does not flicker. */
+[aria-busy="true"] > .cw-button { opacity: 0.55; cursor: progress; transition: opacity 0.15s 0.25s; }
 .cw-input { width: 100%; border: 1.5px solid var(--rule); border-radius: 10px; padding: 7px 11px; background: #fff; color: var(--ink); font-size: 16px; }
 .cw-input:focus { border-color: var(--terra); outline: 0; box-shadow: 0 0 0 3px var(--terra-wash); }
 .cw-form { display: flex; flex-direction: column; gap: 10px; }

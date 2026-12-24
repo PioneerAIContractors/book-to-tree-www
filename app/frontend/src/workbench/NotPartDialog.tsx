@@ -1,12 +1,13 @@
 /* Not part of the family: leave someone the book only mentions out of the tree and the download. They stay in
    the book, and it can be undone. */
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ApiError } from "@/ApiError";
 import { api } from "../api";
 import { keepThem, leaveOut, leaveTitle, NOT_PART_BUTTON, onlyMentions, pronouns, SOMETHING_WRONG } from "../copy";
 import type { Person } from "../types";
 import Dialog from "./Dialog";
 import Quote from "./Quote";
+import { useSending } from "./useSending";
 
 interface Props {
   uid: string;
@@ -18,18 +19,17 @@ interface Props {
 export default function NotPartDialog({ uid, person, onDone, onClose }: Props) {
   const p = pronouns(person.sex);
   const [problem, setProblem] = useState("");
-  const busy = useRef(false);
+  const { sending, claim, release } = useSending();
 
   const leave = () => {
-    if (busy.current) return;
-    busy.current = true;
+    if (!claim()) return;
     api.change(uid, "leave_out", { people: [person.id] }).then(
       () => {
-        busy.current = false;
+        release();
         onDone();
       },
       (e) => {
-        busy.current = false;
+        release();
         setProblem(e instanceof ApiError ? e.message : SOMETHING_WRONG);
       },
     );
@@ -40,7 +40,7 @@ export default function NotPartDialog({ uid, person, onDone, onClose }: Props) {
       {person.quote && <Quote quote={person.quote} />}
       <p>{onlyMentions(person.quote?.label ?? "", p.him, p.He, p.stays)}</p>
       {problem && <p className="cw-problem" role="alert">{problem}</p>}
-      <div className="cw-dialog-actions">
+      <div className="cw-dialog-actions" aria-busy={sending}>
         <button type="button" className="cw-button" onClick={leave}>{leaveOut(p.him)}</button>
         <button type="button" className="cw-button cw-button-quiet" onClick={onClose}>{keepThem(p.him)}</button>
       </div>

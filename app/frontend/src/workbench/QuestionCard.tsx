@@ -1,12 +1,13 @@
 /* One quick question (spec screen 5): the question, why we ask, the pages side by side, and big answers. Y is the
    first answer, N the second, S skip. "Not sure, skip" sends nothing (D17). */
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ApiError } from "@/ApiError";
 import { api } from "../api";
 import { pageHead, SOMETHING_WRONG } from "../copy";
 import type { Item } from "../types";
 import { useKeys } from "./keys";
 import Quote from "./Quote";
+import { useSending } from "./useSending";
 
 const SKIP = "skip";
 
@@ -31,23 +32,22 @@ export function changeFor(item: Item, answer: string): { kind: string; params: R
 
 export default function QuestionCard({ uid, item, onAnswered, onSkip }: Props) {
   const [problem, setProblem] = useState("");
-  const busy = useRef(false);
+  const { sending, claim, release } = useSending();
   const real = item.answers.filter((x) => x.key !== SKIP);
   const skip = item.answers.find((x) => x.key === SKIP);
 
   const answer = (key: string) => {
     if (key === SKIP) return onSkip();
     const c = changeFor(item, key);
-    if (!c || busy.current) return undefined;
-    busy.current = true;
+    if (!c || !claim()) return undefined;
     setProblem("");
     api.change(uid, c.kind, c.params, item.key || undefined).then(
       () => {
-        busy.current = false;
+        release();
         onAnswered();
       },
       (e) => {
-        busy.current = false;
+        release();
         setProblem(e instanceof ApiError ? e.message : SOMETHING_WRONG);
       },
     );
@@ -70,7 +70,7 @@ export default function QuestionCard({ uid, item, onAnswered, onSkip }: Props) {
           </div>
         ))}
       </div>
-      <div className="cw-answers">
+      <div className="cw-answers" aria-busy={sending}>
         {real.map((x, i) => (
           <button key={x.key} type="button" className={`cw-button cw-big ${i ? "cw-button-quiet" : "cw-button-yes"}`}
             onClick={() => answer(x.key)}>

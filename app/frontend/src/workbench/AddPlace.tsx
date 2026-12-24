@@ -1,12 +1,13 @@
 /* + Add a place (screen 8): a place from anywhere in the book, moved into this person. Each place shows its line,
    its page, and who it is now part of when that person has other places. The person's own places are left out. */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ApiError } from "@/ApiError";
 import { api } from "../api";
 import { addPlaceHead, CANCEL, moveInto, NO_PLACE_MATCHES, nowPartOf, pageOf, SOMETHING_WRONG } from "../copy";
 import type { PersonBrief, Place } from "../types";
 import { FIND_WAIT_MS } from "./FindBox";
 import Quote from "./Quote";
+import { useSending } from "./useSending";
 
 interface Props {
   uid: string;
@@ -21,7 +22,7 @@ export default function AddPlace({ uid, person, onDone, onCancel }: Props) {
   const [failed, setFailed] = useState(false);
   const [picked, setPicked] = useState<Place | null>(null);
   const [problem, setProblem] = useState("");
-  const sending = useRef(false);
+  const { sending, claim, release } = useSending();
   const title = addPlaceHead(person.first);
   const needle = q.trim();
 
@@ -53,16 +54,15 @@ export default function AddPlace({ uid, person, onDone, onCancel }: Props) {
   }, [uid, needle, person.id]);
 
   const add = () => {
-    if (!picked || sending.current) return;
-    sending.current = true;
+    if (!picked || !claim()) return;
     setProblem("");
     api.change(uid, "move_entry", { person: picked.person, entries: [picked.entry], to: person.id }).then(
       () => {
-        sending.current = false;
+        release();
         onDone();
       },
       (e) => {
-        sending.current = false;
+        release();
         setProblem(e instanceof ApiError ? e.message : SOMETHING_WRONG);
       },
     );
@@ -91,7 +91,7 @@ export default function AddPlace({ uid, person, onDone, onCancel }: Props) {
       )}
       {needle && failed && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
       {needle && found && !found.length && <p className="cw-none">{NO_PLACE_MATCHES}</p>}
-      <div className="cw-dialog-actions">
+      <div className="cw-dialog-actions" aria-busy={sending}>
         <button type="button" className="cw-button" disabled={!picked} onClick={add}>{moveInto(person.first)}</button>
         <button type="button" className="cw-button cw-button-quiet" onClick={onCancel}>{CANCEL}</button>
       </div>
