@@ -4,3 +4,6 @@ exclude:
   - README.md
   - DESIGN.md
   - CLAUDE.md
+  # The workbench app and its local plan: the app is served from app.book2tree.com, never from this site.
+  - app/
+  - book2tree-workbench-plan/

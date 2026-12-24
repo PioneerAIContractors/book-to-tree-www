@@ -1,2 +1,17 @@
 .DS_Store
 .gstack/
+
+# The workbench app (app/README.md): the pinned pipeline, the box's settings and local data, built files.
+app/pipeline/
+app/backend/.env
+app/backend/data-dev/
+app/frontend/node_modules/
+app/frontend/dist/
+app/frontend/dist.new/
+app/frontend/dist.prev/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# The workbench plan and specs: working notes kept beside the checkout, never published.
+book2tree-workbench-plan/

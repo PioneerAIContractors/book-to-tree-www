@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs the pinned pipeline's Python, where the app is installed (app/scripts/get_pipeline.sh).
+exec "$(dirname "$0")/pipeline/backend/.venv/bin/python" "$@"

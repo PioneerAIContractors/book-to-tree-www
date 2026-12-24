@@ -1,0 +1,25 @@
+[project]
+name = "book2tree-app"
+version = "0.1.0"
+description = "The book2tree workbench: an owner's reviewed family tree, to check, fix and download."
+requires-python = ">=3.13"
+# Installed with --no-deps into the pinned pipeline's own environment (app/scripts/get_pipeline.sh),
+# which already holds the pipeline and every library it needs. The app adds none.
+dependencies = ["book-to-tree"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/book2tree_app"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "BLE001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
