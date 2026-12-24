@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>book2tree workbench spec</title>
+<meta name="claude:search" content="Design spec for the book2tree workbench: the review console's tools given to the person who uploaded a family history book, so they can find and fix what the pipeline got wrong. It covers the toolset (to check and Next, pages, delete a family, maybe the same person, two people in one, families, people and search, a person, changes), the tree view on Lewis's book, his audit, the principles, every check, how edits are kept and the build order, with fourteen mocked screens. A long document page in cream, sage and terracotta with screen mock-ups drawn in HTML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600,100&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single reading column for the argument, with full-width "screens"
+   breaking out of it. The palette and type are book2tree.com's own, so the mock-ups
+   read as the product. One theme by choice: the product has one. */
+:root {
+  color-scheme: light;
+  --cream: #faf5ea;
+  --cream-2: #f4eddf;
+  --card: #fffdf8;
+  --sage-wash: #eef2e6;
+  --sage-pale: #e1e9d6;
+  --sage: #8fa984;
+  --sage-ink: #46603f;
+  --terra: #a5482a;
+  --terra-dark: #8c3b21;
+  --terra-wash: #f8ebe2;
+  --highlight: #d3e3a6;
+  --ink: #2b2620;
+  --soft: #4e463c;
+  --faint: #7a6f61;
+  --rule: #e6ddcc;
+  --amber: #b97a12;
+  --amber-wash: #fbf1d9;
+  --shadow: 0 1px 2px rgba(59,45,30,.06), 0 12px 30px -10px rgba(59,45,30,.18);
+  --shadow-sm: 0 1px 2px rgba(59,45,30,.07), 0 6px 16px -8px rgba(59,45,30,.16);
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 var(--sans); }
+a { color: var(--terra-dark); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: -.01em; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); margin-bottom: 14px; }
+h3 { font-size: 1.25rem; margin: 28px 0 8px; }
+h4 { font-size: 1.02rem; margin: 0 0 4px; }
+p { margin: 0 0 14px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.prose { max-width: 70ch; }
+.small { font-size: .88rem; color: var(--soft); }
+.num { font-variant-numeric: tabular-nums; }
+mark { background: var(--highlight); color: inherit; padding: 0 .15em; border-radius: 3px; }
+
+/* header */
+.top { padding: 44px 0 26px; }
+.eyebrow { font-weight: 700; font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; color: var(--sage-ink); margin-bottom: 12px; }
+.lede { font-size: 1.2rem; color: var(--soft); max-width: 62ch; margin-top: 16px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: .9rem; color: var(--soft); }
+.meta b { color: var(--ink); }
+nav.toc { position: sticky; top: 0; z-index: 5; background: rgba(250,245,234,.94); backdrop-filter: blur(6px); border-block: 1px solid var(--rule); }
+nav.toc .wrap { display: flex; gap: 4px 18px; flex-wrap: wrap; padding-block: 9px; font-size: .88rem; }
+nav.toc a { color: var(--soft); text-decoration: none; font-weight: 700; }
+nav.toc a:hover { color: var(--terra-dark); text-decoration: underline; }
+section { padding: 46px 0 8px; scroll-margin-top: 48px; }
+section > .wrap > .n { font: 700 .8rem/1 var(--sans); letter-spacing: .09em; color: var(--terra); margin-bottom: 8px; }
+
+/* summary box */
+.brief { background: var(--card); border-radius: 22px; box-shadow: var(--shadow-sm); padding: 24px 28px; margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 30px; }
+.brief p { margin: 0; font-size: .97rem; color: var(--soft); }
+.brief h4 { color: var(--sage-ink); }
+
+/* before/after */
+.shape { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 20px 0 6px; }
+.shape .c { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 16px 18px; }
+.shape .lab { font-weight: 700; font-size: .92rem; }
+.bar { height: 14px; border-radius: 7px; background: var(--terra); margin: 8px 0 3px; min-width: 3px; }
+.bar.after { background: var(--sage); }
+.shape .v { font-size: .88rem; color: var(--soft); display: flex; justify-content: space-between; }
+
+/* tables */
+.tw { overflow-x: auto; margin: 16px 0 10px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--rule); }
+th { font: 700 .76rem/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--sage-ink); background: var(--sage-wash); }
+tr:last-child td { border-bottom: 0; }
+td b { font-weight: 700; }
+.tag { display: inline-block; font: 700 .72rem/1 var(--sans); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.new { background: var(--terra-wash); color: var(--terra-dark); }
+.tag.has { background: var(--sage-pale); color: var(--sage-ink); }
+.tag.part { background: var(--amber-wash); color: #7a4f06; }
+
+/* principles */
+.pr { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 18px; counter-reset: p; }
+.pr > div { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 18px 20px 14px; }
+.pr h4::before { counter-increment: p; content: counter(p) ". "; color: var(--terra); }
+.pr p { font-size: .94rem; color: var(--soft); margin: 0 0 6px; }
+
+/* journey */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0; counter-reset: s; }
+.steps > div { background: var(--sage-wash); border-radius: 18px; padding: 16px; position: relative; }
+.steps > div::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--sage); color: #fff; font: 700 .9rem var(--sans); margin-bottom: 8px; }
+.steps > div.new { background: var(--terra-wash); }
+.steps > div.new::before { background: var(--terra); }
+.steps p { font-size: .88rem; color: var(--soft); margin: 0; }
+
+/* ---------- screen mock-ups ---------- */
+.screen { margin: 26px 0 10px; }
+.screen > .cap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.screen > .cap .k { font: 700 .78rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--terra); }
+.scroll { overflow-x: auto; padding: 4px 4px 22px; margin: 0 -4px; }
+.frame { min-width: 1040px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); border: 1px solid var(--rule); overflow: hidden; font-size: 14.5px; line-height: 1.45; }
+.chrome { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--cream-2); border-bottom: 1px solid var(--rule); }
+.chrome i { width: 10px; height: 10px; border-radius: 50%; background: #d9cdb8; display: block; }
+.chrome .url { margin-left: 10px; flex: 1; background: var(--card); border-radius: 8px; padding: 3px 12px; font: 12px var(--mono); color: var(--faint); }
+.app { display: flex; align-items: center; gap: 18px; padding: 10px 18px; border-bottom: 1px solid var(--rule); }
+.wm { font: 600 1.25rem var(--serif); white-space: nowrap; }
+.wm span { color: var(--terra); }
+.bk { font-weight: 700; white-space: nowrap; }
+.bk small { font-weight: 400; color: var(--faint); margin-left: 6px; }
+.tabs { display: flex; gap: 4px; margin-left: auto; }
+.tabs span { padding: 6px 12px; border-radius: 999px; color: var(--soft); font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.tabs span.on { background: var(--ink); color: #fff; }
+.tabs span em { font-style: normal; background: var(--terra); color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 11.5px; margin-left: 5px; }
+.btn { display: inline-block; border-radius: 12px; padding: 9px 14px; font: 700 13.5px var(--sans); border: 1.5px solid var(--rule); background: var(--card); color: var(--ink); white-space: nowrap; }
+.btn.pri { background: var(--terra); border-color: var(--terra); color: #fff; }
+.btn.sage { background: var(--sage-ink); border-color: var(--sage-ink); color: #fff; }
+.btn kbd { font: 700 11px var(--mono); background: rgba(255,255,255,.25); border-radius: 4px; padding: 1px 5px; margin-right: 6px; }
+.btn:not(.pri):not(.sage) kbd { background: var(--cream-2); }
+.chip { display: inline-block; font: 700 11.5px var(--sans); padding: 2px 8px; border-radius: 999px; background: var(--highlight); color: #3b4a1c; white-space: nowrap; }
+.chip.warn { background: var(--amber-wash); color: #7a4f06; }
+.chip.bad { background: var(--terra-wash); color: var(--terra-dark); }
+.chip.plain { background: var(--cream-2); color: var(--soft); }
+.sub { color: var(--faint); font-size: 12.5px; }
+
+/* report screen */
+.rep { display: grid; grid-template-columns: 1.55fr 1fr; gap: 0; }
+.rep > div { padding: 20px 22px; }
+.rep > div + div { border-left: 1px solid var(--rule); background: var(--cream); }
+.say { font: 600 1.32rem/1.25 var(--serif); margin-bottom: 14px; max-width: 30em; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+.tile { border: 1px solid var(--rule); border-radius: 14px; padding: 10px 12px; }
+.tile b { display: block; font: 600 1.5rem/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.tile.w { border-color: var(--terra); background: var(--terra-wash); }
+.tile span { font-size: 12.5px; color: var(--soft); }
+.ribbon { position: relative; height: 26px; border-radius: 6px; background: var(--sage); overflow: hidden; margin: 6px 0 4px; }
+.ribbon s { position: absolute; top: 0; bottom: 0; text-decoration: none; }
+.ribbon .front { left: 0; width: 1.5%; background: #cfc5b2; }
+.ribbon .idx { left: 85.6%; right: 0; background: #cfc5b2; }
+.ribbon .un { width: 5px; background: var(--terra); box-shadow: 0 0 0 1.5px var(--card); }
+.ribbon .np { width: 5px; background: var(--amber); box-shadow: 0 0 0 1.5px var(--card); }
+.rscale { position: relative; height: 16px; font: 11.5px var(--mono); color: var(--faint); }
+.rscale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--soft); margin: 8px 0 16px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.todo { border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.todo > div { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--rule); }
+.todo > div:last-child { border-bottom: 0; }
+.todo b { font-weight: 700; }
+.todo .cnt { font: 700 14px var(--sans); font-variant-numeric: tabular-nums; min-width: 4.5ch; text-align: right; }
+.lin { display: grid; gap: 7px; margin: 10px 0 14px; }
+.lin div { display: grid; grid-template-columns: 9.5em 1fr 4ch; gap: 8px; align-items: center; font-size: 13px; }
+.lin u { display: block; height: 12px; border-radius: 6px; background: var(--sage); text-decoration: none; }
+.lin u.r { background: var(--terra); }
+.note { background: var(--amber-wash); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #5b3d08; }
+
+/* three-pane workbench */
+.wb { display: grid; grid-template-columns: 236px 1fr 372px; min-height: 520px; }
+.wb > * { padding: 16px; }
+.rail { border-right: 1px solid var(--rule); background: var(--cream); }
+.rail h5 { font: 700 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 2px 0 8px; }
+.rail .it { display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 10px; font-size: 13.5px; }
+.rail .it.on { background: var(--card); box-shadow: var(--shadow-sm); font-weight: 700; }
+.rail .it span:last-child { color: var(--faint); font-variant-numeric: tabular-nums; }
+.rail .it.done { color: var(--faint); }
+.prog { height: 7px; border-radius: 4px; background: var(--rule); margin: 6px 0 14px; overflow: hidden; }
+.prog u { display: block; height: 100%; background: var(--sage); }
+.pagepane { background: #ece4d3; display: flex; flex-direction: column; gap: 10px; }
+.pbar { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--soft); }
+.pbar .sp { margin-left: auto; }
+.paper { background: #fbf8f0; box-shadow: 0 2px 10px rgba(59,45,30,.18); border-radius: 3px; padding: 26px 34px; font: 15.5px/1.62 Georgia, "Times New Roman", serif; color: #2c2822; flex: 1; }
+.paper .rh { text-align: center; font-size: 12px; letter-spacing: .12em; color: #6b6257; margin-bottom: 14px; }
+.paper .fol { text-align: center; margin-top: 12px; color: #6b6257; }
+.paper .dim { color: #8b8275; }
+.paper mark.h2 { background: #f6d9c9; }
+.side { border-left: 1px solid var(--rule); display: flex; flex-direction: column; gap: 12px; }
+.q { font: 600 1.22rem/1.25 var(--serif); }
+.box { border: 1px solid var(--rule); border-radius: 14px; padding: 12px 14px; background: var(--cream); }
+.link { display: flex; align-items: center; gap: 0; font-weight: 700; font-size: 13.5px; }
+.link .pn { background: var(--card); border: 1.5px solid var(--sage); border-radius: 10px; padding: 6px 10px; }
+.link .ln { flex: 1; border-top: 2.5px dashed var(--amber); position: relative; min-width: 46px; }
+.link .ln::after { content: "son of?"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font: 700 11px var(--sans); color: #7a4f06; white-space: nowrap; }
+.acts { display: grid; gap: 8px; }
+.acts .btn { text-align: left; white-space: normal; }
+.acts .btn small { display: block; font-weight: 400; opacity: .9; margin-top: 2px; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--faint); }
+
+/* page list rail */
+.pl .pg { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 10px; font-size: 13px; }
+.pl .pg.on { background: var(--card); box-shadow: var(--shadow-sm); }
+.pl .th { height: 42px; background: #fbf8f0; border: 1px solid #d9cdb8; border-radius: 2px; background-image: repeating-linear-gradient(#fbf8f0 0 4px, #d8cfbf 4px 5px); background-size: 70% 100%; background-repeat: no-repeat; background-position: center; }
+.pl .th.empty { background-image: none; }
+
+/* person screen */
+.person { display: grid; grid-template-columns: 1fr 1fr 330px; }
+.person > div { padding: 18px 20px; }
+.person > div + div { border-left: 1px solid var(--rule); }
+.pname { font: 600 1.6rem/1.15 var(--serif); }
+.facts { margin: 12px 0; display: grid; gap: 0; }
+.facts > div { display: grid; grid-template-columns: 5.5em 1fr auto; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.facts dt { color: var(--faint); font-size: 12.5px; }
+.rel { display: grid; gap: 6px; margin: 8px 0 14px; }
+.rel > div { display: grid; grid-template-columns: 5.5em 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 11px; background: var(--card); }
+.rel > div.flag { border-color: var(--amber); background: var(--amber-wash); }
+.rel .r { color: var(--faint); font-size: 12.5px; }
+.story { background: var(--sage-wash); border-radius: 14px; padding: 12px 14px; font: 14.5px/1.55 Georgia, serif; }
+.hist { font-size: 12.5px; color: var(--soft); display: grid; gap: 6px; }
+.hist div { padding-left: 12px; border-left: 2px solid var(--sage); }
+
+/* books + download */
+.books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 18px; }
+.book { border: 1px solid var(--rule); border-radius: 16px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.book h4 { font-size: 1.08rem; }
+.dl { display: grid; grid-template-columns: 1.2fr 1fr; }
+.dl > div { padding: 20px 22px; }
+.dl > div + div { border-left: 1px solid var(--rule); background: var(--cream); }
+.opt { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.opt i { width: 17px; height: 17px; border: 2px solid var(--sage-ink); border-radius: 50%; margin-top: 2px; display: block; }
+.opt i.sq { border-radius: 4px; }
+.opt i.on { background: var(--sage-ink); box-shadow: inset 0 0 0 3px var(--card); }
+.opt small { display: block; color: var(--soft); }
+.files { display: grid; gap: 8px; margin-top: 10px; }
+.files div { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 9px 12px; }
+.warnbox { border: 2px solid var(--terra); background: var(--terra-wash); border-radius: 14px; padding: 12px 14px; margin: 14px 0; }
+
+.ann { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 6px 26px; font-size: .92rem; color: var(--soft); margin: 2px 0 8px; padding: 0; list-style: none; }
+.ann li { padding-left: 16px; position: relative; }
+.ann li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50% 2px; background: var(--sage); }
+.truth { font-size: .84rem; color: var(--faint); border-left: 3px solid var(--rule); padding-left: 12px; margin: 4px 0 0; max-width: 90ch; }
+
+ul.plain { padding-left: 20px; margin: 0 0 14px; }
+ul.plain li { margin-bottom: 6px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px 34px; }
+.rel3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 16px; }
+.rel3 > div { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 18px 20px; }
+.rel3 .k { font: 700 .76rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--terra); }
+.rel3 ul { padding-left: 18px; margin: 8px 0 0; font-size: .93rem; color: var(--soft); }
+/* finding and fixing on the tree */
+ol.qs { margin: 2px 0 14px; padding-left: 24px; font-size: 1.08rem; }
+ol.qs li { margin-bottom: 4px; }
+.ev { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+.ev > div { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 16px 18px; }
+.ev b { display: block; font: 600 1.55rem/1.1 var(--serif); color: var(--terra-dark); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.ev p { margin: 0; font-size: .92rem; color: var(--soft); }
+.treehd { display: flex; align-items: center; gap: 14px; padding: 9px 18px; border-bottom: 1px solid var(--rule); background: var(--cream); font-size: 13px; color: var(--soft); }
+.treehd .sp { margin-left: auto; display: flex; align-items: baseline; gap: 8px; }
+.treehd .pieces { font: 600 1.15rem var(--serif); color: var(--ink); }
+.treehd .find { border: 1px solid var(--rule); background: var(--card); border-radius: 10px; padding: 5px 12px; color: var(--faint); min-width: 160px; }
+.tree { display: grid; grid-template-columns: 1fr 360px; min-height: 540px; }
+.tree > div { padding: 18px 20px; }
+.tree .tside { border-left: 1px solid var(--rule); background: var(--cream); display: flex; flex-direction: column; gap: 12px; }
+.chart { display: flex; flex-direction: column; align-items: center; }
+.ghost { border: 1.5px dashed var(--terra); border-radius: 12px; padding: 7px 12px; font-size: 12.5px; color: var(--terra-dark); background: var(--terra-wash); max-width: 520px; text-align: center; }
+.vl { width: 0; height: 16px; border-left: 2px solid #d9cdb8; }
+.couple { display: flex; align-items: center; gap: 8px; }
+.couple .amp { font-size: 12px; color: var(--faint); }
+.kids { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 10px; border-top: 2px solid #d9cdb8; padding-top: 18px; width: 100%; }
+.pc { background: var(--card); border: 1.5px solid var(--rule); border-radius: 12px; padding: 7px 10px; font-size: 12.5px; position: relative; min-width: 0; }
+.pc b { display: block; font-size: 13.5px; }
+.pc .sub { display: block; }
+.pc.dup { border-color: var(--terra); }
+.pc .mk { position: absolute; top: -9px; right: 8px; background: var(--terra); color: #fff; font: 700 10.5px/1.5 var(--sans); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
+.pc.sel, .lp.sel { box-shadow: 0 0 0 3px var(--terra); }
+.lane { width: 100%; margin-top: 22px; border-top: 1.5px dashed var(--terra); padding-top: 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.lane h5 { grid-column: 1 / -1; font: 700 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--terra-dark); margin: 0; }
+.lp { border: 1.5px dashed var(--terra); border-radius: 12px; padding: 7px 10px; font-size: 12.5px; background: var(--card); }
+.lp b { display: block; font-size: 13px; }
+.lp .sub { display: block; }
+.kinds { display: grid; gap: 7px; }
+.kinds div { display: grid; grid-template-columns: 2.2em 1fr; gap: 8px; align-items: baseline; font-size: 13px; }
+.kinds .cnt { font: 600 1.2rem var(--serif); color: var(--terra-dark); text-align: right; }
+.kinds .am .cnt { color: var(--amber); }
+.pop { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 12px 14px; display: grid; gap: 8px; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cmp > div { border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; font: 13px/1.45 Georgia, serif; background: #fbf8f0; }
+.cmp .sub { font-family: var(--sans); }
+.acts2 { display: flex; gap: 8px; }
+.jn { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; padding: 5px 8px; border-radius: 10px; font-size: 13px; }
+.jn.on { background: var(--card); box-shadow: var(--shadow-sm); font-weight: 700; }
+.rail h5 + .jn, .rail .jn + h5 { margin-top: 10px; }
+i.ck { width: 15px; height: 15px; border: 2px solid var(--sage-ink); border-radius: 4px; display: block; margin-top: 2px; }
+i.ck.on { background: var(--sage-ink); box-shadow: inset 0 0 0 2.5px var(--card); }
+.paper .cut { border-top: 1px dashed #b9ad98; margin: 12px -10px 10px; padding-top: 4px; text-align: center; font: 11.5px var(--sans); letter-spacing: .1em; color: #8b8275; text-transform: uppercase; }
+.pcs { display: grid; grid-template-columns: 250px 1fr; min-height: 470px; }
+.pcs > div { padding: 16px; }
+.pcs .main { display: flex; flex-direction: column; gap: 12px; }
+.bulk { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: var(--terra-wash); border: 1px solid #ecc9b6; border-radius: 14px; padding: 10px 14px; }
+table.ptab { min-width: 0; font-size: 13px; }
+.pcs .tw, .pcs table.ptab { border: 1px solid var(--rule); border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+table.ptab th, table.ptab td { padding: 8px 10px; }
+/* --- the workbench toolset (section 2) --- */
+.srch { flex: 0 1 215px; min-width: 0; border: 1.5px solid var(--rule); border-radius: 10px; padding: 6px 10px; color: var(--faint); font-size: 12.5px; white-space: nowrap; overflow: hidden; background: var(--cream); display: flex; justify-content: space-between; gap: 6px; }
+.srch kbd { font: 700 11px var(--mono); background: var(--cream-2); border-radius: 4px; padding: 0 5px; }
+.side .srch.big { flex: 0 0 auto; }
+.srch.big { flex: 1; font-size: 14px; color: var(--ink); padding: 9px 12px; background: var(--card); border-color: var(--terra); }
+.tabs.t8 span { padding: 6px 9px; font-size: 13px; }
+table.toolset td:first-child b { display: block; }
+table.toolset td { vertical-align: top; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 6px; }
+.vs > div { border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.vs h4 { margin: 0 0 6px; font: 700 1rem var(--sans); }
+.vs ul { margin: 0; padding-left: 18px; color: var(--soft); font-size: .95rem; }
+.lst { padding: 18px 22px; }
+.lhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+.lhead .say { font: 600 1.2rem var(--serif); }
+.btn.big { padding: 12px 20px; font-size: 15px; }
+table.rows { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.4; }
+table.rows, table.cmpt { min-width: 0; }
+table.rows th { text-align: left; font: 700 10.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding: 6px; border-bottom: 1.5px solid var(--rule); }
+table.rows td { padding: 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.rows td.num { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
+table.rows tr.fl td { background: var(--amber-wash); }
+table.rows tr.bad td { background: var(--terra-wash); }
+table.rows tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--terra); }
+table.rows tr.later td { color: var(--faint); }
+table.rows .btn { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+table.rows i.ck { margin-top: 2px; }
+.wb.pe { grid-template-columns: 132px 1fr 590px; }
+.wb.pe .paper { font-size: 13.5px; line-height: 1.55; padding: 18px 22px; }
+.rail.pl2 .pg { display: flex; justify-content: space-between; padding: 6px 8px; border-radius: 9px; font-size: 13px; }
+.rail.pl2 .pg.on { background: var(--card); box-shadow: var(--shadow-sm); font-weight: 700; }
+.rail.pl2 .pg .chip { font-size: 10.5px; padding: 1px 6px; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools .btn { padding: 6px 10px; font-size: 12.5px; border-radius: 10px; }
+.menu { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border: 1.5px solid var(--terra); border-radius: 12px; background: var(--card); font-size: 12.5px; }
+.menu b { margin-right: 4px; }
+.menu .btn { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+.sugg { border: 1.5px solid var(--sage); background: #f1f4ea; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; }
+.sugg q, .ent q, .quote { font: 13px/1.45 Georgia, serif; color: #2c2822; quotes: "“" "”"; }
+.sugg .acts2 { margin-top: 8px; }
+.sugg .acts2 .btn, .acts2.sm .btn { padding: 6px 11px; font-size: 12.5px; }
+.dimwrap { position: relative; }
+.dimwrap > .wb { min-height: 790px; }
+.dimwrap > .wb { opacity: .32; filter: grayscale(.4); }
+.modal { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); width: 600px; background: var(--card); border-radius: 18px; box-shadow: 0 24px 70px rgba(40,30,20,.32); border: 1px solid var(--rule); padding: 20px 22px; display: grid; gap: 10px; }
+.modal h4 { margin: 0; font: 600 1.25rem var(--serif); }
+.modal .rel { margin: 0; }
+.modal .rel > div { grid-template-columns: 5.5em 1fr auto; }
+.modal .acts .btn small { font-size: 12px; }
+.wb.dup { grid-template-columns: 236px 1fr 400px; }
+table.cmpt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.cmpt th { text-align: left; font: 700 11px var(--sans); color: var(--faint); padding: 5px 6px; border-bottom: 1.5px solid var(--rule); }
+table.cmpt td { padding: 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.cmpt td:first-child { color: var(--faint); width: 22%; }
+table.cmpt td.adds { background: #eef3e4; }
+.ents { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ent { border: 1.5px solid var(--rule); border-radius: 12px; padding: 8px 10px; background: var(--card); font-size: 12.5px; display: grid; gap: 3px; }
+.ent .h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+.ent.on { border-color: var(--terra); }
+.fam { display: grid; grid-template-columns: 1.15fr 1fr 350px; min-height: 520px; }
+.fam > * { padding: 16px; }
+.fam .fcol { display: grid; gap: 10px; align-content: start; }
+.fam .fhead { font: 600 1.15rem var(--serif); }
+.fam .rel { margin: 0; }
+.fam .rel > div { grid-template-columns: 5.2em 1fr auto; }
+.mini { display: flex; gap: 5px; }
+.mini .btn { padding: 4px 9px; font-size: 11.5px; border-radius: 8px; }
+.ppl { display: grid; grid-template-columns: 330px 1fr; min-height: 500px; }
+.ppl > * { padding: 16px; }
+.ppl .sbar { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+.fchips { display: flex; gap: 6px; flex-wrap: wrap; }
+.fchips span { border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: var(--soft); white-space: nowrap; }
+.fchips span.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chg { display: grid; grid-template-columns: 1fr 300px; min-height: 460px; }
+.chg > * { padding: 16px 18px; }
+.chg > div + div { border-left: 1px solid var(--rule); background: var(--cream); display: grid; gap: 12px; align-content: start; }
+footer { padding: 40px 0 60px; color: var(--faint); font-size: .88rem; }
+</style>
+</head>
+<body><div style="background:#f8ebe2;border:1px solid #a5482a;padding:10px 14px;margin:12px;font:14px/1.5 sans-serif">Public copy (24 December 2026). To keep this repo free of customer data, the first customer, his book, its families and a few small places have new names here. The lines quoted are otherwise as the book prints them. The pictures of the screens are not included.</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Design spec · draft for the project lead</div>
+    <h1>The book2tree workbench</h1>
+    <p class="lede">The review console's tools, given to the person who uploaded a family history book, so they can find and fix whatever the pipeline got wrong. Shaped by Lewis's page-by-page audit of <i>All Thornbury Kin History</i>.</p>
+    <div class="meta">
+      <span><b>Date</b> 22 December 2026</span>
+      <span><b>Covers</b> the signed-in part of book2tree.com</span>
+      <span><b>Pipeline</b> unchanged, human review steps skipped</span>
+      <span><b>Status</b> for review, nothing built</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#summary">Summary</a>
+    <a href="#workbench">The tools</a>
+    <a href="#tree">Lewis's tree</a>
+    <a href="#audit">What the audit found</a>
+    <a href="#principles">Principles</a>
+    <a href="#journey">The journey</a>
+    <a href="#screens">Books and download</a>
+    <a href="#checks">The checks</a>
+    <a href="#edits">Edits</a>
+    <a href="#pipeline">Pipeline work</a>
+    <a href="#build">Build order</a>
+    <a href="#decisions">Decisions</a>
+  </div>
+</nav>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="n">1 · SUMMARY</div>
+    <h2>Every tool our reviewers have, for the one person who will review this book</h2>
+    <div class="prose">
+      <p>book2tree.com promises a first draft of a book's family tree a few hours after a PDF is uploaded, and says plainly that it is a head start. The self-serve site runs the pipeline we already have and skips the reviewer and lead steps, so the person who uploaded the book is the only reviewer the draft will ever have.</p>
+      <p>Lewis did that review by hand on a 980-page book. His verdict: the transcription is excellent and the linking is not ready to import. His file had 26,021 people in 6,005 separate trees; his finished one has 23,562 people in 320. No name was missing. The work was joining people printed twice, separating people wrongly joined, deleting a family the model made up, and re-linking children to their parents across page turns.</p>
+      <p>So the workbench is our review console, rebuilt for the owner. It has the same tools: go through the book page by page and correct, add or delete what was read from each page; edit, add or delete families; join people who are one person and split people who are two; search any name, place, page or word; and a <b>Next</b> that walks the owner through what is probably wrong, worst first. Every change can be undone. There are no report pages and no charts. Section 2 shows the tools, and section 3 shows them on Lewis's own book.</p>
+    </div>
+    <div class="brief">
+      <div><h4>Who it is for</h4><p>A family historian with one book they care about. Knows genealogy, has not seen our console, will not read a manual.</p></div>
+      <div><h4>Its one job</h4><p>Let the owner find and fix whatever the pipeline got wrong, with the page beside them.</p></div>
+      <div><h4>What it is not</h4><p>A report, or a genealogy program. No charts, no research hints, no publishing to FamilySearch. It ends at a better download.</p></div>
+      <div><h4>How we know it worked</h4><p>An owner can make every change Lewis made by hand without leaving the workbench. His finished file is the answer key.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="workbench">
+  <div class="wrap">
+    <div class="n">2 · THE WORKBENCH</div>
+    <h2>Our reviewers' tools, in the owner's hands</h2>
+    <div class="prose">
+      <p>Whatever the pipeline got wrong reaches the owner, because on the self-serve site there are no reviewers after it. So the workbench gives the owner the tools our own reviewers use, with nothing else: a way to find each mistake, and a way to fix it with the page beside them. There is no report page and no chart. A count appears only as the length of a list still to work through.</p>
+      <p>The tools do the same jobs as the review console. The purpose is different, and so is everything the purpose decides:</p>
+    </div>
+    <div class="vs">
+      <div><h4>Our internal review</h4><ul><li>Makes a book safe to publish to FamilySearch</li><li>A reviewer, then a lead: two people, verdicts, approvals</li><li>Locks, queues, quotas, review hours</li><li>Trained staff, in the console's words</li></ul></div>
+      <div><h4>The workbench</h4><ul><li>Lets one owner correct their own tree</li><li>One person. No verdicts, no approvals: a change is simply made, and can be undone</li><li>No locks or queues; the owner stops and comes back when they like</li><li>A family historian, in the public site's words</li></ul></div>
+    </div>
+
+    <div class="prose"><h3>The toolset</h3>
+      <p>Every tool works on the draft we delivered and on everything the owner has changed since. Each one is listed with the review-console tool it is taken from.</p></div>
+    <div class="tw"><table class="toolset">
+      <thead><tr><th style="width:17%">Tool</th><th style="width:41%">What the owner does with it</th><th style="width:20%">Fixes, from Lewis's audit</th><th>From our review console</th></tr></thead>
+      <tbody>
+        <tr><td><b>To check, and Next</b>screens 1, 2</td><td>Sees what is probably wrong, worst first. <b>Next</b> opens the next likely mistake with its page and its answers. Skipping is allowed.</td><td>finding all of it</td><td>merge review's ⚠ signs and the Next ⚠ walk</td></tr>
+        <tr><td><b>Pages</b>screen 3</td><td>Goes through the book page by page. Every person read from a page sits in rows beside the scan: correct any field, add a person or a family the page prints, delete what it does not, set parents and spouses, read the page again, correct the text.</td><td>dropped pages, children left unlinked at a page turn, mentions made into people</td><td>extraction review's page workspace: the page picker, the records table, adding a row, link cells that open pickers, Find in text, Page done</td></tr>
+        <tr><td><b>Delete a family</b>screen 4</td><td>Removes a family the page does not print. Who goes is listed first, what the page does say can be kept as a note, and Undo brings them back.</td><td>the invented family</td><td>new; tree review's “Leave out of the tree” is the gentler form, and stays</td></tr>
+        <tr><td><b>Maybe the same person</b>screen 5</td><td>Two people side by side, with both pages and what joining them would do: <b>Same person</b> or <b>Not the same</b>, then Next.</td><td>people printed twice, caption duplicates, stubs not merged</td><td>merge review's name groups and “Same person elsewhere?”; tree review's “Same person as…”</td></tr>
+        <tr><td><b>Two people in one</b>screen 6</td><td>One person built from entries that do not belong together: split them apart, each back to their own family.</td><td>wrong joins</td><td>merge review's “split off…”; tree review's “Split &amp; join…”</td></tr>
+        <tr><td><b>Families</b>screen 7</td><td>Opens any family: change the husband or wife, add, move or remove a child, remove a marriage, make a family the draft missed, delete one.</td><td>children under the wrong parent, marriages that are not theirs</td><td>tree review's “Edit relationship…” and “Add father…”</td></tr>
+        <tr><td><b>People and search</b>screen 8</td><td>One box for names, places, years, pages and words in the text. Every name in the book, with how many people carry it and in how many pieces of the tree.</td><td>finding the other half of a person anywhere in 980 pages</td><td>tree review's people list and search; merge review's quick search; Find in text</td></tr>
+        <tr><td><b>A person</b>screen 9</td><td>Every fact with its page; edit any fact; every relative with Edit relationship; split, delete, leave out of the tree.</td><td>wrong facts, lost narrative</td><td>tree review's person page</td></tr>
+        <tr><td><b>Changes</b>screen 10</td><td>Every change listed, newest first. Undo any one, in any order.</td><td>trust: nothing done here is final</td><td>tree review's Undo for a join or a split, and “Take back”</td></tr>
+        <tr><td><b>Your tree</b>screens A, B</td><td>The branch being read, with its likely mistakes marked; fix a whole branch at once.</td><td>a tree in thousands of pieces</td><td>new</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small prose">A search box and keys sit on every screen: <b>/</b> search, <b>→</b> next, <b>J</b> same person, <b>N</b> not the same, <b>E</b> edit, <b>Del</b> delete, <b>Z</b> undo.</p>
+
+    <!-- 1: to check -->
+    <div class="screen" id="screen-list">
+      <div class="cap"><span class="k">Screen 1</span><h3 style="margin:0">To check: what is probably wrong, worst first</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/check</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span class="on">To check<em>2,376</em></span><span>Pages</span><span>People</span><span>Families</span><span>Duplicates</span><span>Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="lst">
+          <div class="lhead"><div><div class="say">All Thornbury Kin History</div><div class="sub">26,021 people · 6,005 pieces · 11 of 2,387 checked · you stopped on page 262</div></div><span class="btn pri big"><kbd>→</kbd>Next problem</span></div>
+          <table class="rows">
+            <thead><tr><th style="width:27%">To check</th><th>What it is</th><th style="width:8%;text-align:right">Left</th><th style="width:16%">Fixed in</th><th style="width:10%"></th></tr></thead>
+            <tbody>
+              <tr class="later"><td><b>Pages we could not read</b></td><td>Pages 25, 26, 27 and 710, read again by you.</td><td class="num">done</td><td>Pages</td><td><span class="btn">Look again</span></td></tr>
+              <tr class="later"><td><b>Names not printed on their page</b></td><td>A person or a family the page may not print. Always first.</td><td class="num">done</td><td>Pages, Families</td><td><span class="btn">Look again</span></td></tr>
+              <tr><td><b>Links the book is not sure about</b></td><td>“probably”, “may have been”, “though unproven”.</td><td class="num">38</td><td>To check</td><td><span class="btn">Go on</span></td></tr>
+              <tr><td><b>People who are only mentioned</b></td><td>Presidents, ministers, witnesses, land buyers.</td><td class="num">380</td><td>Pages</td><td><span class="btn">Start</span></td></tr>
+              <tr><td><b>Printed twice</b></td><td>In a list of children on one page, in their own entry on another.</td><td class="num">706</td><td>Maybe the same person</td><td><span class="btn">Start</span></td></tr>
+              <tr><td><b>Families split by a page turn</b></td><td>Children and spouses left on the wrong side of a page.</td><td class="num">212</td><td>Pages, Your tree</td><td><span class="btn">Start</span></td></tr>
+              <tr><td><b>Dates that cannot be right</b></td><td>Born after death, a child older than a parent. Often the book's own slip.</td><td class="num">209</td><td>A person</td><td><span class="btn">Start</span></td></tr>
+              <tr><td><b>Maybe two people in one</b></td><td>One person built from pages far apart in the book.</td><td class="num">831</td><td>Two people in one</td><td><span class="btn">Start</span></td></tr>
+              <tr class="later"><td><b>Connected to no one</b></td><td>Last, because the fixes above empty most of it.</td><td class="num">4,101</td><td>People</td><td><span class="btn">Open</span></td></tr>
+              <tr class="later"><td><b>Skipped by you</b></td><td>Come back to them any time. They never block a download.</td><td class="num">2</td><td></td><td><span class="btn">Open</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>This is the first screen of a finished book. It is a work list, not a report: one line of numbers, then what to fix, worst first.</li>
+        <li><b>Next problem</b> walks the whole list in that order, each item opening in the tool that fixes it. The owner never has to choose where to start.</li>
+        <li>Each row also opens on its own, for an owner who would rather do all the pages first.</li>
+      </ul>
+      <p class="truth">Real: 26,021 and 6,005 (Lewis's file); the four unread pages; 706 printed twice and 831 built from pages more than 40 scans apart (our October build). Sample: the other counts.</p>
+    </div>
+
+    <!-- C: to check -->
+    <div class="screen" id="screen-check">
+      <div class="cap"><span class="k">Screen 2</span><h3 style="margin:0">To check: one question, with its page</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/check</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span class="on">To check<em>2,376</em></span><span>Pages</span><span>People</span><span>Families</span><span>Duplicates</span><span>Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="wb">
+          <div class="rail">
+            <h5>Your progress</h5>
+            <div class="sub">11 of 2,387 checked</div>
+            <div class="prog"><u style="width:3%"></u></div>
+            <h5>To check</h5>
+            <div class="it done"><span>Pages not read</span><span>done</span></div>
+            <div class="it done"><span>Names not printed</span><span>done</span></div>
+            <div class="it on"><span>Book is not sure</span><span>3 of 41</span></div>
+            <div class="it"><span>Only mentioned</span><span>380</span></div>
+            <div class="it"><span>Printed twice</span><span>706</span></div>
+            <div class="it"><span>Split by a page turn</span><span>212</span></div>
+            <div class="it"><span>Impossible dates</span><span>209</span></div>
+            <div class="it"><span>Two people in one</span><span>831</span></div>
+            <h5 style="margin-top:16px">Later</h5>
+            <div class="it"><span>Connected to no one</span><span>4,101</span></div>
+            <div class="it"><span>Skipped by you</span><span>2</span></div>
+          </div>
+          <div class="pagepane">
+            <div class="pbar"><b>Page 5</b><span>scan 21 of 1,164</span><span class="sp btn">Scan</span><span class="btn" style="background:var(--ink);color:#fff;border-color:var(--ink)">Text</span><span class="btn">Zoom</span></div>
+            <div class="paper">
+              <div class="rh">HANS DIETRICH THORNBURY</div>
+              <span class="dim">A careful study of available records of land transfers, tax lists, census reports, wills, church records, migrations and locations, claims of kinship, and what not, has resulted in</span> <mark class="h2">the belief, though unproven,</mark> that <mark>Daniel</mark>, John, Peter, Michael, and possibly Nicholaus, <mark class="h2">may have been sons of</mark> <mark>Hans Dietrich Thornbury</mark>, <span class="dim">and that Christian, Henry, Godfrey and Nicholas all of Frederick Co., Md., John and Frederick of Washington Co., Pa., Michael of Maryland and late of Jefferson Co., Ky. probably were his grandsons.</span> Since this cannot be unquestionably substantiated, however, they are chronicled, <mark class="h2">not as his sons and grandsons</mark>, but as heads of
+              <div class="fol">5</div>
+            </div>
+          </div>
+          <div class="side">
+            <span><span class="chip warn">The book is not sure</span> <span class="sub">3 of 41</span></span>
+            <div class="q">The draft makes Daniel a son of Hans Dietrich. The page says that is a belief, not a fact.</div>
+            <div class="box">
+              <div class="link" style="margin-top:14px"><span class="pn">Hans Dietrich Thornbury</span><span class="ln"></span><span class="pn">Daniel Thornbury</span></div>
+              <div class="sub" style="margin-top:10px">Joining them puts Daniel's 8,100 descendants under Hans Dietrich.</div>
+            </div>
+            <div class="acts">
+              <span class="btn pri"><kbd>1</kbd>Keep it as a note, not a link<small>Both men get a note quoting the sentence. Their trees stay separate.</small></span>
+              <span class="btn"><kbd>2</kbd>Keep the link, marked uncertain<small>Drawn dashed here. Written to the file with the note.</small></span>
+              <span class="btn"><kbd>3</kbd>The link is right as it is</span>
+            </div>
+            <div class="box" style="background:var(--card)"><b>Same answer for the other 4 sons named in this sentence?</b><div class="sub">John, Peter, Michael, Nicholaus</div></div>
+            <div class="foot"><span><kbd style="font:700 11px var(--mono)">S</kbd> skip · <kbd style="font:700 11px var(--mono)">Z</kbd> undo · <kbd style="font:700 11px var(--mono)">E</kbd> edit by hand</span><span>Next: page 5, the grandsons</span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>Three panes, always in this order: where you are, the page, the question. The page is never a pop-up.</li>
+        <li>Two highlight colours. Green marks the people. Terracotta marks the words that raised the question.</li>
+        <li>Every answer says what it will do to the tree before it is pressed, in people and trees.</li>
+        <li>One answer can cover every name in the same sentence, which is how a 41-item list becomes a dozen decisions.</li>
+        <li>Keys 1, 2, 3, S and Z do everything. Someone doing a thousand of these should never need the mouse.</li>
+        <li>The recommended answer is the filled button, and it is always the cautious one.</li>
+      </ul>
+      <p class="truth">The passage is page 5 as printed. In our October build these five men carry the sentence as a note and no parent link; the file Lewis received linked them. Counts and the 8,100 are samples.</p>
+    </div>
+
+    <!-- 3: pages -->
+    <div class="screen" id="screen-pageedit">
+      <div class="cap"><span class="k">Screen 3</span><h3 style="margin:0">Pages: fix everything read from one page</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/pages/262</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span class="on">Pages</span><span>People</span><span>Families</span><span>Duplicates</span><span>Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="wb pe">
+          <div class="rail pl2">
+            <h5>Page</h5>
+            <div class="box" style="background:var(--card);padding:6px 10px;margin-bottom:8px;font-size:13px">262</div>
+            <div class="pg"><span>260</span><span class="sub">31</span></div>
+            <div class="pg"><span>261</span><span class="chip warn">4</span></div>
+            <div class="pg on"><span>262</span><span class="chip warn">3</span></div>
+            <div class="pg"><span>263</span><span class="sub">27</span></div>
+            <div class="pg"><span>264</span><span class="chip warn">1</span></div>
+            <div class="pg"><span>265</span><span class="sub">✓</span></div>
+            <h5 style="margin-top:14px">Show</h5>
+            <div class="sub">All pages<br><b style="color:var(--ink)">With something to check · 611</b><br>Finished by you · 7</div>
+          </div>
+          <div class="pagepane">
+            <div class="pbar"><b>Page 262</b><span>scan 278</span><span class="sp btn">Scan</span><span class="btn" style="background:var(--ink);color:#fff;border-color:var(--ink)">Text</span></div>
+            <div class="paper">
+              <div class="rh">262 &nbsp; ALL THORNBURY KIN HISTORY</div>
+              when the twins, Sallie and Robert were about 3 months old. <mark>C: Catherine, John, Margaret, Maria, Demas, Elizabeth, Susannah, Joseph, Sallie and Robert, Mary, William.</mark><br>
+              5. Catherine Pell, b Washington Co., Pa., Mar. 5, 1827, d Washington Co., Pa., Aug. 15, 1827.<br>
+              5. John Baker Pell, b Washington Co., Pa., Sept. 29, 1829, d at Sierra Ranch, Humboldt Co., Nev., Nov. 2, 1890, of acute bronchitis; m near Lafayette, Allen Co., O., Feb. 7, 1850, Harriet Rennick, b near Lafayette, O., Dec. 8, 1832 <span class="dim">… C: Mabel, Jane, Sam, Will, Melinda, Carrie, Frank, James, Charles, Arthur, Hattie.</span><br>
+              6. Mabel Louise Pell, b Allen Co., O., Dec. 6, 1850 <span class="dim">… m … July 29, 1871, Charles Sutton Holloway …</span> During the administrations of <mark class="h2">Presidents Abbott, Barlow and Crane</mark>, or from 1876 to 1882, Mr. Holloway was United States attorney for Nev. <span class="dim">…</span>
+            </div>
+          </div>
+          <div class="side">
+            <div class="pbar"><b style="color:var(--ink);font-size:14px">Read from page 262</b><span>30 people · 3 to check</span></div>
+            <div class="tools"><span class="btn">+ Person</span><span class="btn">+ Family</span><span class="btn">Read this page again</span><span class="btn">Correct the text</span></div>
+            <table class="rows">
+              <thead><tr><th style="width:5%"></th><th style="width:43%">Name</th><th style="width:27%">Parents</th><th>Spouse</th></tr></thead>
+              <tbody>
+                <tr class="fl sel"><td><i class="ck on"></i></td><td><b>Sallie</b>, <b>Robert</b> <span class="sub">twins</span>, and 10 more from the list: Catherine, John, Margaret, Maria, Demas, Elizabeth, Susannah, Joseph, Mary, William</td><td><span class="chip warn">none</span></td><td>—</td></tr>
+                <tr class="fl"><td><i class="ck"></i></td><td><b>Catherine Pell</b><br><span class="sub">1827–1827</span></td><td><span class="chip warn">none</span></td><td>—</td></tr>
+                <tr class="fl"><td><i class="ck"></i></td><td><b>John Baker Pell</b><br><span class="sub">1829–1890</span></td><td><span class="chip warn">none</span></td><td>Harriet Rennick</td></tr>
+                <tr><td><i class="ck"></i></td><td><b>Harriet Rennick</b><br><span class="sub">b 1832</span></td><td>—</td><td>John Baker Pell</td></tr>
+                <tr class="fl"><td><i class="ck"></i></td><td><b>Jane</b>, <b>Sam</b>, <b>Will</b> and 7 more from John Baker Pell's list</td><td><span class="chip warn">none</span></td><td>—</td></tr>
+                <tr><td><i class="ck"></i></td><td><b>Mabel Louise Pell</b><br><span class="sub">1850–1927</span></td><td>John Baker Pell, Harriet Rennick</td><td>Charles Sutton Holloway</td></tr>
+                <tr class="bad"><td><i class="ck"></i></td><td><b>Abbott</b>, <b>Barlow</b>, <b>Crane</b><br><span class="sub">“Presidents Abbott, Barlow and Crane”</span></td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+            <div class="sugg"><b>12 ticked: set their parents</b><br>Probably <b>Sarah Thornbury and Robert Pell</b>, page 261. Their entry runs over the page turn, and this is its list of children: <q>4. Sarah Thornbury, b Washington Co., Pa., Aug. 30, 1805 … m … Robert Pell</q>
+              <div class="acts2"><span class="btn sage">Set parents</span><span class="btn">Someone else…</span><span class="btn">Same person as…</span><span class="btn">Delete</span></div></div>
+            <div class="foot"><span>Page done? <b>Mark page 262 finished</b></span><span>Next page to check: 264 →</span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>The extraction reviewer's workspace, for the owner: the page on the left, everyone read from it on the right, one row each. A printed list of children opens into its rows.</li>
+        <li>Any cell can be corrected in place. Pointing at a row highlights its words on the page, and selecting words on the page offers “add a person” or “correct this”.</li>
+        <li>Rows can be ticked and fixed together: set parents, set a spouse, same person as, move to a family, delete. A suggestion comes first when the book's numbers give one.</li>
+        <li><b>+ Family</b> makes a couple and their children from the page in one step. <b>Read this page again</b> keeps every correction already made on it. <b>Correct the text</b> fixes a misread word before the page is read again.</li>
+        <li>The marks are the page's own problems: rows with no parents, and people the page only mentions.</li>
+      </ul>
+      <p class="truth">Real: page 262 as printed, and what our October build read from it: 30 people, the 12 list children and the 10 Pell children with no parents, and the three presidents as people. Sarah Thornbury and Robert Pell are the entry at the foot of page 261. The page counts in the left rail are samples.</p>
+    </div>
+
+    <!-- 4: delete a family -->
+    <div class="screen" id="screen-delete">
+      <div class="cap"><span class="k">Screen 4</span><h3 style="margin:0">Delete a family the page does not print</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/pages/97</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span class="on">Pages</span><span>People</span><span>Families</span><span>Duplicates</span><span>Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="dimwrap">
+          <div class="wb pe">
+            <div class="rail pl2"><h5>Page</h5><div class="pg on"><span>97</span><span class="chip bad">3</span></div><div class="pg"><span>98</span><span class="sub">26</span></div></div>
+            <div class="pagepane"><div class="paper" style="min-height:430px">
+              <div class="rh">97 &nbsp; ALL THORNBURY KIN HISTORY</div>
+              6. John Matthias Ashcombe, b Jan. 9, 1851 <span class="dim">…</span><br>
+              7. Nettie Ashcombe, m George Calder, dec'd. C: Ruth, Grace.<br>
+              8. Ruth Calder. <mark class="h2">Grace Calder, m ——————. C: 2.</mark><br>
+              <span class="dim">7. Son Ashcombe …</span>
+            </div></div>
+            <div class="side"><b>Read from page 97</b><div class="sub">31 people</div></div>
+          </div>
+          <div class="modal">
+            <span><span class="chip bad">Not printed on page 97</span></span>
+            <h4>Delete the family made up for Grace Calder?</h4>
+            <div class="sub" style="font-size:13px">The page prints only <span class="quote">“Grace Calder, m ——————. C: 2.”</span> It names no husband and no children, but the draft has three people for them.</div>
+            <div class="rel">
+              <div class="flag"><span class="r">Husband</span><span><b>——— ———</b><br><span class="sub">no name on the page</span></span><i class="ck on"></i></div>
+              <div class="flag"><span class="r">Child</span><span><b>Child Calder</b><br><span class="sub">no name on the page</span></span><i class="ck on"></i></div>
+              <div class="flag"><span class="r">Child</span><span><b>Child Calder</b><br><span class="sub">no name on the page</span></span><i class="ck on"></i></div>
+              <div><span class="r">Stays</span><span><b>Grace Calder</b>, her parents Nettie Ashcombe and George Calder, her sister Ruth<br><span class="sub">all printed on the page</span></span><i class="ck"></i></div>
+            </div>
+            <div class="acts">
+              <span class="btn pri"><kbd>↵</kbd>Delete the 3, and keep the line as a note on Grace<small>Her record keeps “m ——————. C: 2.” with page 97, so nothing the book says is lost.</small></span>
+              <span class="btn">Delete the 3, no note</span>
+              <span class="btn">Keep them</span>
+            </div>
+            <div class="sub">Undo is in Changes, at any time.</div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>Every family has <b>Delete this family</b>: on its page, in Families, on each of its people and on the tree. A single person can be deleted the same way.</li>
+        <li>Who goes is listed and ticked before anything goes. People the page prints are never ticked for the owner.</li>
+        <li>The note keeps what the book does say. A deleted person is gone from the tree and the download, and comes back with Undo.</li>
+        <li>“Names not printed on their page” brings these to the top of To check, so a made-up family is the first thing an owner sees.</li>
+      </ul>
+      <p class="truth">Page 97 as printed. Lewis found one family made up from a line like this one. In our October build this line made no family, so the three people in the dialog are a drawing of what he described.</p>
+    </div>
+
+    <!-- 5: maybe the same person -->
+    <div class="screen" id="screen-same">
+      <div class="cap"><span class="k">Screen 5</span><h3 style="margin:0">Maybe the same person: join them, or say they are not</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/duplicates</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span>Pages</span><span>People</span><span>Families</span><span class="on">Duplicates</span><span>Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="wb dup">
+          <div class="rail">
+            <div class="it on"><span>Maybe the same person</span><span>2,529</span></div>
+            <div class="it"><span>Maybe two people in one</span><span>831</span></div>
+            <h5 style="margin-top:12px">Why we think so</h5>
+            <div class="it on"><span>Printed twice</span><span>706</span></div>
+            <div class="it"><span>Numbered under an entry above</span><span>1,180</span></div>
+            <div class="it"><span>Over the page</span><span>212</span></div>
+            <div class="it"><span>Same name nearby</span><span>431</span></div>
+            <div class="it done"><span>Not the same, said by you</span><span>3</span></div>
+            <h5 style="margin-top:12px">Up next</h5>
+            <div class="it on"><span>Oscar · Oscar Fenwick</span><span>31/34</span></div>
+            <div class="it"><span>William · William H.</span><span>31/33</span></div>
+            <div class="it"><span>Jasper · Jasper Earl</span><span>133</span></div>
+            <div class="it"><span>Catherine · Catherine G.</span><span>262</span></div>
+            <div class="sub" style="margin-top:10px">Join all 706 of this kind after a look: <b>Review the list</b></div>
+          </div>
+          <div class="pagepane">
+            <div class="pbar"><b>Pages 31 and 34</b><span>scans 47 and 50</span></div>
+            <div class="paper" style="font-size:14px;padding:18px 26px;flex:0 0 auto">
+              <div class="rh">PAGE 31</div>
+              6. Henry Amos Fenwick, b Aug. 2, ——, m Frederick Co., Md., Ada Moss <span class="dim">…</span> C: Milton, Edward, “Lum”, William, Minnie, Henry, Elsie, Carrie, Bertha, 6 others who d y, <mark>Oscar</mark>.
+            </div>
+            <div class="paper" style="font-size:14px;padding:18px 26px">
+              <div class="rh">PAGE 34</div>
+              7. <mark>Oscar Fenwick, the youngest of 16 children</mark>, was accidentally killed about 1920 when a tractor overturned and fell upon him. He was m to Flora Merriman a sister to Elsie Fenwick's husband. <span class="dim">…</span> C: Esther.
+            </div>
+          </div>
+          <div class="side">
+            <span><span class="chip bad">Printed twice</span> <span class="sub">1 of 706</span></span>
+            <div class="q">Oscar, the last child of Henry Amos Fenwick, is the Oscar Fenwick of page 34.</div>
+            <table class="cmpt">
+              <thead><tr><th></th><th>Page 31</th><th>Page 34</th></tr></thead>
+              <tbody>
+                <tr><td>Name</td><td>Oscar</td><td>Oscar Fenwick</td></tr>
+                <tr><td>Parents</td><td>Henry Amos Fenwick, Ada Moss</td><td class="adds">none</td></tr>
+                <tr><td>Spouse</td><td class="adds">none</td><td>Flora Merriman</td></tr>
+                <tr><td>Children</td><td class="adds">none</td><td>Esther</td></tr>
+                <tr><td>Died</td><td>—</td><td>about 1920</td></tr>
+              </tbody>
+            </table>
+            <div class="box"><b>Why</b><div class="sub" style="margin-top:4px">Last in the list of children; the entry numbered 7 on page 34 says “the youngest of 16 children”. Nothing on either page disagrees. Joining gives Oscar his parents and puts his 25 people under Henry Amos.</div></div>
+            <div class="acts2 sm"><span class="btn sage"><kbd>J</kbd>Same person</span><span class="btn"><kbd>N</kbd>Not the same</span><span class="btn">Skip</span></div>
+            <div class="foot"><span><kbd style="font:700 11px var(--mono)">Z</kbd> undo · <b>Compare with someone else…</b></span><span>Next →</span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>Merge review's question for one owner: two people, both pages highlighted, the fields side by side, and what each side would add.</li>
+        <li>One key answers and moves on. <b>Not the same</b> is remembered, so the pair never comes back.</li>
+        <li>Any two people can be compared from anywhere: a search result, a person, a row on a page. Three or more with one name can be joined in one go.</li>
+        <li>Only the strongest kind can be joined in bulk, from a list the owner has looked at. Same name alone is always one at a time.</li>
+      </ul>
+      <p class="truth">Real: pages 31 and 34 as printed, Oscar's two records and his piece of 25 in our October build, 706, and the Jasper and Catherine pairs. Sample: 1,180, 212 and 431.</p>
+    </div>
+
+    <!-- 6: two people in one -->
+    <div class="screen" id="screen-split">
+      <div class="cap"><span class="k">Screen 6</span><h3 style="margin:0">Two people in one: split them apart</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/duplicates/split</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span>Pages</span><span>People</span><span>Families</span><span class="on">Duplicates</span><span>Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="wb dup">
+          <div class="rail">
+            <div class="it"><span>Maybe the same person</span><span>2,529</span></div>
+            <div class="it on"><span>Maybe two people in one</span><span>831</span></div>
+            <h5 style="margin-top:12px">Why we think so</h5>
+            <div class="it on"><span>Built from far-apart pages</span><span>831</span></div>
+            <div class="it"><span>Dates that disagree</span><span>—</span></div>
+            <h5 style="margin-top:12px">Up next</h5>
+            <div class="it on"><span>Jasper</span><span>7 pages</span></div>
+            <div class="it"><span>Catharine ———</span><span>5 pages</span></div>
+            <div class="it"><span>Michael</span><span>4 pages</span></div>
+            <div class="it"><span>Emma</span><span>2 pages</span></div>
+          </div>
+          <div class="pagepane" style="background:var(--cream)">
+            <div class="pbar"><b>“Jasper” is made from these 7 entries</b><span class="sp">tick the ones to split off</span></div>
+            <div class="ents">
+              <div class="ent on"><span class="h"><span>Page 133</span><i class="ck on"></i></span><q>C: Bertha, May, James, Jasper.</q><span class="sub">Own entry on this page: Jasper Earl Wexley, b Aug. 28, 1908</span></div>
+              <div class="ent on"><span class="h"><span>Page 236</span><i class="ck on"></i></span><q>C: Jasper, Frederick, Eugene, Eleanor, Paul…</q><span class="sub">Own entry on this page: Jasper Clayton Hollis, b May 24, 1920</span></div>
+              <div class="ent on"><span class="h"><span>Page 304</span><i class="ck on"></i></span><q>C: Louis, Charles, Ettie, John, Dan, Mary, Fred, Joe, Mattie, Otis, Jasper, Frank.</q><span class="sub">Own entry on this page: Jasper Garrow</span></div>
+              <div class="ent on"><span class="h"><span>Page 568</span><i class="ck on"></i></span><q>Homer, Clarence, Marcella, Margaret, Hazel, Jasper, Lester, James.</q><span class="sub">A list carried over from page 567</span></div>
+              <div class="ent on"><span class="h"><span>Page 806</span><i class="ck on"></i></span><q>C: Maud, Jasper, Iva, Roscoe, Twins, Ray, Vera…</q><span class="sub">Own entry on this page: Jasper Ira Thornberry, b Mar. 18, 1889</span></div>
+              <div class="ent on"><span class="h"><span>Page 844</span><i class="ck on"></i></span><q>Jacob, Elizabeth, Jasper, Edna, Laura, Ella, Raymond…</q><span class="sub">Own entry on this page: Jasper H. Marlow, b May 30, 1909</span></div>
+              <div class="ent"><span class="h"><span>Page 964</span><span class="sub">stays as “Jasper”</span></span><q>C: Jasper, Lottie, Clayton, Goldie, Mary…</q><span class="sub">Own entry on this page: Jasper Halley Brannock, b July 2, 1892</span></div>
+            </div>
+          </div>
+          <div class="side">
+            <span><span class="chip bad">Built from 7 pages</span> <span class="sub">1 of 831</span></span>
+            <div class="q">This “Jasper” is seven different boys, each in a different family's list of children.</div>
+            <div class="box"><b>Why</b><div class="sub" style="margin-top:4px">The seven entries are a first name and nothing else, on pages 133 to 964. Nothing joins them but the name.</div></div>
+            <div class="box"><b>What splitting does</b><div class="sub" style="margin-top:4px">Each Jasper becomes his own person, back in the list that names him. Then each is offered as the same person as the Jasper entry on his own page.</div></div>
+            <div class="acts">
+              <span class="btn pri"><kbd>↵</kbd>Split into 7 people<small>One per page. Every fact keeps its page.</small></span>
+              <span class="btn">Split off the 6 ticked</span>
+              <span class="btn">They are one person</span>
+            </div>
+            <div class="foot"><span><kbd style="font:700 11px var(--mono)">Z</kbd> undo</span><span>Next →</span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>A wrong join is the mistake that hides itself: one person with too many pages. The list shows them, and every person's own page says what they are made from.</li>
+        <li>Each entry is a card with its printed line, so the owner sees at once whether these are one person.</li>
+        <li>Split, then join each half where it belongs: the same two tools, one after the other, as merge review uses them.</li>
+      </ul>
+      <p class="truth">Real: the merged “Jasper” in our October build is made from these seven entries, quoted as printed on these pages, and each page's own Jasper entry is printed as shown. The 831 are people built from pages more than 40 scans apart; some are rightly one person, such as the author.</p>
+    </div>
+
+    <!-- 7: families -->
+    <div class="screen" id="screen-family">
+      <div class="cap"><span class="k">Screen 7</span><h3 style="margin:0">Families: edit, add or delete</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/families/oscar-fenwick</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span>Pages</span><span>People</span><span class="on">Families</span><span>Duplicates</span><span>Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="fam">
+          <div class="fcol">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="fhead">Oscar Fenwick and Flora Merriman</span><span class="btn">+ New family</span></div>
+            <div class="sub">Page 34 · 4 children in the draft</div>
+            <div class="rel">
+              <div><span class="r">Husband</span><span><b>Oscar Fenwick</b><br><span class="sub">d about 1920 · p. 34</span></span><span class="mini"><span class="btn">Change…</span></span></div>
+              <div><span class="r">Wife</span><span><b>Flora Merriman</b><br><span class="sub">later m “a man by the name of Aldous” · p. 34</span></span><span class="mini"><span class="btn">Change…</span></span></div>
+            </div>
+            <b>Children</b>
+            <div class="rel">
+              <div><span class="r">Daughter</span><span><b>Esther Fenwick</b><br><span class="sub">8 · “is m and lives in Baltimore, Md.”</span></span><span class="mini"><span class="btn">Move…</span><span class="btn">Remove</span></span></div>
+              <div class="flag"><span class="r">Son</span><span><b>John Fenwick</b><br><span class="sub">printed 6, under a 7</span></span><span class="mini"><span class="btn">Move…</span><span class="btn">Remove</span></span></div>
+              <div class="flag"><span class="r">Daughter</span><span><b>Cora Fenwick</b><br><span class="sub">printed 6, under a 7</span></span><span class="mini"><span class="btn">Move…</span><span class="btn">Remove</span></span></div>
+              <div class="flag"><span class="r">Daughter</span><span><b>Hannah Yeomans</b><br><span class="sub">printed 5, under a 7</span></span><span class="mini"><span class="btn">Move…</span><span class="btn">Remove</span></span></div>
+            </div>
+            <div class="tools"><span class="btn">+ Child</span><span class="btn">+ Spouse</span><span class="btn">Remove the marriage</span><span class="btn">Split this family</span><span class="btn" style="color:var(--terra-dark)">Delete this family</span></div>
+          </div>
+          <div class="pagepane">
+            <div class="pbar"><b>Page 34</b><span>scan 50</span></div>
+            <div class="paper" style="font-size:14px;padding:18px 24px">
+              7. Oscar Fenwick, the youngest of 16 children, <span class="dim">…</span> He was m to Flora Merriman a sister to Elsie Fenwick's husband. After Oscar's death Flora m a man by the name of Aldous. C: Esther.<br>
+              8. Esther Fenwick is m and lives in Baltimore, Md.<br>
+              <mark class="h2">6. John Fenwick.</mark><br>
+              <mark class="h2">6. Cora Fenwick.</mark><br>
+              <mark class="h2">5. Hannah Yeomans</mark>, b Oct. 12, 1817, d near Glenmore, Frederick Co., Md., Nov. 5, 1868; m John Yardley <span class="dim">…</span>
+            </div>
+          </div>
+          <div class="side">
+            <b>Move John and Cora Fenwick to…</b>
+            <div class="srch big">Mary Yeomans</div>
+            <div class="sugg"><span class="chip">Suggested</span> <b>Mary Yeomans and ——— Fenwick</b>, page 31<br><q>5. Mary Yeomans, m ——— Fenwick; both dec'd. C: George, John, Cora.</q><div class="sub" style="margin-top:4px">A 6 belongs to the 5 above it. Their list names John and Cora.</div>
+              <div class="acts2"><span class="btn sage">Move them here</span></div></div>
+            <div class="box"><b>Mary Yeomans</b><div class="sub">12 more in the book · <b>show all</b></div></div>
+            <div class="sub">Hannah Yeomans is printed 5. She is offered under Catharine Thornbury and Jacob Yeomans, page 31, whose list is “Catharine, Mary, Hannah”.</div>
+            <div class="foot"><span><kbd style="font:700 11px var(--mono)">Z</kbd> undo</span><span>Next family to check →</span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>A family is a couple and their children, edited as one: change either partner, add, move or remove a child, remove the marriage, split it, or delete it.</li>
+        <li><b>+ New family</b> makes a family the draft missed, from people already in the tree or from words on a page.</li>
+        <li>Move… searches the whole tree and puts the family the book's numbers point to first, with its printed line.</li>
+        <li>A child with a printed number that cannot belong under this parent is marked, as tree review marks a wrong link.</li>
+      </ul>
+      <p class="truth">Real: page 34 as printed, and Oscar's family as our October build has it, with John, Cora (6) and Hannah (5) under him (7). Page 31's lines are as printed. “12 more” is a sample.</p>
+    </div>
+
+    <!-- 8: people and search -->
+    <div class="screen" id="screen-people">
+      <div class="cap"><span class="k">Screen 8</span><h3 style="margin:0">People: search the book, and every name in it</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/people?q=John+Thornbury</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span>Pages</span><span class="on">People</span><span>Families</span><span>Duplicates</span><span>Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="ppl">
+          <div class="sbar"><span class="srch big">John Thornbury</span><span class="fchips"><span class="on">People · 81</span><span>Words in the text · 72 pages</span><span>Places</span><span>Years</span><span>Pages</span></span></div>
+          <div class="rail" style="border-right:1px solid var(--rule)">
+            <h5>Every name · Thornbury</h5>
+            <div class="sub" style="margin-bottom:8px">3,968 people. Spellings: Thornberry 240, Thornbery 61, Thornburg 37</div>
+            <table class="rows">
+              <thead><tr><th>Name</th><th style="text-align:right">People</th><th style="text-align:right">Pieces</th></tr></thead>
+              <tbody>
+                <tr class="sel"><td><b>John</b></td><td class="num">81</td><td class="num">68</td></tr>
+                <tr><td>Mary</td><td class="num">60</td><td class="num">54</td></tr>
+                <tr><td>Elizabeth</td><td class="num">48</td><td class="num">47</td></tr>
+                <tr><td>Daniel</td><td class="num">46</td><td class="num">38</td></tr>
+                <tr><td>Jacob</td><td class="num">36</td><td class="num">26</td></tr>
+                <tr><td>Sarah</td><td class="num">36</td><td class="num">35</td></tr>
+                <tr><td>Joseph</td><td class="num">33</td><td class="num">31</td></tr>
+                <tr><td>William</td><td class="num">27</td><td class="num">26</td></tr>
+                <tr><td>Abraham</td><td class="num">25</td><td class="num">19</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span><b>John Thornbury</b> <span class="sub">81 people in 68 pieces · 16 with a birth date</span></span><span class="tools"><span class="btn">Compare the ticked</span><span class="btn sage">Same person</span></span></div>
+            <table class="rows">
+              <thead><tr><th style="width:4%"></th><th style="width:20%">Born – died</th><th>Family</th><th style="width:13%">Pages</th><th style="width:12%;text-align:right">In a piece of</th></tr></thead>
+              <tbody>
+                <tr><td><i class="ck"></i></td><td>1788 – 1867</td><td>m Christena Marlow</td><td>89, 107</td><td class="num">30</td></tr>
+                <tr><td><i class="ck"></i></td><td>about 1784 – 1841</td><td>m Mary Eve Gage</td><td>355, 362</td><td class="num">12</td></tr>
+                <tr><td><i class="ck"></i></td><td>1800 – 1884</td><td>m Rebecca Arnold</td><td>417</td><td class="num">49</td></tr>
+                <tr><td><i class="ck"></i></td><td>1800 – 1874</td><td>son of Henry Thornbury and Elizabeth Fenner · m Maria Ostrander</td><td>843</td><td class="num">1,708</td></tr>
+                <tr><td><i class="ck"></i></td><td>1823 – 1898</td><td>son of Peter Thornbery · m Anna Mallory</td><td>614</td><td class="num">104</td></tr>
+                <tr class="fl"><td><i class="ck"></i></td><td>1820 – 1787 <span class="chip warn">dates</span></td><td>m Elizabeth Meeks</td><td>348</td><td class="num">2</td></tr>
+                <tr class="fl"><td><i class="ck"></i></td><td>1830 – 1832</td><td>no family <span class="chip warn">3 pages</span></td><td>46, 63, 64</td><td class="num">1</td></tr>
+                <tr><td colspan="5" class="sub">… and 74 more: 65 with no dates, most of them a name in a list of children. Sort by page, by piece or by year.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>One search box on every screen. It finds people by name and spelling, and also finds the words on the pages, so a person the draft missed can still be found in the text.</li>
+        <li>The name list is the book's own index made live: each name, how many people carry it and in how many pieces. Many people in many pieces is where joins are waiting.</li>
+        <li>Tick two or more to compare them side by side, or to join them. Every row opens the person, their family or their page.</li>
+      </ul>
+      <p class="truth">Real, from our October build: every count on this screen, the seven John Thornburys and their pages, the 1820 – 1787 dates on page 348, and the 72 pages whose text says “John Thornbury”.</p>
+    </div>
+
+    <!-- E: person -->
+    <div class="screen" id="screen-person">
+      <div class="cap"><span class="k">Screen 9</span><h3 style="margin:0">A person: every fact with its page, every relative editable</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/people</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span>Pages</span><span class="on">People</span><span>Families</span><span>Duplicates</span><span>Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="person">
+          <div>
+            <div class="sub">Elder Daniel's line · generation 5</div>
+            <div class="pname">Mary Ann Danforth</div>
+            <div class="sub">1822 to 1896 · on page 103</div>
+            <dl class="facts">
+              <div><dt>Born</dt><dd style="margin:0">Jan. 1, 1822 · Washington Co., Pa.</dd><span class="chip">p. 103</span></div>
+              <div><dt>Married</dt><dd style="margin:0">July 26, 1838 · Allen Co., O.</dd><span class="chip">p. 103</span></div>
+              <div><dt>Died</dt><dd style="margin:0">June 20, 1896 · Paulding Co., O.</dd><span class="chip">p. 103</span></div>
+              <div><dt>Buried</dt><dd style="margin:0">Ridge cemetery, east of Harlan, O.</dd><span class="chip">p. 103</span></div>
+            </dl>
+            <b>From the book</b>
+            <div class="story" style="margin-top:6px">“Mary Ann and Elijah lie buried in Ridge cemetery east of Harlan, O. They lived in Allen Co., O., for many years before moving to Paulding Co., O. After her father's death Mrs. Pruitt was taken into the home of her uncle Michael Thornbury and moved with his family from Washington Co., Pa., to Allen Co., O., about 1835.” <span class="chip">p. 103</span></div>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="btn">Edit facts</span><span class="btn">Add a note</span><span class="btn">Same person as…</span><span class="btn">Split…</span><span class="btn">Leave out of the tree</span><span class="btn">Delete</span></div>
+          </div>
+          <div>
+            <b>Family</b>
+            <div class="rel">
+              <div><span class="r">Husband</span><span><b>Elijah J. Pruitt</b><br><span class="sub">1816 to 1883 · “a pioneer minister of Allen Co., O.”</span></span><span class="chip">p. 103</span></div>
+              <div class="flag"><span class="r">His father</span><span><b>Andrew Jackson</b><br><span class="sub">The page says “son of Andrew Jackson and Mary Jane (Galloway) Pruitt”. Surname Pruitt?</span></span><span class="btn">Fix</span></div>
+              <div><span class="r">His mother</span><span><b>Mary Jane (Galloway) Pruitt</b></span><span class="chip">p. 103</span></div>
+            </div>
+            <b>Her parents</b>
+            <div class="rel">
+              <div><span class="r">Father</span><span><b>John Danforth</b><br><span class="sub">died Washington Co., Pa.</span></span><span class="chip">p. 103</span></div>
+              <div><span class="r">Mother</span><span><b>Mary “Polly” Thornbury</b><br><span class="sub">born “probably early in 1790”</span></span><span class="chip">p. 103</span></div>
+            </div>
+            <b>Brothers and sisters</b> <span class="sub">“C: Mary Ann, Sarah, son, Rachel, Susie.”</span>
+            <div class="rel">
+              <div><span class="r">Sister</span><span><b>Sarah Danforth</b></span><span class="chip">p. 103</span></div>
+              <div><span class="r">Brother</span><span><b>son Danforth</b> <span class="chip plain">no name printed</span></span><span class="chip">p. 103</span></div>
+              <div><span class="r">Sisters</span><span><b>Rachel Danforth</b> · <b>Susie Danforth</b></span><span class="chip">p. 103</span></div>
+            </div>
+            <span class="btn">Edit relationship…</span> <span class="btn">Add a relative</span> <span class="btn">Open the family</span>
+          </div>
+          <div style="background:#ece4d3">
+            <div class="pbar" style="margin-bottom:10px"><b>Page 103</b><span class="sp btn">Open page</span></div>
+            <div class="paper" style="padding:16px 18px;font-size:13.5px">
+              <span class="dim">C: Mary Ann, Sarah, son, Rachel, Susie.</span><br>
+              5. <mark>Mary Ann Danforth</mark>, b Washington Co., Pa., Jan. 1, 1822, d Paulding Co., O., June 20, 1896; m Allen Co., O., July 26, 1838, Elijah J. Pruitt, b Aug. 1, 1816, d Paulding Co., O., Nov. 12, 1883, son of <mark class="h2">Andrew Jackson and Mary Jane (Galloway) Pruitt</mark>; Mary Ann and Elijah lie buried in Ridge cemetery east of Harlan, O.
+            </div>
+            <div style="margin-top:14px"><b>History</b></div>
+            <div class="hist" style="margin-top:6px"><div>Read from page 103 on 14 December</div><div>No changes by you yet</div></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>Every fact carries a page chip in the highlighter colour the public site already uses for citations. Pressing one shows the line.</li>
+        <li>“From the book” is the narrative Lewis missed: the passage about this person, word for word.</li>
+        <li>A relative with a question shows it in place, with the printed words that raise it. A hedged date keeps its hedge.</li>
+        <li>A child the book did not name says so, and is never given an invented name.</li>
+        <li>Every relative has Edit relationship…, as in tree review: change, remove or add a parent, spouse or child. Split… shows the entries the person is made from.</li>
+      </ul>
+      <p class="truth">All of this is page 103 as printed, including “Andrew Jackson”, which our build stored without the surname Pruitt.</p>
+    </div>
+
+    <!-- 10: changes -->
+    <div class="screen" id="screen-changes">
+      <div class="cap"><span class="k">Screen 10</span><h3 style="margin:0">Changes: everything the owner did, and Undo</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/changes</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span>Pages</span><span>People</span><span>Families</span><span>Duplicates</span><span>Your tree</span><span class="on">Changes</span><span>Download</span></span></div>
+        <div class="chg">
+          <div>
+            <div class="lhead" style="margin-bottom:8px"><div><div class="say">Your changes · 9 today</div><div class="sub">Newest first. Undo any one, in any order.</div></div><span class="fchips"><span class="on">All</span><span>Joins</span><span>Splits</span><span>Deletes</span><span>Edits</span><span>Pages</span></span></div>
+            <table class="rows">
+              <tbody>
+                <tr><td style="width:9%" class="sub">10:42</td><td><b>Same person</b>: Oscar (p. 31) and Oscar Fenwick (p. 34)</td><td style="width:11%"><span class="btn">Undo</span></td></tr>
+                <tr><td class="sub">10:40</td><td><b>Moved</b> John Fenwick and Cora Fenwick from Oscar Fenwick's family to Mary Yeomans and ——— Fenwick's</td><td><span class="btn">Undo</span></td></tr>
+                <tr><td class="sub">10:39</td><td><b>Moved</b> Hannah Yeomans to Catharine Thornbury and Jacob Yeomans's family</td><td><span class="btn">Undo</span></td></tr>
+                <tr><td class="sub">10:31</td><td><b>Split</b> “Jasper” into 7 people, pages 133 to 964</td><td><span class="btn">Undo</span></td></tr>
+                <tr><td class="sub">10:26</td><td><b>Deleted</b> the family made up for Grace Calder (3 people), kept “m ——————. C: 2.” as a note · p. 97</td><td><span class="btn">Undo</span></td></tr>
+                <tr><td class="sub">10:22</td><td><b>Parents set</b> for 12 children: Sarah Thornbury and Robert Pell · p. 262</td><td><span class="btn">Undo</span></td></tr>
+                <tr><td class="sub">10:20</td><td><b>Parents set</b> for 10 children: John Baker Pell and Harriet Rennick · p. 262</td><td><span class="btn">Undo</span></td></tr>
+                <tr><td class="sub">10:18</td><td><b>Deleted</b> Abbott, Barlow and Crane: only mentioned · p. 262</td><td><span class="btn">Undo</span></td></tr>
+                <tr><td class="sub">10:15</td><td><b>Page 262 finished</b></td><td><span class="btn">Undo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <b>Where the tree stands</b>
+            <div class="sub" style="font-size:13px">6,005 pieces when we delivered it. 5,971 now.</div>
+            <div class="box"><b>Undoing an older change</b><div class="sub" style="margin-top:4px">If a later change depends on it, the screen names that change and asks before undoing both.</div></div>
+            <div class="box"><b>The first draft</b><div class="sub" style="margin-top:4px">Never altered. It can be downloaded again exactly as we made it, and every change here can be replayed onto a fresh draft.</div></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>Every tool writes one line here, in the owner's words, with its page.</li>
+        <li>Undo works on any line, not only the last, so a doubt about an early decision never means starting again.</li>
+        <li>The list is also the owner's record of the work, for someone who audits the way Lewis did. It downloads with the tree.</li>
+      </ul>
+      <p class="truth">Each line is one of the fixes shown on screens 3 to 7. The times and 5,971 are samples.</p>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>How Lewis finds the mistakes</h3>
+        <ul class="plain">
+          <li><b>To check, then Next.</b> The likely mistakes in one list, worst first, walked one at a time.</li>
+          <li><b>Page by page,</b> his own method: every page marked with how many of its rows need a look.</li>
+          <li><b>By name.</b> Search any name, place, year, page or word in the text; every name lists how many people and pieces carry it.</li>
+          <li><b>Duplicates.</b> Who is probably printed twice, and who is probably two people in one.</li>
+          <li><b>On the tree he is reading,</b> with the likely mistakes marked (section 3).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>How Lewis corrects them</h3>
+        <ul class="plain">
+          <li><b>On the page:</b> correct, add or delete any row; set parents and spouses; read the page again.</li>
+          <li><b>In a family:</b> change a partner, add, move or remove a child, make a missing family, delete a made-up one.</li>
+          <li><b>Join and split:</b> Same person, Not the same, and splitting one person into the people they really are.</li>
+          <li><b>On a person:</b> edit any fact, any relative.</li>
+          <li><b>All of it undoes,</b> one change at a time, in any order.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tree">
+  <div class="wrap">
+    <div class="n">3 · LEWIS AT HIS TREE</div>
+    <h2>He opens his tree and finds his family in pieces</h2>
+    <div class="prose">
+      <p>Put yourself where Lewis was. He uploaded his book, we read it, and he is looking at his tree online. Most of what is wrong is one kind of mistake: a person printed twice, once in their parents' list of children and once in their own entry a page or two later, and the draft did not join the two. Most of the rest are children printed under a parent and left unlinked, often across a page turn. That is how his file came to be in 6,005 pieces, and why his finished one is in 320.</p>
+      <p>The team lead's two questions, which every tool in section 2 answers. This section shows the one made for his main finding, a tree in pieces, on his own book:</p>
+      <ol class="qs"><li><b>How can Lewis find the mistakes easily?</b></li><li><b>How can Lewis correct the mistakes easily?</b></li></ol>
+    </div>
+    <div class="ev">
+      <div><b>18 pieces</b><p>Pages 31 to 34 print one branch: Catharine Thornbury and Jacob Yeomans, their daughter Mary, her son Henry Amos Fenwick, his children and theirs. Our build has that branch in 18 separate pieces.</p></div>
+      <div><b>8.9%</b><p>of people sit in the four largest trees of our build. In Lewis's finished file it is 92%. The difference is joins.</p></div>
+      <div><b>8,610 · 10,694</b><p>children with no family of their own, and people with a family but no parents. Every missed join has one of each.</p></div>
+      <div><b>706 of 13,980</b><p>Pairing those two groups by name alone gives 13,980 pairs, too many to read. Asking that the child's own entry follow within three pages leaves 706, each with exactly one match.</p></div>
+    </div>
+    <p class="small prose">All four from our October build of the book: 27,628 people in 7,277 pieces. Lewis's file came from a later build: 26,021 people in 6,005.</p>
+
+    <div class="prose"><h3>Finding them: marked on the tree he is reading</h3>
+      <p>Lewis does not have to go looking. The tree he is reading marks where it is probably broken: a child who ends where the book goes on, a head of family with no parents whom the book places in a family. The branch on screen says how many pieces it is in, and the header keeps one number for the whole tree.</p></div>
+
+    <!-- A: your tree -->
+    <div class="screen" id="screen-tree">
+      <div class="cap"><span class="k">Screen A</span><h3 style="margin:0">Your tree, with the likely mistakes marked on it</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/tree#henry-amos-fenwick</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span>Pages</span><span>People</span><span>Families</span><span>Duplicates</span><span class="on">Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="treehd">
+          <span>Elder Daniel's line › Catharine Thornbury › Mary Yeomans › <b style="color:var(--ink)">Henry Amos Fenwick</b></span>
+          <span class="sp"><span class="pieces">6,005 pieces</span><span class="sub">none joined yet</span></span>
+          <span class="chip bad">Likely mistakes shown</span>
+          <span class="find">Find a person…</span>
+        </div>
+        <div class="tree">
+          <div class="chart">
+            <div class="ghost">Probably his parents: <b>Mary Yeomans</b> and <b>——— Fenwick</b>, whose children are “George, John, Cora” · p. 31</div>
+            <div class="vl"></div>
+            <div class="couple">
+              <div class="pc dup"><span class="mk">no parents</span><b>Henry Amos Fenwick</b><span class="sub">b Aug. 2, —— · farmer, lumberman</span></div>
+              <span class="amp">m</span>
+              <div class="pc"><b>Ada Moss</b><span class="sub">b Ashby Valley, Md. · d Jan., 1928</span></div>
+            </div>
+            <div class="vl"></div>
+            <div class="kids">
+              <div class="pc dup"><span class="mk">also p. 31</span><b>Milton</b><span class="sub">ends here</span></div>
+              <div class="pc dup sel"><span class="mk">also p. 33</span><b>Edward</b><span class="sub">ends here</span></div>
+              <div class="pc dup"><span class="mk">also p. 33</span><b>“Lum”</b><span class="sub">ends here</span></div>
+              <div class="pc dup"><span class="mk">also p. 33</span><b>William</b><span class="sub">ends here</span></div>
+              <div class="pc"><b>Minnie</b><span class="sub">pages 31, 34</span></div>
+              <div class="pc"><b>Henry</b><span class="sub">pages 31, 34</span></div>
+              <div class="pc"><b>Elsie</b><span class="sub">pages 31, 34</span></div>
+              <div class="pc"><b>Carrie</b><span class="sub">pages 31, 34</span></div>
+              <div class="pc"><b>Bertha</b><span class="sub">pages 31, 34</span></div>
+              <div class="pc dup"><span class="mk">also p. 34</span><b>Oscar</b><span class="sub">ends here</span></div>
+            </div>
+            <div class="lane">
+              <h5>Probably the same five, each in a separate piece of your tree</h5>
+              <div class="lp"><b>George Milton Fenwick</b>and Helen<span class="sub">2 people · p. 31</span></div>
+              <div class="lp sel"><b>Edward Fenwick</b>and Jennie Hartwell<span class="sub">2 people · p. 33</span></div>
+              <div class="lp"><b>Christopher Columbus “Lum” Fenwick</b><span class="sub">2 people · p. 33</span></div>
+              <div class="lp"><b>William Hamilton Fenwick</b>Minerva and 11 children<span class="sub">13 people · p. 33</span></div>
+              <div class="lp"><b>Oscar Fenwick</b>and Flora Merriman<span class="sub">25 people · p. 34</span></div>
+            </div>
+          </div>
+          <div class="tside">
+            <div><div class="say" style="font-size:1.2rem;margin:0">This branch is in 18 pieces.</div>
+              <div class="sub">The book prints it on pages 31 to 34 as one family.</div></div>
+            <div class="kinds">
+              <div><span class="cnt">7</span><span>people printed twice: in their parents' children, and in their own entry</span></div>
+              <div><span class="cnt">9</span><span>children not linked to the parent their number puts them under, several across a page turn</span></div>
+              <div><span class="cnt">1</span><span>wife whose husband and children are over the page</span></div>
+              <div class="am"><span class="cnt">3</span><span>children under the wrong parent: numbered 6 and 5, under a 7</span></div>
+            </div>
+            <span class="btn pri" style="text-align:center">Fix this branch · 20 changes</span>
+            <div class="pop">
+              <b>Edward is here twice</b>
+              <div class="cmp">
+                <div><span class="sub">In his parents' children · p. 31</span><br>“C: Milton, <mark>Edward</mark>, “Lum”, William, …”<br><span class="sub">no wife, no children</span></div>
+                <div><span class="sub">His own entry · p. 33</span><br>“7. <mark>Edward Fenwick</mark>, m Jennie Hartwell. No issue.”<br><span class="sub">no parents</span></div>
+              </div>
+              <div class="sub">Second in the list of children, and the second entry numbered 7 after it.</div>
+              <div class="acts2"><span class="btn sage"><kbd>J</kbd>Same person</span><span class="btn"><kbd>N</kbd>Not the same</span></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>The mistake is drawn where he is reading. A child who ends where the book goes on carries the page of their own entry.</li>
+        <li>A head of family with no parents shows, above him, the family the book probably puts him in.</li>
+        <li>The panel counts the pieces of the branch on screen, so a family in 18 pieces is stated, not discovered by scrolling.</li>
+        <li>One mistake is fixed right here with one key. The whole branch is one button.</li>
+        <li>The header keeps one number, the pieces in his tree, and every fix lowers it.</li>
+        <li>The search box finds anyone in the book: 81 John Thornburys in 68 pieces read as one line, with Compare (screen 8).</li>
+      </ul>
+      <p class="truth">Real: pages 31 to 34 as printed, the children, the five entries that follow, every piece size, and the 18 pieces, all from our October build. Five of the ten children were joined to their entries and five were not. 6,005 is Lewis's file.</p>
+    </div>
+
+    <div class="prose"><h3>Fixing them: a branch at a time, with the pages beside it</h3>
+      <p>The book prints families, so its mistakes come in families. Fixing a branch shows every change the book's own numbers support, each with its two entries on the page and a one-line reason, and makes them with one key. Any of them can be unticked first.</p></div>
+
+    <!-- B: fix the branch -->
+    <div class="screen" id="screen-branch">
+      <div class="cap"><span class="k">Screen B</span><h3 style="margin:0">Fix this branch: 20 changes, one look</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/tree/fix#henry-amos-fenwick</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span>Pages</span><span>People</span><span>Families</span><span>Duplicates</span><span class="on">Your tree</span><span>Changes</span><span>Download</span></span></div>
+        <div class="wb">
+          <div class="rail">
+            <h5>Changes for this branch</h5>
+            <div class="sub">20 found on pages 31 to 34 · all ticked</div>
+            <div class="prog"><u style="width:20%"></u></div>
+            <h5>Printed twice · 7</h5>
+            <div class="jn"><i class="ck on"></i><span>Catharine = Catharine Yeomans</span></div>
+            <div class="jn"><i class="ck on"></i><span>George = Henry Amos</span></div>
+            <div class="jn"><i class="ck on"></i><span>Milton = George Milton</span></div>
+            <div class="jn on"><i class="ck on"></i><span>Edward = Edward</span></div>
+            <div class="jn"><i class="ck on"></i><span>“Lum” = Christopher Columbus “Lum”</span></div>
+            <div class="jn"><i class="ck on"></i><span>William = William Hamilton</span></div>
+            <div class="jn"><i class="ck on"></i><span>Oscar = Oscar</span></div>
+            <h5>Child of · 9</h5>
+            <div class="jn"><i class="ck on"></i><span>8 children numbered 8 → George Milton</span></div>
+            <div class="jn"><i class="ck on"></i><span>Silvia Lorane → William Hamilton</span></div>
+            <h5>Over the page · 1</h5>
+            <div class="jn"><i class="ck on"></i><span>Blanche Eleanor, wife of Earl Lee Tolliver</span></div>
+            <h5>Wrong parent · 3</h5>
+            <div class="jn"><i class="ck on"></i><span>John, Cora, Hannah: not Oscar's</span></div>
+          </div>
+          <div class="pagepane">
+            <div class="pbar"><b>Pages 31 and 33</b><span>scans 47 and 49</span><span class="sp btn">Scan</span><span class="btn" style="background:var(--ink);color:#fff;border-color:var(--ink)">Text</span></div>
+            <div class="paper" style="font-size:14.5px;padding:22px 30px">
+              <div class="rh">DESCENDANTS OF ELDER DANIEL THORNBURY &nbsp; 31</div>
+              5. Mary Yeomans, m ——— Fenwick; both dec'd. C: George, John, Cora.<br>
+              6. Henry Amos Fenwick, b Aug. 2, ——, m Frederick Co., Md., Ada Moss, b Ashby Valley, Frederick Co., Md., d Jan., 1928. Ref. Farmer, lumberman. C: Milton, <mark>Edward</mark>, “Lum”, William, Minnie, Henry, Elsie, Carrie, Bertha, 6 others who d y, Oscar.<br>
+              <mark class="h2">7.</mark> George Milton Fenwick who writes his name Milton G. Fenwick, b near Emberton, Frederick Co., Md., Sept. 2, 1876 <span class="dim">…</span>
+              <div class="cut">page 33</div>
+              <mark class="h2">7.</mark> <mark>Edward Fenwick</mark>, m Jennie Hartwell. No issue.<br>
+              7. Christopher Columbus “Lum” Fenwick, m —— ———. C: One son.<br>
+              7. William Hamilton Fenwick, b near Emberton, Md., July 12, 1882, m Thornton, Md., Apr. 26, 1913, Minerva Viola Whitcomb <span class="dim">…</span>
+            </div>
+          </div>
+          <div class="side">
+            <span><span class="chip bad">Printed twice</span> <span class="sub">4 of 20</span></span>
+            <div class="q">Edward, in Henry Amos's children, is the Edward Fenwick who married Jennie Hartwell.</div>
+            <div class="box"><b>Why</b><div class="sub" style="margin-top:4px">He is second in the list of children, and the second entry numbered 7 after it is his. Given name and surname agree, and nothing on either page disagrees.</div></div>
+            <div class="box"><b>What the 20 changes do</b><div class="sub" style="margin-top:4px">18 pieces become one branch under Catharine Thornbury and Jacob Yeomans. Your tree goes from 6,005 pieces to 5,988. John, Cora and Hannah move to the parents their numbers give them. Every fact keeps its page.</div></div>
+            <div class="acts">
+              <span class="btn pri"><kbd>↵</kbd>Make all 20 changes<small>Any one of them can be undone later, alone or all together.</small></span>
+              <span class="btn"><kbd>N</kbd>Not this one<small>Unticks it here, and it is never suggested again.</small></span>
+              <span class="btn"><kbd>↓</kbd>Look at the next one</span>
+            </div>
+            <div class="foot"><span><kbd style="font:700 11px var(--mono)">Z</kbd> undo · <kbd style="font:700 11px var(--mono)">E</kbd> join someone else instead</span><span>Next: the next branch in pieces</span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>One look, one key: the branch's changes are listed, ticked, and made together. Looking at each is allowed, never required.</li>
+        <li>Every change is shown as the two entries on the page, highlighted, with the reason in one sentence.</li>
+        <li>The effect is stated before the key is pressed: pieces before and after, and who moves.</li>
+        <li>The numbers the book prints do the work: a 7 after a list of children is one of them, an 8 belongs to the 7 above it, a 6 cannot be a 7's child.</li>
+        <li>“Not this one” is remembered, so the same question never comes back.</li>
+        <li>Nothing here changes the draft we made. Each change is a line in the history, and any line can be taken back.</li>
+      </ul>
+      <p class="truth">Real: pages 31 and 33 as printed, and the 20 changes, read off pages 31 to 34 against our October build. 6,005 and 5,988 count from Lewis's file.</p>
+    </div>
+
+    <div class="prose"><h3>How the suggestions are found</h3>
+      <p>Each is a rule in code over the extracted entries and the numbers the book prints. None asks a model. The book's register style is what makes them strong: a list of children, then each child's own numbered entry in the same order.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th style="width:17%">Lewis sees</th><th style="width:38%">How it is found</th><th style="width:25%">In this book</th><th>Today</th></tr></thead>
+      <tbody>
+        <tr><td><b>Printed twice</b></td><td>A child in a list of children, with no family of their own, and an entry with the same given name and surname that follows within a few pages, numbered one generation deeper, in the order of the list. A nickname in quotes or a middle name counts (“Lum”, George Milton).</td><td>706 children whose same-name entry follows within three pages, one match each. 7 in the Fenwick branch.</td><td><span class="tag part">partly</span><br><span class="small">the merge joined 5 of Henry Amos Fenwick's 10 children to their entries and missed 5</span></td></tr>
+        <tr><td><b>Child of</b></td><td>An entry numbered one generation deeper than the nearest entry above it, with no parents in the tree. That entry is the parent, across a page turn too.</td><td>9 in the Fenwick branch: 8 under George Milton, and Silvia Lorane, carried to the top of page 34.</td><td><span class="tag new">new</span></td></tr>
+        <tr><td><b>Over the page</b></td><td>An entry that stops mid-sentence at the foot of a page, and a next page that starts without a number: the two are one entry, and the spouse and children named after the turn are hers.</td><td>Blanche Eleanor Fenwick, cut off at the foot of page 32 (“b near Emberton, Md.,”), carried on at the top of page 33 with her marriage to Earl Lee Tolliver and their children.</td><td><span class="tag new">new</span></td></tr>
+        <tr><td><b>Wrong parent</b></td><td>A child whose printed number is not one deeper than the parent it is linked to.</td><td>John and Cora (6) and Hannah (5), linked under Oscar (7).</td><td><span class="tag new">new</span></td></tr>
+        <tr><td><b>Same name elsewhere</b></td><td>Same given name and surname, dates that do not disagree, in different pieces.</td><td>13,980 pairs by name alone, so never a list and never in bulk: shown on a person's card and in search.</td><td><span class="tag new">new</span></td></tr>
+        <tr><td><b>Made from 2 entries</b></td><td>The opposite mistake: a person the merge joined whose entries disagree on a date or a parent.</td><td>831 people built from pages more than 40 scans apart, such as one “Jasper” made from seven boys (screen 6).</td><td><span class="tag part">partly</span><br><span class="small">the tree check finds entries that disagree</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="prose"><p>Fewer mistakes beats a good list of them. The first three rules can also run in the pipeline, so the draft arrives with the joins the book's numbers prove already made, each labelled and undoable. They are switched on when Lewis's finished file shows they are right, and offered as suggestions until then. That is pipeline change 1 below.</p></div>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="wrap">
+    <div class="n">4 · EVIDENCE</div>
+    <h2>What the audit found, and what we re-checked</h2>
+    <div class="prose">
+      <p>Lewis checked the GEDCOM page by page against the book, front matter to page 980, then audited the result against the book's own index: 19,074 entries, none missing. The numbers below are his.</p>
+    </div>
+    <div class="shape">
+      <div class="c"><div class="lab">People</div>
+        <div class="bar" style="width:100%"></div><div class="v"><span>our file</span><span class="num">26,021</span></div>
+        <div class="bar after" style="width:90.5%"></div><div class="v"><span>after cleanup</span><span class="num">23,562</span></div></div>
+      <div class="c"><div class="lab">Separate trees</div>
+        <div class="bar" style="width:100%"></div><div class="v"><span>our file</span><span class="num">6,005</span></div>
+        <div class="bar after" style="width:5.3%"></div><div class="v"><span>after cleanup</span><span class="num">320</span></div></div>
+      <div class="c"><div class="lab">People connected to no one</div>
+        <div class="bar" style="width:100%"></div><div class="v"><span>our file</span><span class="num">4,101</span></div>
+        <div class="bar after" style="width:4.9%"></div><div class="v"><span>after cleanup</span><span class="num">201</span></div></div>
+    </div>
+    <p class="small prose">After cleanup, 92 percent of people sit in four lineage trees. That is the shape a finished book has, and it is the shape the workbench should show the owner they are moving toward.</p>
+
+    <div class="prose"><h3>Each finding, checked against the files we hold</h3>
+      <p>We hold an October build of the same book (30,508 rows, 1,164 scans). Every page finding we could test reproduced, and each one is findable by a rule that needs no model.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th style="width:21%">Lewis found</th><th style="width:39%">What our files show</th><th>What the product does about it</th></tr></thead>
+      <tbody>
+        <tr><td><b>Whole pages dropped silently</b><br>710, 437, 25 to 27, 303; the feet of 820 and 833</td>
+            <td>Pages 25, 26, 27 and 710: the page text is <b>empty</b> and no person came from them. Page 303: 2,630 characters read, <b>no person</b>. Page 437: 2,516 characters, one person. Nothing told anyone.</td>
+            <td>Every scan gets a status. A page with no text, or text and no people, is the first thing on To check and can be read again from its page.</td></tr>
+        <tr><td><b>One invented family</b><br>from a blank line, “m ______, C: 2”</td>
+            <td>The book has at least a dozen such lines (page 97: “Grace Calder, m ——————. C: 2.”). Asking whether each person's given name is printed on their page flags <b>4 of 30,507</b> rows in our build, so the test is cheap. We did not find the family itself in this build.</td>
+            <td>A person whose name is not printed on the page is never shown as plain data. It goes to the top of the list with the line it came from.</td></tr>
+        <tr><td><b>Hedges hardened into links</b><br>“belief, though unproven”, “probably a son”</td>
+            <td>Page 5 says five men “may have been sons of Hans Dietrich Thornbury” and that they are therefore listed “not as his sons and grandsons, but as heads of” their own families. The book states its own rule.</td>
+            <td>A link the book hedges is stored as uncertain, drawn dashed, and written to the file as a note unless the owner says otherwise.</td></tr>
+        <tr><td><b>Mentions became people</b><br>presidents, officiants, witnesses, land buyers</td>
+            <td>“President James Monroe” (page 147, a land patent), “President Thomas Jefferson” (page 298) and “Crane” (page 262, “the administrations of Presidents Abbott, Barlow and Crane”) are all rows.</td>
+            <td>People who are only mentioned are grouped, left out of the tree by default, and kept in the spreadsheet with that label.</td></tr>
+        <tr><td><b>Page breaks and plates</b><br>orphaned children, caption duplicates, stubs not merged</td>
+            <td>4,167 of 27,628 merged people have no link to anyone, in line with his 4,101.</td>
+            <td>Three lists: families split by a page turn, people who are probably the same person, and people connected to no one, each with a suggested fix.</td></tr>
+        <tr><td><b>Narrative dropped</b><br>occupations, church, service, wills, stories</td>
+            <td>2,727 of 30,508 rows carry any note. Page 303 is a whole page about one man's farms, canal boat and will, and none of it is attached to him.</td>
+            <td>Each person keeps the passage about them, cited to its page, and it goes into the file as a note.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <div class="n">5 · PRINCIPLES</div>
+    <h2>Six rules the design follows</h2>
+    <div class="pr">
+      <div><h4>The page is the authority</h4><p>Nothing is shown without the scan it came from beside it, with the words highlighted. The owner never has to go and find the page.</p></div>
+      <div><h4>Tools, not reports</h4><p>Every screen is a place to fix something. A number appears only as the length of a list still to work through, or beside the download. No charts.</p></div>
+      <div><h4>Never surer than the book</h4><p>If the book hedges, the tree hedges. If a name is not printed, it is not presented as data. What we worked out and the page did not print is labelled as worked out.</p></div>
+      <div><h4>Marked where you look, fixed where you find it</h4><p>A likely mistake is drawn on the tree, the person and the page, not only kept in a list. The fix sits on the mark, and a whole branch can be fixed at once, with one key.</p></div>
+      <div><h4>Nothing is lost</h4><p>Every change can be undone, at any time, in any order. Leaving someone out of the tree keeps them in the spreadsheet. The first draft can always be downloaded again.</p></div>
+      <div><h4>The owner decides</h4><p>After the draft is delivered, suggestions wait for a yes. We never change a tree the owner has started correcting behind their back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="n">6 · THE JOURNEY</div>
+    <h2>From PDF to a tree worth importing</h2>
+    <div class="steps">
+      <div><h4>Upload</h4><p>A scanned PDF. Private to the owner, as the site says today.</p></div>
+      <div><h4>We read it</h4><p>The same pipeline, with the review steps skipped. An email when it is done.</p></div>
+      <div class="new"><h4>To check</h4><p>What is probably wrong, worst first, with Next. The download is one tab away and never blocked.</p></div>
+      <div class="new"><h4>The workbench</h4><p>Pages, families, duplicates, people and the tree: every tool to fix it, beside the pages. Optional, and resumable for months.</p></div>
+      <div><h4>Download</h4><p>The tree, both spreadsheets and the full text, rebuilt with every correction.</p></div>
+    </div>
+    <div class="prose">
+      <p>The public page keeps its promise as written. “A head start, not the final word” is the right line. It gains one step in <i>How it works</i>, “Check it against the book”, and the answer to <i>Will the results be perfect?</i> can point at the list of things to check.</p>
+      <p>Words on screen are the owner's, not ours. The console's terms stay inside the team:</p>
+    </div>
+    <div class="tw"><table style="min-width:560px">
+      <thead><tr><th>We say</th><th>The owner reads</th></tr></thead>
+      <tbody>
+        <tr><td>merge, bucket, dedup</td><td>Same person</td></tr>
+        <tr><td>unmerge, split off</td><td>Two people in one, Split</td></tr>
+        <tr><td>regroup, edit relationship</td><td>Move to a family, Edit relationship</td></tr>
+        <tr><td>singleton</td><td>Connected to no one</td></tr>
+        <tr><td>tree check finding, warning</td><td>Something to check</td></tr>
+        <tr><td>role filter, cited person</td><td>Only mentioned in the book</td></tr>
+        <tr><td>extraction, record</td><td>What we read on this page</td></tr>
+        <tr><td>inferred</td><td>Worked out, not printed</td></tr>
+        <tr><td>GEDCOM</td><td>Family tree file (GEDCOM)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="n">7 · BEFORE AND AFTER</div>
+    <h2>Before the workbench, and after it</h2>
+    <div class="prose"><p>Two screens sit outside the workbench: the owner's books, and the download. Like every screen here they are drawn at desktop width with the Thornbury book in them, quote the book as printed, and end with a line saying which figures are real.</p></div>
+
+    <!-- A: my books -->
+    <div class="screen" id="screen-books">
+      <div class="cap"><span class="k">Screen 11</span><h3 style="margin:0">My books</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="tabs"><span class="on">My books</span><span>Account</span></span><span class="btn pri">Upload a book</span></div>
+        <div class="books">
+          <div class="book"><span class="chip warn">Draft ready · 6 things first</span><h4>All Thornbury Kin History</h4><span class="sub">1,164 pages · read 14 December</span>
+            <div>26,021 people in 6,005 trees. 4 pages could not be read.</div><span><span class="btn sage">Open the workbench</span></span></div>
+          <div class="book"><span class="chip plain">Reading · page 412 of 968</span><h4>The Ashcombe Family</h4><span class="sub">uploaded today, 9:40</span>
+            <div class="prog" style="margin:4px 0"><u style="width:43%"></u></div><div class="sub">About 2 hours left. We will email you. You can close this page.</div></div>
+          <div class="book"><span class="chip">Checked · 318 of 318</span><h4>Descendants of Jacob Thornburg</h4><span class="sub">212 pages · last edited 3 December</span>
+            <div>3,406 people in 5 trees.</div><span><span class="btn">Download</span> <span class="btn">Open</span></span></div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>Each card states the draft's shape in one sentence, so an unread page is visible before the book is opened.</li>
+        <li>A book being read shows pages done and a time, and says the page can be closed.</li>
+        <li>A book that failed says what failed and what to do, never a blank card.</li>
+      </ul>
+      <p class="truth">The Thornbury figures are Lewis's and ours. The other two cards are sample books.</p>
+    </div>
+
+    <!-- F: download -->
+    <div class="screen" id="screen-download">
+      <div class="cap"><span class="k">Screen 12</span><h3 style="margin:0">Download</h3></div>
+      <div class="scroll"><div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">book2tree.com/books/all-thornbury-kin-history/download</span></div>
+        <div class="app"><span class="wm">book<span>2</span>tree</span><span class="srch"><span>Search names, places, pages…</span><kbd>/</kbd></span><span class="tabs t8"><span>To check<em>2,376</em></span><span>Pages</span><span>People</span><span>Families</span><span>Duplicates</span><span>Your tree</span><span>Changes</span><span class="on">Download</span></span></div>
+        <div class="dl">
+          <div>
+            <div class="say" style="font-size:1.15rem">Your tree as it stands today: 11 of 2,387 things checked, 6,005 trees.</div>
+            <b>Who goes in the tree file</b>
+            <div class="opt"><i class="on"></i><span><b>Everyone in a family</b><small>Leaves out 4,101 people connected to no one and 380 who are only mentioned. They stay in the spreadsheets.</small></span></div>
+            <div class="opt"><i></i><span><b>Everyone we read</b><small>All 26,021 people, connected or not.</small></span></div>
+            <div style="height:10px"></div>
+            <b>How it is written</b>
+            <div class="opt"><i class="sq on"></i><span><b>Links the book is not sure about become notes</b><small>The two people stay separate and each carries the book's sentence.</small></span></div>
+            <div class="opt"><i class="sq on"></i><span><b>Include the passages from the book</b><small>Occupations, church, service, wills and stories, as notes with their page.</small></span></div>
+            <div class="opt"><i class="sq on"></i><span><b>Say in the file that this is a draft</b><small>A line at the top with the date and how much has been checked.</small></span></div>
+            <div class="warnbox"><b>Open it in a new, empty tree first.</b> Do not add it to a tree you already keep until you have looked it over there. A draft joined to a live tree is hard to take back out.</div>
+          </div>
+          <div>
+            <b>Files</b>
+            <div class="files">
+              <div><span><b>Family tree file</b> <span class="sub">GEDCOM</span></span><span class="btn pri">Download</span></div>
+              <div><span><b>Every person on every page</b> <span class="sub">CSV</span></span><span class="btn">Download</span></div>
+              <div><span><b>Each person once</b> <span class="sub">CSV</span></span><span class="btn">Download</span></div>
+              <div><span><b>The full text</b> <span class="sub">TXT</span></span><span class="btn">Download</span></div>
+              <div><span><b>Check report</b> <span class="sub">everything flagged, and what you decided · CSV</span></span><span class="btn">Download</span></div>
+            </div>
+            <div style="margin:18px 0 6px"><b>Earlier versions</b></div>
+            <div class="sub">The first draft, exactly as we made it on 14 December, can always be downloaded again.</div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="ann">
+        <li>The default leaves unconnected and mentioned people out of the tree file and keeps them in the spreadsheets. Nothing is deleted.</li>
+        <li>The warning is Lewis's sentence: a customer importing it as it is into a live tree would be in trouble.</li>
+        <li>The check report is new. It is the list of what was flagged and what was decided, for someone who wants to audit the way he did.</li>
+      </ul>
+      <p class="truth">Real: 26,021, 6,005, 4,101. Sample: 380 and the progress counts.</p>
+    </div>
+  </div>
+</section>
+
+<section id="checks">
+  <div class="wrap">
+    <div class="n">8 · THE CHECKS</div>
+    <h2>Everything on the list, and where it comes from</h2>
+    <div class="prose"><p>Each check is a rule in code over the pages and the tree. None asks a model. The last column says whether the pipeline already has the rule: “in the pipeline” means it exists and needs a place on these screens, “partly” means it exists and this book shows what it misses.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th style="width:19%">The owner sees</th><th style="width:33%">How it is found</th><th style="width:30%">What they can do</th><th>Today</th></tr></thead>
+      <tbody>
+        <tr><td><b>Pages we could not read</b></td><td>The page has an image and its text is empty or a few characters, and it is not a blank or a plate.</td><td>Read it again. Type what it says. Mark it blank.</td><td><span class="tag part">partly</span><br><span class="small">blank-page retry exists; four pages still got through</span></td></tr>
+        <tr><td><b>Text, but no people</b></td><td>The page has a full page of text and far fewer people than its neighbours. Index pages are recognised and set aside.</td><td>Keep as a story for a person. Add people. Nothing to add.</td><td><span class="tag part">partly</span><br><span class="small">completeness gate</span></td></tr>
+        <tr><td><b>The foot of the page may be missing</b></td><td>The last entry read stops well above the end of the page text, or the next page starts mid-entry with no entry open.</td><td>Read it again. Add the missing entry by hand.</td><td><span class="tag new">new</span></td></tr>
+        <tr><td><b>Names not printed on their page</b></td><td>The person's given name is not in the text of the page they cite. Tested on this book: 4 flags in 30,507 rows.</td><td>Delete the person, or the family made up around them. Correct the name from the page. It is right.</td><td><span class="tag new">new</span></td></tr>
+        <tr><td><b>The book is not sure</b></td><td>A parent, child or spouse link whose sentence contains a hedge: probably, possibly, perhaps, may have been, supposed, believed, tradition, unproven, no foundation.</td><td>Note instead of link. Keep, marked uncertain. Link is right.</td><td><span class="tag new">new</span></td></tr>
+        <tr><td><b>Only mentioned</b></td><td>No dates, no relatives, and named in a role: an office or title, an officiant, a witness, a buyer or seller, an author cited.</td><td>Leave out of the tree (default, in bulk). They are family: keep.</td><td><span class="tag part">partly</span><br><span class="small">role filter</span></td></tr>
+        <tr><td><b>Printed twice</b></td><td>A child in a list of children with no family of their own, and the same-name entry that follows, numbered one generation deeper, in the order of the list. Also the merge's own near-misses, and a caption and an entry. Section 2 has the rule in full.</td><td>Same person. Not the same. On the tree, a branch at a time, or as this list, each with both pages.</td><td><span class="tag part">partly</span><br><span class="small">the merge's near-misses exist; the numbering is new</span></td></tr>
+        <tr><td><b>Split by a page turn</b></td><td>An entry numbered one generation deeper than the nearest entry above it has no parents, often the first on a page; or an entry stops mid-sentence at the foot of a page and the next page carries it on.</td><td>They belong to that family. They do not.</td><td><span class="tag new">new</span></td></tr>
+        <tr><td><b>Dates that cannot be right</b></td><td>The tree check's rules: born after death, a child before a parent, a marriage outside a life.</td><td>It is printed that way: keep, with a note. Correct from the page.</td><td><span class="tag has">in the pipeline</span></td></tr>
+        <tr><td><b>Maybe two people in one</b></td><td>A person the merge built from entries on pages far apart, or whose entries disagree on a date or a parent. In this book, 831 are built from pages more than 40 scans apart.</td><td>Split them. They are one person.</td><td><span class="tag part">partly</span><br><span class="small">the tree check finds entries that disagree</span></td></tr>
+        <tr><td><b>Connected to no one</b></td><td>A person with no parent, spouse or child. Listed last, because the lists above empty most of it.</td><td>Find their family. Only mentioned. Leave as is.</td><td><span class="tag new">new</span><br><span class="small">a count we have never shown</span></td></tr>
+        <tr><td><b>In the index, not in the tree</b></td><td>The book's own index is read as name and page numbers, and each entry is looked for on its page. Lewis did this by hand for 19,074 entries.</td><td>Open the page and add the person.</td><td><span class="tag new">new</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="prose">
+      <h3>Order and size</h3>
+      <p>The list is ordered first by harm (a page that is missing, a name that was never printed), then by how many people an answer affects. Each group shows its count, and Next walks them in this order. Answers that cover a whole sentence, a whole page or a whole group are offered wherever the same question repeats, because a book this size has thousands of items and nobody will answer them one by one.</p>
+      <p>Skipping is always allowed. A skipped item goes to its own short list and never blocks a download.</p>
+    </div>
+  </div>
+</section>
+
+<section id="edits">
+  <div class="wrap">
+    <div class="n">9 · EDITS</div>
+    <h2>What the owner can change, and how it is kept</h2>
+    <div class="cols">
+      <div>
+        <h3 style="margin-top:6px">The actions</h3>
+        <ul class="plain">
+          <li><b>On a page</b>: correct any field, add a person or a family, delete a person, set parents and spouses for one row or many, read the page again, correct the text.</li>
+          <li><b>A family</b>: change a partner, add, move or remove a child, remove a marriage, split it, make a new one, delete it.</li>
+          <li><b>Delete</b> a person or a family the page does not print, keeping its line as a note if wanted.</li>
+          <li><b>Same person</b>: join two or more, or every change a branch needs at once. Both pages stay cited.</li>
+          <li><b>Split</b>: separate one person into the people they really are. <b>Not the same</b> for a suggestion.</li>
+          <li><b>Correct a fact</b>, and <b>Edit relationship</b> on any relative of any person.</li>
+          <li><b>Mark a link uncertain</b>, with the book's words.</li>
+          <li><b>Leave out of the tree</b>, and take back, for someone only mentioned.</li>
+          <li><b>Attach a passage</b> to a person as their story.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:6px">How they are stored</h3>
+        <ul class="plain">
+          <li>The draft we made is never altered. Every change is a line in a history kept on top of it: what, to whom, from which page, when.</li>
+          <li>Any line can be undone, not only the last one. If a later change depends on it, the screen says which.</li>
+          <li>A delete is a line like any other: the person or family is gone from the tree and the download, and comes back with Undo.</li>
+          <li>Downloads are built from the draft plus the history, by the same export code the pipeline uses, so the tree file and the spreadsheets always agree.</li>
+          <li>Reading a page again replaces only what the owner has not touched on that page. Where a new reading and a correction differ, that becomes a question on the list.</li>
+          <li>If we improve the pipeline and offer a fresh draft, the history is replayed onto it. A correction is tied to the page and the printed words, so it survives.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="prose">
+      <h3>An uncertain link in the file</h3>
+      <p>By default the two people are not linked, and each carries a note with the book's sentence and its page. The owner can choose to keep the link instead; it is then written with the note and with GEDCOM 5.5.1's own status line for a challenged child link. Few programs show that line, which is why the note is the default. This needs one test import into each of the common programs before it is fixed.</p>
+      <h3>One owner, no tiers</h3>
+      <p>There is one person and one role. No reviewer and lead passes, no approvals, no locks, no quotas. A read-only link the owner can send to a cousin is a later addition.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="n">10 · PIPELINE WORK</div>
+    <h2>What the workbench cannot fix on its own</h2>
+    <div class="prose"><p>The workbench shows problems. Fewer problems is better than a good list of them. These are the changes behind the screens, in the order Lewis's findings rank them. None re-opens a book that has been reviewed, and each ships with what it leaves wrong in books already processed, as our rule on backfills asks.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th style="width:4%">#</th><th style="width:27%">Change</th><th>Why, from this book</th><th style="width:22%">Shows up on</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>The book's own numbers read after extraction</b>: a child in a list joined to the entry that follows, an entry numbered one deeper linked to the nearest entry above it, and an entry carried over a page turn kept whole</td><td>Pages 31 to 34 are one branch in 18 pieces, and the printed numbers say where each piece belongs. Joins the numbers prove are made before delivery, labelled and undoable, once Lewis's file shows the rule is right; until then they are offered as strong suggestions.</td><td>Your tree, Duplicates, To check</td></tr>
+        <tr><td>2</td><td><b>A status for every page</b>, stored with the book when it finishes</td><td>Four unread pages and two near-empty ones reached a customer with no sign. This is the coverage check Lewis asked for, and it is a count over files we already have.</td><td>To check, Pages</td></tr>
+        <tr><td>3</td><td><b>Name printed on the page</b>, run after extraction</td><td>The one failure he said could really hurt a customer. Four flags in 30,507 rows, so it can run on every book.</td><td>To check, top</td></tr>
+        <tr><td>4</td><td><b>Hedged links kept as uncertain</b>, with the sentence</td><td>Page 5 states that the men are listed as heads of their own families. The file bridged the lineages anyway.</td><td>To check, Person, Download</td></tr>
+        <tr><td>5</td><td><b>A wider “only mentioned” rule</b></td><td>Three presidents are people in our build. The role filter exists and does not see an office-holder named in a land patent.</td><td>To check, Download</td></tr>
+        <tr><td>6</td><td><b>Captions matched to people already in the book</b></td><td>Plates duplicated people or gave children invented surnames. (Families split by a page turn are change 1.)</td><td>To check</td></tr>
+        <tr><td>7</td><td><b>The passage about each person kept</b>, with occupation, church, service and will as facts</td><td>2,727 of 30,508 rows carry a note. For a family history, he says, the narrative is much of the value.</td><td>Person, Download</td></tr>
+        <tr><td>8</td><td><b>The book's index read and compared</b></td><td>His audit of 19,074 entries found nothing missing after repairs. Done by us, it is the strongest proof of coverage we can show an owner.</td><td>To check, People</td></tr>
+      </tbody>
+    </table></div>
+    <div class="prose">
+      <h3>What we would reuse</h3>
+      <p>The review console already has the hard parts, and section 2 names the tool each screen is taken from: extraction review's page workspace; merge review's name groups, with split off and Same person elsewhere; tree review's person page, with Edit relationship, join and split with undo, Leave out of the tree and Take back. The scanned-PDF upload path into the processor exists. New are Delete a family, one To check list across every kind, the names list with its piece counts, the marked tree and the branch fix, and the history in the owner's words. Which components move as they are is for the implementation plan.</p>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <div class="n">11 · BUILD ORDER</div>
+    <h2>Three releases, each usable on its own</h2>
+    <div class="rel3">
+      <div><span class="k">Release 1</span><h4>Every tool to fix it</h4>
+        <ul><li>Sign in, upload, progress, email</li><li>To check, with Next</li><li>Pages: correct, add, delete, set parents, read again, correct the text</li><li>Families: edit, add, delete; delete a made-up family</li><li>Maybe the same person, and two people in one: join, split, Not the same</li><li>People: search and every name</li><li>A person, with Edit relationship</li><li>Changes, with undo for everything</li><li>Download built from the changes, with the warning</li><li>Pipeline changes 1, 2 and 3</li></ul>
+        <p class="small" style="margin:10px 0 0">Everything Lewis did by hand can be done here: the tree in thousands of pieces, whole pages dropped, the invented family, mentions as people.</p></div>
+      <div><span class="k">Release 2</span><h4>Many at a time</h4>
+        <ul><li>Your tree, with likely mistakes marked</li><li>Fix this branch</li><li>Join a whole kind after a look, undone as a batch</li><li>Answers for a whole sentence, page or group</li><li>Pipeline change 5</li></ul>
+        <p class="small" style="margin:10px 0 0">The same fixes, faster: a branch or a kind at once instead of one by one.</p></div>
+      <div><span class="k">Release 3</span><h4>The whole book</h4>
+        <ul><li>The book is not sure: uncertain links</li><li>Captions and plates</li><li>Stories and facts on each person</li><li>The index compared</li><li>Pipeline changes 4, 6, 7, 8</li></ul>
+        <p class="small" style="margin:10px 0 0">The draft stops losing what makes a family history more than a pedigree.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="wrap">
+    <div class="n">12 · DECISIONS</div>
+    <h2>Calls made in this spec</h2>
+    <div class="prose"><p>Each is a recommendation with its reason. Change any of them and the screens follow.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th style="width:4%">#</th><th style="width:36%">Decision</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>The workbench opens on To check. There is no report page, and the download is one tab away and never blocked.</td><td>The owner came to fix the tree. Numbers that lead to no fix are a report nobody acts on. The owner paid for a file and owns it; the risk Lewis named, importing it unaware, is answered by a sentence beside the download button.</td></tr>
+        <tr><td>2</td><td>The workbench is optional.</td><td>The public promise is a download a few hours later. Some owners want the spreadsheet and nothing else.</td></tr>
+        <tr><td>3</td><td>Mistakes are found three ways: the To check list with Next, page by page, and by search. They are also marked on the tree where the owner is reading.</td><td>The owner came to look at his tree, so that is where a mistake has to show. A list alone sends him away from it; the tree alone hides the six-thousandth piece. Both are needed.</td></tr>
+        <tr><td>4</td><td>Uncertain links are written as notes by default.</td><td>His words: if the book hedges, the GEDCOM should carry a note, not a parent link.</td></tr>
+        <tr><td>5</td><td>People only mentioned, and people connected to no one, are left out of the tree file by default and kept in the spreadsheets.</td><td>They are most of the 6,005 trees. Nothing is deleted, and one choice puts them back.</td></tr>
+        <tr><td>6</td><td>Every check is a rule in code. Suggestions never apply themselves after delivery.</td><td>The team's standing rule that what the page did not print is worked out by code and labelled. An owner mid-cleanup must not find the tree changed.</td></tr>
+        <tr><td>7</td><td>Desktop first, from 1024 pixels wide. A phone shows progress and downloads.</td><td>The work is a scan beside a form. It does not fit a phone, and pretending it does would make both worse.</td></tr>
+        <tr><td>8</td><td>The public site's look and words, not the console's.</td><td>The owner has just come from book2tree.com. The console's vocabulary was built for trained reviewers.</td></tr>
+        <tr><td>9</td><td>No publishing to FamilySearch, no shared editing, no research hints.</td><td>Each is a product of its own. The workbench ends at a better download.</td></tr>
+        <tr><td>10</td><td>Joins are offered a branch at a time, made with one key after one look.</td><td>The book prints families, so its mistakes come in families: the Fenwick branch needs 20 changes on four pages. Asked one by one, Lewis's 6,005 pieces are months of work again.</td></tr>
+        <tr><td>11</td><td>Only the strongest kind of suggestion can be joined in bulk, from a list in front of the owner, undoable as a batch. Same-name matches are never joined in bulk.</td><td>Name alone pairs 13,980 people in this book, most of them wrongly. The book's own numbers are a different kind of evidence.</td></tr>
+        <tr><td>12</td><td>The workbench is the review console's tools for one owner, with no verdicts, approvals, locks or quotas.</td><td>The tools have been used by our reviewers on hundreds of books. What the owner does not need is the second pair of eyes: the book is theirs, and a download is all that follows.</td></tr>
+        <tr><td>13</td><td>Delete is real, and undoable. A person or family the page does not print is removed from the tree and the download. Leave out of the tree stays, for people the book only mentions.</td><td>Lewis's invented family has nothing worth keeping, and keeping it in the spreadsheet would export it again. The printed line is kept as a note, so nothing the book says is lost.</td></tr>
+        <tr><td>14</td><td>Reading a page again is included, and keeps the owner's corrections.</td><td>An unread page is our failure, not the owner's, and it costs one page of model reading.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="prose">
+      <h3>What to ask Lewis for</h3>
+      <p>He offered examples and a quote. Three things would be worth more than any test we can write:</p>
+      <ul class="plain">
+        <li><b>His finished file, as a test set and nothing else.</b> 23,562 people in 320 trees is an answer key for a 980-page book. We ask for it in writing for private testing: never published, never passed on, never used to train a model, deleted if he asks. In return he gets his fee back or the next book free, and first use of the workbench.</li>
+        <li><b>The page of the invented family</b>, and two or three examples each of an orphan at a page break, a caption duplicate and a child-list stub that did not merge.</li>
+        <li><b>An hour on Release 1</b> with his own book, doing with its tools what he did by hand. He is the user this is for.</li>
+      </ul>
+      <h3>How the answer key is used</h3>
+      <ul class="plain">
+        <li><b>Every difference is sorted into a kind</b>: two of ours joined into one of his, a person removed, a link changed, a person or fact added. He worked from our file, so most people still carry our page citations and match directly.</li>
+        <li><b>Each check gets two numbers.</b> Of his changes of that kind, how many the check would have put on the list. Of the items the check lists, how many he actually changed. A check that lists a thousand items to find fifty real ones is not ready.</li>
+        <li><b>One headline</b>: how many separate trees are left if the owner accepts every recommended answer. If that takes 6,005 to a few hundred, the build order above is right. If not, the number says which check to build first.</li>
+        <li><b>Half the book is kept out of sight.</b> Checks are tuned on pages 1 to 490 and scored once on the rest, so a check is not fitted to its own answers.</li>
+        <li><b>His file is not right by definition.</b> A sample of a hundred differences is read against the pages. Where the page backs our draft, it counts for us.</li>
+      </ul>
+    </div>
+    <div class="prose"><h3>Business choices, recommended</h3>
+      <p>These are starting positions for the first customers, and the first fifty will tell us where they are wrong.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th style="width:15%">Choice</th><th style="width:40%">Recommendation</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td><b>Price</b></td><td>One payment per book, priced by its pages: $120 per 1,000 pages ($0.12 a page), rounded up to the whole dollar and shown as soon as the pages are counted. A 300-page book is $36, a 555-page book (the median) $67, a 2,000-page book $240. The workbench and a year of access are included. No subscription.<br><br>The first 25 pages are read free, with the workbench, before any payment.</td><td>Our cost follows the page count, so the price does too, at one rate an owner can work out before uploading. A family historian has one book, not a monthly need. The free pages let an owner see what a draft is before paying, which is the customer Lewis describes: one who knows what they are getting.</td></tr>
+        <tr><td><b>Sign-in</b></td><td>An emailed sign-in link, or “Continue with Google”. No passwords. The email that says the book is ready carries the link.</td><td>The owner leaves for hours and returns by email anyway. Passwords would be the largest source of support mail for this audience. Customer accounts are a separate store from the review console's and can never reach it.</td></tr>
+        <tr><td><b>How long a book is kept</b></td><td>While the account is in use. After 24 months with no sign-in the book is deleted, with emails 60 and 7 days before. “Delete this book” removes the PDF, the text, the drafts and the history at once.<br><br>A customer's book is never published, never added to our own corpus and never used to train a model. Staff open it only when the owner asks for help.</td><td>The corrections are months of the owner's work, and storing a book costs almost nothing, so an early clean-up would only hurt them. The public page already promises “Only you”; these lines are what that promise means in practice.</td></tr>
+        <tr><td><b>Upload limits</b></td><td>One scanned PDF per book, up to 2,000 pages and 2 GB. One book being read at a time per account. A PDF with no page images is refused with the reason. A larger set goes to “Have a whole collection?”.<br><br>The owner ticks one box at upload: they have the right to upload this book for their own use.</td><td>The Thornbury book is 1,164 pages, and most family histories are under 1,000. The resumable upload we have already carries files of this size. Sets of several thousand pages are projects, and the public page already has a door for them.</td></tr>
+        <tr><td><b>One thing to change first</b></td><td>A book is stored under its owner and its content together, not its content alone.</td><td>Today an uploaded PDF is keyed by its content and a second copy is refused. On a public site two people will upload the same library scan. The second must not be turned away, must not learn that someone else has it, and must not share corrections with them.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">book2tree workbench · design spec · 22 December 2026 · Figures marked real come from Lewis's audit and from an October build of the book held by the team. Screens are drawings, not the product.</div>
+</footer>
+
+</body>
+</html>

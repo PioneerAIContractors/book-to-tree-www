@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>book2tree workbench spec</title>
+<meta name="claude:search" content="A plain-language design spec for the book2tree workbench, beginner version. Our team reviews every uploaded family history book first; the owner then looks up their own family, answers at most three easy questions about it, fixes small things with three buttons or tells us, reads the book page by page, can look closer at how we put people together and move a place to the right person, and downloads the tree. Eight screens drawn in HTML on a warm cream page, using real pages from All Thornbury Kin History.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* The palette and type are book2tree.com's own, so the mock-ups read as the product.
+   One theme on purpose: the product has one, and every colour here is set explicitly. */
+:root {
+  color-scheme: light;
+  --cream: #faf5ea; --cream2: #f4eddf; --card: #fffdf8;
+  --sage-wash: #eef2e6; --sage-pale: #e1e9d6; --sage: #8fa984; --sage-ink: #46603f;
+  --terra: #a5482a; --terra-dark: #8c3b21; --terra-wash: #f8ebe2;
+  --hl: #d3e3a6; --ink: #2b2620; --soft: #4e463c; --faint: #6f6457; --rule: #e6ddcc;
+  --amber-wash: #fbf1d9; --amber-ink: #8a5a12;
+  --shadow: 0 1px 2px rgba(59,45,30,.06), 0 14px 34px -12px rgba(59,45,30,.22);
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --paper: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 var(--sans); overflow-x: clip; }
+a { color: var(--terra-dark); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 14px; }
+h3 { font-size: 1.3rem; margin: 0 0 6px; }
+p { margin: 0 0 14px; }
+.in { max-width: 1180px; margin: 0 auto; }
+.band { padding: clamp(30px, 4vw, 56px) max(4vw, 16px); }
+.band.alt { background: var(--cream2); }
+.prose { max-width: 68ch; }
+.sm { font-size: .9rem; color: var(--soft); }
+mark { background: var(--hl); color: inherit; padding: 0 .15em; border-radius: 3px; }
+.scroll { overflow-x: auto; }
+.tab { display: inline-block; font: 700 .8rem var(--sans); background: var(--terra); color: #fff; border-radius: 999px; padding: 2px 10px; margin-bottom: 4px; }
+.tab.team { background: var(--sage-ink); }
+
+/* top of the page */
+.top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.top .lede { font-size: 1.2rem; color: var(--soft); margin-top: 16px; }
+.top .status { margin-top: 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px; font-size: .95rem; color: var(--soft); }
+.steps { display: grid; gap: 10px; }
+.step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; background: var(--card); border-radius: 20px; padding: 14px 20px; box-shadow: var(--shadow); }
+.step svg { width: 56px; height: 56px; }
+.step h3 { font-size: 1.3rem; }
+.step p { margin: 0; color: var(--soft); font-size: .97rem; }
+.step.ours { border-left: 6px solid var(--sage-ink); }
+.step.theirs { border-left: 6px solid var(--terra); }
+nav.links { position: sticky; top: 0; z-index: 5; background: rgba(250,245,234,.95); border-block: 1px solid var(--rule); }
+nav.links .in { display: flex; gap: 6px 20px; padding: 10px max(4vw, 16px); overflow-x: auto; white-space: nowrap; font-size: .92rem; }
+nav.links a { color: var(--soft); text-decoration: none; font-weight: 700; flex: none; }
+nav.links a:hover { color: var(--terra-dark); text-decoration: underline; }
+@media (max-width: 900px) { .top { grid-template-columns: minmax(0, 1fr); } nav.links { position: static; } }
+
+/* who does what */
+.who2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+.who2 .box { background: var(--card); border-radius: 20px; padding: 18px 22px; box-shadow: var(--shadow); border-top: 6px solid var(--terra); }
+.who2 .box.team { border-top-color: var(--sage-ink); }
+.who2 ul { margin: 10px 0 0; padding-left: 20px; color: var(--soft); }
+.who2 li { margin-bottom: 7px; }
+.foot { margin: 18px 0 0; font-weight: 700; max-width: 68ch; }
+
+.facts3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+.facts3 > div { background: var(--card); border-radius: 18px; padding: 16px 18px; border: 1px solid var(--rule); }
+.facts3 b { display: block; font: 600 1.7rem/1.1 var(--serif); color: var(--terra-dark); margin-bottom: 4px; }
+.facts3 p { margin: 0; color: var(--soft); font-size: .95rem; }
+
+/* each screen */
+figure.shot { margin: 34px 0 10px; padding: 0; }
+figure.shot figcaption { display: flex; gap: 12px; align-items: baseline; margin-bottom: 12px; font: 600 1.45rem/1.2 var(--serif); }
+figure.shot figcaption span { font: 700 .95rem var(--sans); color: var(--terra); white-space: nowrap; }
+.notes { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 28px; color: var(--soft); font-size: .98rem; }
+.notes li { padding-left: 18px; position: relative; }
+.notes li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+
+/* the mock-up window */
+.win { min-width: 980px; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+.url { display: flex; align-items: center; gap: 7px; padding: 9px 14px; background: var(--cream2); border-bottom: 1px solid var(--rule); }
+.url i { width: 11px; height: 11px; border-radius: 50%; background: #d9cdb8; }
+.url span { margin-left: 10px; flex: 1; background: var(--card); border-radius: 8px; padding: 3px 12px; font: 13px ui-monospace, Menlo, Consolas, monospace; color: var(--soft); }
+.bar { display: flex; align-items: center; gap: 20px; padding: 12px 22px; border-bottom: 1px solid var(--rule); }
+.wm { font: 600 25px var(--serif); white-space: nowrap; }
+.wm span { color: var(--terra); }
+.tabs { display: flex; gap: 6px; }
+.tabs span { padding: 9px 17px; border-radius: 999px; font-weight: 700; font-size: 16px; color: var(--soft); white-space: nowrap; }
+.tabs .on { background: var(--ink); color: #fff; }
+.find { margin-left: auto; border: 1.5px solid var(--rule); border-radius: 12px; padding: 8px 14px; color: var(--faint); width: 200px; background: var(--cream); font-size: 15px; white-space: nowrap; }
+.undo { font-weight: 700; font-size: 15px; color: var(--soft); border: 1.5px solid var(--rule); border-radius: 12px; padding: 8px 14px; white-space: nowrap; }
+.lnk { font-weight: 700; font-size: 15px; color: var(--soft); white-space: nowrap; }
+.push { margin-left: auto; }
+.body { padding: 26px 28px; }
+.btn { display: inline-block; border-radius: 14px; padding: 11px 18px; font: 700 16px var(--sans); border: 2px solid var(--rule); background: var(--card); color: var(--ink); white-space: nowrap; }
+.btn.yes { background: var(--sage-ink); border-color: var(--sage-ink); color: #fff; }
+.btn.go { background: var(--terra); border-color: var(--terra); color: #fff; }
+.btn.big { font-size: 19px; padding: 15px 28px; border-radius: 16px; }
+.btn.sm { font-size: 14px; padding: 7px 13px; border-radius: 11px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.paper { background: #fbf8f0; box-shadow: 0 2px 10px rgba(59,45,30,.16); border-radius: 3px; padding: 16px 20px; font: 16px/1.6 var(--paper); color: #2c2822; }
+.pg { display: inline-block; font: 700 13px var(--sans); padding: 2px 9px; border-radius: 999px; background: var(--hl); color: #3b4a1c; white-space: nowrap; }
+.ask { font: 600 30px/1.15 var(--serif); margin-bottom: 6px; }
+.why { font-size: 17px; color: var(--soft); margin: 0 0 18px; }
+.mute { color: var(--faint); font-size: 14px; }
+.lk { color: var(--terra-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* screen 1: before you upload */
+.up { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 30px; align-items: start; padding: 30px 32px; }
+.drop { margin-top: 6px; border: 2.5px dashed var(--sage); border-radius: 20px; background: var(--sage-wash); padding: 30px 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.drop svg { width: 58px; height: 58px; }
+.drop b { font-size: 20px; }
+.get { background: var(--cream); border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px; }
+.get h4 { font: 600 23px var(--serif); margin-bottom: 12px; }
+.get ul { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 11px; }
+.get li { padding-left: 32px; position: relative; font-size: 16px; color: var(--soft); line-height: 1.45; }
+.get li b { color: var(--ink); }
+.get li::before { content: "\2713"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--sage-ink); color: #fff; font: 700 13px/22px var(--sans); text-align: center; }
+
+/* screen 2: your tree is ready */
+.hello { display: grid; justify-items: center; text-align: center; padding: 34px 28px 30px; }
+.hello .why { margin-bottom: 24px; }
+.look { width: 660px; max-width: 100%; text-align: left; }
+.look .lab { display: block; font: 600 25px var(--serif); margin-bottom: 10px; }
+.sbox { display: flex; gap: 10px; align-items: center; border: 2px solid var(--terra); border-radius: 16px; padding: 6px 6px 6px 18px; background: #fff; }
+.sbox .typed { flex: 1; font-size: 19px; }
+.caret { display: inline-block; width: 2px; height: 1.1em; background: var(--ink); vertical-align: -3px; margin-left: 1px; }
+.results { margin-top: 8px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); padding: 8px; display: grid; gap: 4px; }
+.results p { margin: 2px 10px 4px; }
+.results div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 9px 12px; border-radius: 12px; align-items: center; }
+.results div.hi { background: var(--terra-wash); }
+.results div b { grid-column: 1; font-size: 17px; }
+.results div span { grid-column: 1; color: var(--soft); font-size: 14.5px; }
+.results div .pg { grid-column: 2; grid-row: 1 / span 2; }
+.cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 660px; max-width: 100%; margin: 26px 0 18px; text-align: left; }
+.cards2 div { border: 1.5px solid var(--rule); border-radius: 16px; padding: 14px 16px; }
+.cards2 b { display: block; font-size: 18px; }
+.cards2 span { color: var(--soft); font-size: 15px; }
+
+/* screen 3: a person */
+.banner { display: flex; align-items: center; gap: 14px; background: var(--amber-wash); border-bottom: 1px solid #ecd9a8; padding: 12px 24px; font-size: 16px; color: #4a3608; }
+.banner .qi { width: 30px; height: 30px; border-radius: 50%; background: var(--amber-ink); color: #fff; font: 700 17px/30px var(--sans); text-align: center; flex: none; }
+.banner .btn { margin-left: auto; }
+.person { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.person > div { padding: 22px 24px; }
+.person > div + div { border-left: 1px solid var(--rule); background: var(--cream); }
+.pname { font: 600 30px/1.1 var(--serif); }
+.lines { margin: 14px 0 18px; }
+.lines div { display: grid; grid-template-columns: 6em minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 16px; }
+.lines dt { color: var(--faint); }
+.lines dd { margin: 0; }
+.fam { display: grid; gap: 6px; margin: 8px 0 18px; }
+.fam div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); font-size: 16px; }
+.fam span { color: var(--faint); }
+.fam span.lk { color: var(--terra-dark); }
+.fam i { color: var(--faint); }
+.pbtns .btn { font-size: 15px; padding: 10px 14px; }
+.pbtns { gap: 8px; }
+.tell { margin: 14px 0 0; font-size: 16px; color: var(--soft); }
+
+/* screen 4: what the buttons open */
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 22px; background: var(--cream); }
+.q { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 14px 15px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 10px 26px -14px rgba(40,30,20,.35); }
+.q .from { font: 700 12.5px var(--sans); color: var(--terra); text-transform: uppercase; letter-spacing: .04em; }
+.q h4 { font: 600 19px/1.2 var(--serif); }
+.q p { margin: 0; font-size: 14px; color: var(--soft); line-height: 1.45; }
+.q .paper { font-size: 13.5px; line-height: 1.5; padding: 9px 11px; }
+.q .btns { gap: 6px; margin-top: auto; }
+.q .btn { font-size: 13.5px; padding: 7px 11px; border-radius: 10px; white-space: normal; }
+.fld { display: grid; gap: 3px; font-size: 13px; color: var(--faint); font-weight: 700; }
+.inp { border: 1.5px solid var(--rule); border-radius: 9px; padding: 6px 10px; background: #fff; color: var(--ink); font-size: 14.5px; font-weight: 400; }
+.inp.on { border-color: var(--terra); }
+.pick { display: grid; gap: 5px; }
+.pick div { border: 1.5px solid var(--rule); border-radius: 10px; padding: 7px 10px; font-size: 13.5px; line-height: 1.4; color: var(--soft); }
+.pick div.hi { border-color: var(--terra); background: var(--terra-wash); }
+.pick b { display: block; font-size: 14.5px; color: var(--ink); }
+.ta { border: 1.5px solid var(--terra); border-radius: 10px; padding: 8px 10px; background: #fff; font-size: 14px; min-height: 92px; line-height: 1.45; }
+
+/* screen 5: a quick question */
+.qtop2 { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; font-weight: 700; color: var(--soft); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+.two .side h4 { font: 700 15px var(--sans); color: var(--faint); margin-bottom: 8px; }
+.two .who { margin-top: 10px; font-size: 16px; }
+.two .who b { font-size: 18px; }
+.then { margin-top: 14px; font-size: 15px; color: var(--soft); }
+.minilab { font: 700 .95rem var(--sans); color: var(--terra); margin: 26px 0 10px; }
+
+/* screen 6: the book */
+.page { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.page > div { padding: 22px 24px; }
+.page > div:first-child { background: #ece4d3; }
+.pnav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.pnav b { font-size: 17px; }
+.pbox { display: inline-block; border: 1.5px solid #cbbd9f; border-radius: 9px; background: #fff; padding: 1px 10px; margin-left: 6px; font-weight: 700; }
+.sheet { font-size: 14px; line-height: 1.55; padding: 20px 26px 24px; }
+.sheet .rh { text-align: center; letter-spacing: .08em; font-size: 12px; color: #6b6255; margin: 0 0 12px; }
+.sheet p { margin: 0 0 5px; }
+.read { display: grid; gap: 6px; margin: 12px 0 10px; }
+.read div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 12px; font-size: 15.5px; }
+.read small { display: block; color: var(--soft); font-size: 13.5px; }
+.open { color: var(--terra-dark); font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+
+/* screen 7: download */
+.dl { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 26px; }
+.tip { background: var(--amber-wash); border-radius: 16px; padding: 14px 16px; font-size: 16px; color: #5b3d08; }
+.good { border: 1.5px solid var(--rule); border-radius: 18px; padding: 18px 20px; background: var(--cream); align-self: start; }
+.good h4 { font: 600 22px var(--serif); margin-bottom: 8px; }
+.good p { font-size: 16px; color: var(--soft); margin-bottom: 10px; }
+.good ul { margin: 0 0 12px; padding-left: 20px; font-size: 16px; }
+.good li { margin-bottom: 5px; }
+
+/* screen 8: how we put people together */
+.tog { display: grid; grid-template-columns: 268px minmax(0, 1fr); }
+.tog > div { padding: 22px 24px; }
+.tog > div:first-child { background: var(--cream); border-right: 1px solid var(--rule); display: grid; gap: 7px; align-content: start; }
+.tog .lab2 { font: 700 15px var(--sans); color: var(--soft); margin: 0; }
+.tog .inp { display: block; }
+.gi { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border: 1.5px solid var(--rule); border-radius: 12px; padding: 8px 11px; background: var(--card); font-size: 15px; }
+.gi.hi { border-color: var(--terra); background: var(--terra-wash); font-weight: 700; }
+.gi small { color: var(--faint); font: 700 13px var(--sans); white-space: nowrap; }
+.places { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+.pl { border: 1.5px solid var(--rule); border-radius: 14px; padding: 11px 12px; display: grid; gap: 8px; align-content: start; background: var(--card); }
+.pl.on { border-color: var(--terra); box-shadow: 0 0 0 3px var(--terra-wash); }
+.plh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pl .paper { font-size: 14px; line-height: 1.5; padding: 9px 11px; }
+.pl small { color: var(--soft); font-size: 13.5px; }
+.mv { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; background: var(--card); border: 1.5px solid var(--terra); border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 26px -14px rgba(40,30,20,.35); }
+.mv h4 { font: 600 19px/1.2 var(--serif); margin: 0 0 8px; }
+.mv .pick { margin-top: 8px; }
+.mv p { margin: 0; font-size: 14px; color: var(--soft); line-height: 1.45; }
+.mv .paper { font-size: 14px; line-height: 1.5; padding: 9px 11px; margin: 6px 0 12px; }
+.gfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+
+/* rules, words, tools */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 18px; }
+.rules > div { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 16px 18px; }
+.rules h3 { font-size: 1.15rem; }
+.rules p { margin: 0; color: var(--soft); font-size: .97rem; }
+.tw { overflow-x: auto; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; font-size: .97rem; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--rule); }
+th { font: 700 .9rem var(--sans); color: var(--sage-ink); background: var(--sage-wash); }
+tr:last-child td { border-bottom: 0; }
+td.no { color: var(--faint); text-decoration: line-through; text-decoration-color: rgba(140,59,33,.5); }
+.ours { color: var(--sage-ink); }
+.later { color: var(--terra-dark); }
+details.team { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 4px 20px; margin-top: 14px; }
+details.team summary { cursor: pointer; font: 700 1.05rem var(--sans); padding: 14px 0; }
+details.team ul { margin: 0 0 16px; padding-left: 20px; color: var(--soft); }
+details.team li { margin-bottom: 8px; }
+.flag { background: var(--amber-wash); border-radius: 14px; padding: 12px 16px; color: #4a3608; margin-top: 14px; max-width: 80ch; }
+footer { padding: 30px max(4vw, 16px) 50px; color: var(--faint); font-size: .9rem; }
+@media (max-width: 600px) {
+  table { font-size: 13px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; }
+  .stack td { display: flow-root; border: 0; padding: 3px 14px; padding-inline-start: 9em; }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 8em; margin-inline-start: -8.5em; font-weight: 700; color: var(--sage-ink); white-space: normal; }
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body><div style="background:#f8ebe2;border:1px solid #a5482a;padding:10px 14px;margin:12px;font:14px/1.5 sans-serif">Public copy (24 December 2026). To keep this repo free of customer data, the first customer, his book, its families and a few small places have new names here. The lines quoted are otherwise as the book prints them. The pictures of the screens are not included.</div>
+
+<header class="band" data-shot="00-summary">
+  <div class="in top">
+    <div>
+      <p class="sm">Design spec, beginner version · 23 December 2026 · for the project lead</p>
+      <h1>Your family tree, checked by our team, ready for you to look over</h1>
+      <p class="lede">You upload your family history book. We read every page, put everyone into families, and our team checks the tree, the same thorough review every book gets. Then it's yours: look up your own family, fix anything you notice, and download it. You are never asked to check the whole book.</p>
+      <div class="status">This version changes who does what. In the last version the owner did the checking, one question at a time across the whole book. Now our team does that, and the owner takes a beginner's look afterwards. The full tools of the last version are kept for a later release, behind a More tools link (see <a href="#tools">Where the full tools went</a>).</div>
+    </div>
+    <div class="steps" aria-label="The four steps from upload to download">
+      <div class="step theirs">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 42 V8 M18 21 l14-14 l14 14" fill="none" stroke="#a5482a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 44 v12 h48 v-12" fill="none" stroke="#a5482a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><span class="tab">The owner</span><h3>1. Uploads the book</h3><p>A PDF of the book. We email them when the tree is ready.</p></div>
+      </div>
+      <div class="step ours">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14 q13-6 26 0 v38 q-13-6 -26 0 z M58 14 q-13-6 -26 0 v38 q13-6 26 0 z" fill="#eef2e6" stroke="#46603f" stroke-width="3" stroke-linejoin="round"/><path d="M12 24 h13 M12 31 h13 M12 38 h10 M39 24 h13 M39 31 h13 M39 38 h10" stroke="#46603f" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div><span class="tab team">Us</span><h3>2. We read it</h3><p>Every page read, everyone found and put into families.</p></div>
+      </div>
+      <div class="step ours">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="#eef2e6" stroke="#46603f" stroke-width="3"/><path d="M20 33 l9 9 l16-18" fill="none" stroke="#46603f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><span class="tab team">Our team</span><h3>3. Our team checks it</h3><p>The thorough review: a reviewer and a lead, the same review every book gets.</p></div>
+      </div>
+      <div class="step theirs">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="17" fill="#f8ebe2" stroke="#a5482a" stroke-width="3.5"/><path d="M40 40 l15 15" stroke="#a5482a" stroke-width="5.5" stroke-linecap="round"/></svg>
+        <div><span class="tab">The owner</span><h3>4. Takes a look</h3><p>Finds their own family, fixes small things they notice, and downloads.</p></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="links" aria-label="Sections">
+  <div class="in">
+    <a href="#who">Who does what</a>
+    <a href="#changed">What changed</a>
+    <a href="#why">Why our review comes first</a>
+    <a href="#screens">The screens</a>
+    <a href="#rules">How we keep it simple</a>
+    <a href="#words">Words</a>
+    <a href="#tools">Where the full tools went</a>
+    <a href="#team">For the team</a>
+  </div>
+</nav>
+
+<section class="band" id="who">
+  <div class="in" data-shot="01-who-does-what">
+    <h2>Our team does the thorough review. The owner takes a beginner's look after that.</h2>
+    <div class="who2">
+      <div class="box team">
+        <span class="tab team">Our team</span>
+        <h3>The thorough review</h3>
+        <ul>
+          <li>Every page, every warning and every family link: the review every book gets under our plan, by a reviewer and a lead.</li>
+          <li>Joining people listed twice, and separating people mixed up.</li>
+          <li>The hard questions: pages we couldn't read, links the book isn't sure about, one person who may really be several, families the book doesn't print, people connected to no one, and dates that can't be right.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="tab">The owner</span>
+        <h3>A beginner's look</h3>
+        <ul>
+          <li>Looks up their own family.</li>
+          <li>Answers a few easy questions, only about that family, never more than three.</li>
+          <li>Fixes a spelling or a date, says when one person shows up twice, leaves out someone who isn't family, or tells us about anything else.</li>
+          <li>If they want a closer look: sees how we put people together, and moves a place in the book to the right person.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot">The owner is never asked to check the whole book. Their look comes after our review, not instead of it.</p>
+  </div>
+</section>
+
+<section class="band alt" id="changed">
+  <div class="in">
+    <h2>What changed from the last version</h2>
+    <p class="prose">The last version was simpler than the first, but it still asked the owner to do our work: 2,387 questions for this book, one at a time. This version moves that work to our team and leaves the owner the part they know best, their own family.</p>
+    <div class="tw"><table class="stack">
+      <thead><tr><th></th><th>Last version</th><th>This version</th></tr></thead>
+      <tbody>
+        <tr><td><b>Who checks the book</b></td><td>The owner, one question at a time across the whole book</td><td>Our team, a reviewer and a lead, before the owner sees it</td></tr>
+        <tr><td><b>The first screen</b></td><td>"We found 2,387 things for you to look at", and a big Start checking button</td><td>"Who are you looking for?" and one search box</td></tr>
+        <tr><td><b>Questions for the owner</b></td><td>Ten kinds, for the whole book, in one long line</td><td>Two easy kinds, at most three, only on the family they open</td></tr>
+        <tr><td><b>Buttons on a person</b></td><td>Edit, See page, and Something's wrong? with seven choices</td><td>Fix a spelling or date, Same person as…, Not part of the family, and a Tell us link</td></tr>
+        <tr><td><b>The tabs</b></td><td>Things to check, My tree, Download</td><td>My tree, The book, Download</td></tr>
+        <tr><td><b>A page from the book</b></td><td>Everything read from it, to edit, add to or read again</td><td>For reading: Previous and Next, and the people on it as links</td></tr>
+        <tr><td><b>Looking closer at people we put together</b></td><td>One person, or seven? as a question, one at a time</td><td>A screen like our team's, one link away: each person we put together, the places in the book they came from, and Move… to put a place with anyone in the book</td></tr>
+        <tr><td><b>Download</b></td><td>One button and the tip, with other files folded away</td><td>One button and the tip, plus three plain lines on what may still be wrong</td></tr>
+        <tr><td><b>The full tools</b></td><td>All in the first release</td><td>Kept for a later release, behind a More tools link a beginner never has to open</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="in">
+    <h2>Most mistakes are the same person showing up twice</h2>
+    <div class="prose">
+      <p>Lewis, a family historian, checked the tree we made from <i>All Thornbury Kin History</i> against the book, page by page. The reading was excellent: no name was missing. The joining was not. A child named in their parents' list and again in their own entry was left as two people, and families were cut in two where a page turned. Fixing that was nearly all of his work.</p>
+      <p>That is the work our team's review does before the owner sees the tree. It is also why the question an owner is most often asked, when one is left, is <b>is this the same person?</b></p>
+    </div>
+    <div class="facts3">
+      <div><b>6,005 → 320</b><p>Separate family groups in his tree: when he got it, and after his fixes.</p></div>
+      <div><b>26,021 → 23,562</b><p>People: fewer, mostly because people printed twice became one person.</p></div>
+      <div><b>0</b><p>Names missing. The reading was not the problem.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="screens">
+  <div class="in">
+    <h2>Eight screens</h2>
+    <p class="prose">After the upload page, every screen has the same three tabs, a box to find anyone, Undo, and My books. The pictures use real pages from <i>All Thornbury Kin History</i>.</p>
+
+    <figure class="shot" id="s1" data-shot="02-before-you-upload">
+      <figcaption><span>Screen 1</span> Before you upload</figcaption>
+      <div class="scroll"><div class="win">
+        <div class="url"><i></i><i></i><i></i><span>book2tree.com/upload</span></div>
+        <div class="bar"><b class="wm">book<span>2</span>tree</b><span class="lnk push">My books</span><span class="lnk">Sign out</span></div>
+        <div class="up">
+          <div>
+            <p class="ask">Turn your family history book into a family tree</p>
+            <p class="why">Upload a PDF of your book. We'll email you when your tree is ready.</p>
+            <div class="drop">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 42 V10 M19 22 l13-13 l13 13" fill="none" stroke="#46603f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 44 v12 h48 v-12" fill="none" stroke="#46603f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <b>Drop your book's PDF here</b>
+              <span class="btn go">Choose a file</span>
+              <span class="mute">You'll see the price before you pay.</span>
+            </div>
+          </div>
+          <div class="get">
+            <h4>What you get</h4>
+            <ul>
+              <li><b>Everyone in your book</b>, put into families.</li>
+              <li><b>Checked by our team.</b> Two people on our team go through your tree before you see it.</li>
+              <li><b>A family tree file</b> for Ancestry, MyHeritage, RootsMagic and most family tree programs.</li>
+              <li><b>Small fixes are easy.</b> If you spot a mistake, fix it in a click, or tell us.</li>
+            </ul>
+            <p class="mute" style="margin:0">Our computer reads books very well, but it sometimes puts families together wrongly. That's why our team checks every tree.</p>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>Before they pay, the owner knows what they get: everyone in the book, put into families and checked by our team.</li>
+        <li>It says plainly that mistakes can remain, and that they can fix one themselves or tell us.</li>
+        <li>The price shows on the next step, worked out from the number of pages, before anything is paid.</li>
+      </ul>
+    </figure>
+
+    <figure class="shot" id="s2" data-shot="03-your-tree-is-ready">
+      <figcaption><span>Screen 2</span> Your tree is ready: who are you looking for?</figcaption>
+      <div class="scroll"><div class="win">
+        <div class="url"><i></i><i></i><i></i><span>book2tree.com/books/all-thornbury-kin-history</span></div>
+        <div class="bar"><b class="wm">book<span>2</span>tree</b><div class="tabs"><span class="on">My tree</span><span>The book</span><span>Download</span></div><span class="find">Find a person…</span><span class="undo">↶ Undo</span><span class="lnk">My books</span></div>
+        <div class="hello">
+          <p class="mute" style="margin:0 0 4px">All Thornbury Kin History</p>
+          <p class="ask">Your family tree is ready</p>
+          <p class="why">Everyone in your book is in it, put into families and checked by our team.</p>
+          <div class="look">
+            <span class="lab">Who are you looking for?</span>
+            <div class="sbox"><span class="typed">Oscar Fen<i class="caret"></i></span><span class="btn go">Find</span></div>
+            <div class="results">
+              <p class="mute">2 people called Oscar Fenwick</p>
+              <div class="hi"><b>Oscar Fenwick</b><span>died about 1920 · husband of Flora Merriman</span><span class="pg">page 34</span></div>
+              <div><b>Oscar Fenwick</b><span>son of Henry Amos Fenwick and Ada Moss</span><span class="pg">page 31</span></div>
+            </div>
+          </div>
+          <div class="cards2">
+            <div><b>Read the book</b><span>Turn the pages, and see who we found on each one.</span></div>
+            <div><b>Download your tree</b><span>One file for your family tree program.</span></div>
+          </div>
+          <p class="mute" style="margin:0">See a mistake? Open the person and fix it. You don't need to check everything.</p>
+          <p class="mute" style="margin:8px 0 0">Want a closer look? <span class="lk">See how we put people together ›</span></p>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>The first thing the owner sees is a search box. They start from their own family, not from a list of problems.</li>
+        <li>No count of things to check and no Start checking button. The tree is already checked. A small link at the bottom opens screen 8 for an owner who wants a closer look.</li>
+        <li>People with the same name are listed together, each with a line saying who they are, so the right one is easy to pick.</li>
+      </ul>
+    </figure>
+
+    <figure class="shot" id="s3" data-shot="04-a-person">
+      <figcaption><span>Screen 3</span> A person</figcaption>
+      <div class="scroll"><div class="win">
+        <div class="url"><i></i><i></i><i></i><span>book2tree.com/books/all-thornbury-kin-history/people/oscar-fenwick</span></div>
+        <div class="bar"><b class="wm">book<span>2</span>tree</b><div class="tabs"><span class="on">My tree</span><span>The book</span><span>Download</span></div><span class="find">Find a person…</span><span class="undo">↶ Undo</span><span class="lnk">My books</span></div>
+        <div class="banner"><span class="qi">?</span><span><b>2 quick questions about this family</b> · Oscar may be listed twice in the book.</span><span class="btn go sm">Answer them</span></div>
+        <div class="person">
+          <div>
+            <p class="pname">Oscar Fenwick</p>
+            <p class="mute" style="margin:2px 0 0">died about 1920</p>
+            <dl class="lines">
+              <div><dt>Born</dt><dd style="color:#6f6457">not given in the book</dd><span></span></div>
+              <div><dt>Married</dt><dd>Flora Merriman</dd><span class="pg">page 34</span></div>
+              <div><dt>Died</dt><dd>about 1920</dd><span class="pg">page 34</span></div>
+            </dl>
+            <div class="fam">
+              <div><span>Parents</span><i>Not known yet</i></div>
+              <div><span>Wife</span><span class="lk">Flora Merriman</span></div>
+              <div><span>Daughter</span><span class="lk">Esther Fenwick</span></div>
+            </div>
+            <div class="btns pbtns"><span class="btn">Fix a spelling or date</span><span class="btn">Same person as…</span><span class="btn">Not part of the family</span></div>
+            <p class="tell">Something else wrong? <span class="lk">Tell us</span></p>
+          </div>
+          <div>
+            <p class="mute" style="margin:0 0 8px">From page 34 of the book</p>
+            <div class="paper" style="font-size:15.5px">7. <mark>Oscar Fenwick</mark>, the youngest of 16 children, was accidentally killed about 1920 when a tractor overturned and fell upon him. He was m to Flora Merriman a sister to Elsie Fenwick’s husband. After Oscar’s death Flora m a man by the name of Aldous. C: Esther.</div>
+            <p style="margin:14px 0 0"><span class="lk">See the whole page ›</span></p>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>If we still have a question about this family, a banner says how many, never more than three. The owner can answer or ignore it.</li>
+        <li>Every fact has its page beside it, and the line it came from sits on the right with the name marked. Parents read Not known yet because they are on page 31; a yes to the first question fills them in.</li>
+        <li>Three buttons and one link, each saying what it does. Parents, wife or husband and children are links, so the owner walks the tree person by person.</li>
+      </ul>
+    </figure>
+
+    <figure class="shot" id="s4" data-shot="05-the-three-buttons">
+      <figcaption><span>Screen 4</span> What the three buttons and Tell us open</figcaption>
+      <div class="scroll"><div class="win">
+        <div class="url"><i></i><i></i><i></i><span>book2tree.com/books/all-thornbury-kin-history/people/…</span></div>
+        <div class="grid4">
+          <div class="q">
+            <span class="from">Fix a spelling or date</span>
+            <h4>Fix Oscar's details</h4>
+            <span class="fld">Name<span class="inp">Oscar Fenwick</span></span>
+            <span class="fld">Died<span class="inp on">about 1920</span></span>
+            <p>The book says:</p>
+            <div class="paper">was accidentally killed <mark>about 1920</mark> when a tractor overturned</div>
+            <div class="btns"><span class="btn yes">Save</span><span class="btn">Cancel</span></div>
+          </div>
+          <div class="q">
+            <span class="from">Same person as…</span>
+            <h4>Who else is Oscar?</h4>
+            <span class="inp">Oscar</span>
+            <div class="pick">
+              <div class="hi"><b>Oscar Fenwick</b>son of Henry Amos Fenwick and Ada Moss · page 31</div>
+              <div><b>Oscar Thornbury</b>page 318</div>
+            </div>
+            <p>Pick one and we show you both pages side by side, so you can be sure.</p>
+            <div class="btns"><span class="btn go">Show me both</span></div>
+          </div>
+          <div class="q">
+            <span class="from">Not part of the family</span>
+            <h4>Leave President Crane out of your tree?</h4>
+            <div class="paper">During the administrations of <mark>Presidents Abbott, Barlow and Crane</mark> …</div>
+            <p>Page 262 only mentions him. He stays in the book, but not in your tree or your download. You can undo it.</p>
+            <div class="btns"><span class="btn go">Leave him out</span><span class="btn">Keep him</span></div>
+          </div>
+          <div class="q">
+            <span class="from">Tell us</span>
+            <h4>Tell us what's wrong</h4>
+            <div class="ta">Oscar was the youngest of 16 children, but I can only find 10 in his parents' family.</div>
+            <p>We'll send Oscar Fenwick and page 34 with your message. Our team fixes it and emails you, and the fix shows in your changes.</p>
+            <div class="btns"><span class="btn go">Send to our team</span><span class="btn">Cancel</span></div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>Fix a spelling or date shows the line from the book under the boxes, so the owner types what the book says.</li>
+        <li>Same person as… lists people with the same or a close name. Picking one opens the side-by-side question (screen 5), so nothing changes until the owner has seen both pages.</li>
+        <li>Not part of the family leaves a person out of the tree and the download. Tell us covers everything else, and our team does the fixing.</li>
+      </ul>
+    </figure>
+
+    <figure class="shot" id="s5" data-shot="06-a-quick-question">
+      <figcaption><span>Screen 5</span> A quick question</figcaption>
+      <div class="scroll"><div class="win">
+        <div class="url"><i></i><i></i><i></i><span>book2tree.com/books/all-thornbury-kin-history/people/oscar-fenwick/questions/1</span></div>
+        <div class="bar"><b class="wm">book<span>2</span>tree</b><div class="tabs"><span class="on">My tree</span><span>The book</span><span>Download</span></div><span class="find">Find a person…</span><span class="undo">↶ Undo</span><span class="lnk">My books</span></div>
+        <div class="body">
+          <div class="qtop2"><span>Question 1 of 2 · about Oscar Fenwick's family</span><span class="btn sm">‹ Back to Oscar</span></div>
+          <p class="ask">Is this the same person?</p>
+          <p class="why">Oscar is in his parents' list of children on page 31. An Oscar Fenwick has his own entry on page 34.</p>
+          <div class="two">
+            <div class="side">
+              <h4>Page 31</h4>
+              <div class="paper">6. Henry Amos Fenwick, b Aug. 2, ——, m Frederick Co., Md., Ada Moss … C: Milton, Edward, “Lum”, William, Minnie, Henry, Elsie, Carrie, Bertha, 6 others who d y, <mark>Oscar</mark>.</div>
+              <p class="who"><b>Oscar</b><br>son of Henry Amos Fenwick and Ada Moss</p>
+            </div>
+            <div class="side">
+              <h4>Page 34</h4>
+              <div class="paper">7. <mark>Oscar Fenwick</mark>, the youngest of 16 children, was accidentally killed about 1920 when a tractor overturned and fell upon him. He was m to Flora Merriman … C: Esther.</div>
+              <p class="who"><b>Oscar Fenwick</b><br>husband of Flora Merriman, father of Esther</p>
+            </div>
+          </div>
+          <div class="btns"><span class="btn yes big">Yes, same person</span><span class="btn big">No, two people</span><span class="btn big">Not sure, skip</span></div>
+          <p class="then">If you say yes, Oscar, his wife Flora and their daughter Esther become part of Henry Amos and Ada's family. You can undo it.</p>
+        </div>
+      </div></div>
+      <p class="minilab">The only other kind of question an owner is asked</p>
+      <div class="scroll"><div class="win">
+        <div class="body">
+          <div class="qtop2"><span>Question 1 of 1 · about Mabel Louise Pell's family</span><span class="btn sm">‹ Back to Mabel</span></div>
+          <p class="ask">Family, or only mentioned?</p>
+          <p class="why">Page 262 mentions three presidents in Mabel's entry. We don't think they are part of your family.</p>
+          <div class="paper" style="max-width:820px;margin-bottom:20px">6. Mabel Louise Pell … During the administrations of <mark>Presidents Abbott, Barlow and Crane</mark> …</div>
+          <div class="btns"><span class="btn yes big">Only mentioned, leave them out</span><span class="btn big">Family, keep them</span><span class="btn big">Not sure, skip</span></div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>Only two kinds of question ever reach the owner: is this the same person, and family or only mentioned. Everything harder stays with our team.</li>
+        <li>At most three, only about the family on screen, and only when the owner opens that family. There is no list of questions for the whole book.</li>
+        <li>Back returns to the person. A no is remembered, so the pair is never asked again; Not sure leaves the tree as it is, and Undo takes back a yes.</li>
+      </ul>
+    </figure>
+
+    <figure class="shot" id="s6" data-shot="07-the-book">
+      <figcaption><span>Screen 6</span> The book</figcaption>
+      <div class="scroll"><div class="win">
+        <div class="url"><i></i><i></i><i></i><span>book2tree.com/books/all-thornbury-kin-history/book/34</span></div>
+        <div class="bar"><b class="wm">book<span>2</span>tree</b><div class="tabs"><span>My tree</span><span class="on">The book</span><span>Download</span></div><span class="find">Find a person…</span><span class="undo">↶ Undo</span><span class="lnk">My books</span></div>
+        <div class="page">
+          <div>
+            <div class="pnav"><span class="btn sm">‹ Previous page</span><b>Page <span class="pbox">34</span></b><span class="btn sm">Next page ›</span></div>
+            <div class="paper sheet">
+              <p class="rh">34 &nbsp; ALL THORNBURY KIN HISTORY</p>
+              <p>8. Silvia Lorane Fenwick, b near Thornton, Md., Feb. 11, 1936.</p>
+              <p>7. Minnie Fenwick, m —— Ambrose. Res Emberton, Md. C: 3.</p>
+              <p>7. Henry Fenwick was m and divorced. C: one, dec’d.</p>
+              <p>7. Elsie Fenwick, m 1st —— Grafton; divorced. She m 2nd —— Merriman. Res. Emberton, Md. C: 1st m one that d at birth.</p>
+              <p>7. Carrie Fenwick, d when about 16 years of age.</p>
+              <p>7. Bertha Fenwick, d when about 22 years of age.</p>
+              <p>7. Oscar Fenwick, the youngest of 16 children, was accidentally killed about 1920 when a tractor overturned and fell upon him. He was m to Flora Merriman a sister to Elsie Fenwick’s husband. After Oscar’s death Flora m a man by the name of Aldous. C: Esther.</p>
+              <p>8. Esther Fenwick is m and lives in Baltimore, Md.</p>
+              <p>6. John Fenwick.</p>
+              <p>6. Cora Fenwick.</p>
+              <p>5. Hannah Yeomans, b Oct. 12, 1817, d near Glenmore, Frederick Co., Md., Nov. 5, 1868; m John Yardley, b June 1, 1818, d near Glenmore, Md., Jan. 28, 1874 …</p>
+            </div>
+          </div>
+          <div>
+            <p class="ask" style="font-size:24px">People on this page</p>
+            <p class="mute" style="margin:0">Click a name to open the person.</p>
+            <div class="read">
+              <div><span><span class="lk">Silvia Lorane Fenwick</span><small>born 1936</small></span><span class="open">Open ›</span></div>
+              <div><span><span class="lk">Minnie Fenwick</span><small>lived in Emberton, Md.</small></span><span class="open">Open ›</span></div>
+              <div><span><span class="lk">Henry Fenwick</span><small>married and divorced</small></span><span class="open">Open ›</span></div>
+              <div><span><span class="lk">Elsie Fenwick</span><small>lived in Emberton, Md.</small></span><span class="open">Open ›</span></div>
+              <div><span><span class="lk">Carrie Fenwick</span><small>died at about 16</small></span><span class="open">Open ›</span></div>
+              <div><span><span class="lk">Bertha Fenwick</span><small>died at about 22</small></span><span class="open">Open ›</span></div>
+              <div><span><span class="lk">Oscar Fenwick</span><small>died about 1920</small></span><span class="open">Open ›</span></div>
+              <div><span><span class="lk">Flora Merriman</span><small>wife of Oscar</small></span><span class="open">Open ›</span></div>
+              <div><span><span class="lk">Esther Fenwick</span><small>daughter of Oscar</small></span><span class="open">Open ›</span></div>
+              <div><span><span class="lk">Hannah Yeomans</span><small>1817 to 1868 · wife of John Yardley</small></span><span class="open">Open ›</span></div>
+            </div>
+            <p class="mute" style="margin:0">More people further down the page ↓</p>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>For reading: one page at a time, with Previous and Next, and a box to jump to any page number.</li>
+        <li>Everyone found on the page is listed beside it, each a link to their own page.</li>
+        <li>Nothing to edit here. A mistake is fixed from the person's page, or with Tell us.</li>
+      </ul>
+    </figure>
+
+    <figure class="shot" id="s7" data-shot="08-download">
+      <figcaption><span>Screen 7</span> Download</figcaption>
+      <div class="scroll"><div class="win">
+        <div class="url"><i></i><i></i><i></i><span>book2tree.com/books/all-thornbury-kin-history/download</span></div>
+        <div class="bar"><b class="wm">book<span>2</span>tree</b><div class="tabs"><span>My tree</span><span>The book</span><span class="on">Download</span></div><span class="find">Find a person…</span><span class="undo">↶ Undo</span><span class="lnk">My books</span></div>
+        <div class="body dl">
+          <div>
+            <p class="ask">Download your family tree</p>
+            <p class="why">One file with everyone in your book. It opens in Ancestry, MyHeritage, RootsMagic and most family tree programs.</p>
+            <span class="btn go big">Download my family tree</span>
+            <p class="mute" style="margin-top:10px">A .ged file. Your changes are in it, and you can download again any time.</p>
+            <div class="tip" style="margin-top:18px"><b>Tip:</b> open it in a new, empty tree first. Look it over before you add it to a tree you already keep.</div>
+          </div>
+          <div class="good">
+            <h4>Good to know</h4>
+            <p>Our team checked your tree, but a few mistakes may still be there:</p>
+            <ul>
+              <li>Someone may show up twice.</li>
+              <li>A child may be missing their parents where a page turned.</li>
+              <li>Someone the book only mentions may be in the tree.</li>
+            </ul>
+            <p style="margin:0">Found one? Open the person and fix it, or <span class="lk">tell us</span>.</p>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>One button, and the file explained in words a person knows.</li>
+        <li>The tip is Lewis's: a draft added straight into a tree someone already keeps is hard to take back out.</li>
+        <li>Three plain lines on what may still be wrong, so nobody is surprised, and the two ways to fix it.</li>
+      </ul>
+    </figure>
+
+    <figure class="shot" id="s8" data-shot="09-people-put-together">
+      <figcaption><span>Screen 8</span> How we put people together</figcaption>
+      <div class="scroll"><div class="win">
+        <div class="url"><i></i><i></i><i></i><span>book2tree.com/books/all-thornbury-kin-history/together/jasper</span></div>
+        <div class="bar"><b class="wm">book<span>2</span>tree</b><div class="tabs"><span class="on">My tree</span><span>The book</span><span>Download</span></div><span class="find">Find a person…</span><span class="undo">↶ Undo</span><span class="lnk">My books</span></div>
+        <div class="tog">
+          <div>
+            <p class="lab2">People we put together from more than one place in the book</p>
+            <span class="inp">Look up anyone in the book…</span>
+            <div class="gi hi"><span>Jasper</span><small>7 places</small></div>
+            <div class="gi"><span>Catharine ———</span><small>5 places</small></div>
+            <div class="gi"><span>Michael</span><small>4 places</small></div>
+            <div class="gi"><span>Emma (Thornbury) Cantrell</span><small>3 places</small></div>
+            <p class="mute" style="margin:2px 0 6px">More people further down ↓</p>
+            <div class="btns"><span class="btn sm">‹ Previous</span><span class="btn sm go">Next person ›</span></div>
+          </div>
+          <div>
+            <p class="ask" style="font-size:26px">Jasper</p>
+            <p class="why" style="margin-bottom:12px">We put him together from seven places in the book. If a place is about someone else, move it to the right person.</p>
+            <div class="places">
+              <div class="pl">
+                <div class="plh"><span class="pg">page 133</span><span class="btn sm">Move…</span></div>
+                <div class="paper">Sarah Malinda Ridley … m … Frank Ralph Wexley … C: Bertha, May, James, <mark>Jasper</mark>.</div>
+                <small>a child of Sarah Malinda Ridley and Frank Ralph Wexley</small>
+              </div>
+              <div class="pl on">
+                <div class="plh"><span class="pg">page 236</span><span class="btn sm go">Move…</span></div>
+                <div class="paper">Jasper Alonzo Hollis … Plasterer, mechanic. C: <mark>Jasper</mark>, Frederick, Eugene, Eleanor, Paul, Velma, Ronald.</div>
+                <small>a child of Jasper Alonzo Hollis and Edith Fern Quist</small>
+              </div>
+              <div class="mv">
+                <div>
+                  <h4>Move the Jasper on page 236 to…</h4>
+                  <span class="inp on">Jasper Clayton Hollis</span>
+                  <div class="pick">
+                    <div class="hi"><b>Jasper Clayton Hollis</b>1920 to 1920 · son of Jasper Alonzo Hollis and Edith Fern Quist · page 236</div>
+                    <div><b>Jasper Alonzo Hollis</b>born 1900 · husband of Edith Fern Quist · page 235</div>
+                    <div><b>A new person of their own</b>if this Jasper is no one else in the book</div>
+                  </div>
+                </div>
+                <div>
+                  <p>The book says, on page 236:</p>
+                  <div class="paper">9. <mark>Jasper Clayton Hollis</mark>, b Lima, O., May 24, 1920, d June 17, 1920.</div>
+                  <div class="btns"><span class="btn yes">Move here</span><span class="btn">Cancel</span></div>
+                  <p style="margin-top:10px">This Jasper becomes part of Jasper Clayton Hollis, and the other six places stay together. You can undo it.</p>
+                </div>
+              </div>
+              <div class="pl">
+                <div class="plh"><span class="pg">page 304</span><span class="btn sm">Move…</span></div>
+                <div class="paper">Matilda Agnes Thornbury … m … George W. Garrow … C: … Mattie, Otis, <mark>Jasper</mark>, Frank.</div>
+                <small>a child of Matilda Agnes Thornbury and George W. Garrow</small>
+              </div>
+              <div class="pl">
+                <div class="plh"><span class="pg">page 568</span><span class="btn sm">Move…</span></div>
+                <div class="paper">Margaret Ann Penrose … m … William Julius Larkin … Farmer. C: <mark>Jasper</mark>.</div>
+                <small>a child of Margaret Ann Penrose and William Julius Larkin</small>
+              </div>
+            </div>
+            <p class="mute" style="margin:12px 0 0">3 more places, on pages 806, 844 and 964 ↓</p>
+            <div class="gfoot">
+              <span class="lk">+ Add a place from the book to Jasper</span>
+              <span class="btn sm">These are all different people</span>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>The same kind of screen our team uses when they check a book, in everyday words. It opens from a link on My tree and on any person we put together from more than one place. It is never the first screen, and nothing on it has to be done.</li>
+        <li>Each place shows its line from the book. Move… searches the whole book, so a place can go to anyone in it, or become a new person of their own. Add a place brings one in from anywhere in the book.</li>
+        <li>People with the most places come first, and Next person walks through them. Every move is saved like any other change, shows in the owner's changes, and can be undone.</li>
+      </ul>
+    </figure>
+
+    <p class="sm" style="margin-top:26px">Names, pages and the lines quoted are from the book. The two questions shown are mistakes Lewis found in our first run of it; after our team's review, fewer of these would be left for an owner. The seven Jaspers on screen 8 are from our first run too: lists of children that give only a first name, put together as one person.</p>
+  </div>
+</section>
+
+<section class="band" id="rules">
+  <div class="in">
+    <h2>Six rules that keep it simple</h2>
+    <div class="rules">
+      <div><h3>Start from their family</h3><p>The first screen asks who they are looking for. Never a count of problems, never a list to work through. The closer look at how we put people together (screen 8) is one link away, never the first screen, and nothing on it has to be done.</p></div>
+      <div><h3>A few questions, only about the family on screen</h3><p>Never more than three, and only on the page of a family the owner opened. Only the two easy kinds.</p></div>
+      <div><h3>Everyday words</h3><p>Nothing the owner has to learn first. No family-history software terms, no words of ours.</p></div>
+      <div><h3>The page is always there</h3><p>Every fact and every question shows the line from the book, so the owner decides from the book, not from us.</p></div>
+      <div><h3>Buttons say what they do</h3><p>"Same person as…", not "Merge". "Not part of the family", not "Delete".</p></div>
+      <div><h3>Everything can be undone, and there is always Tell us</h3><p>Any change, in any order. Anything the three buttons can't fix, our team fixes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="words">
+  <div class="in">
+    <h2>The words we use, and the ones we never show</h2>
+    <p class="prose">Every label, button and message the owner sees uses the left column. The right column stays inside our team.</p>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>We say</th><th>We never show the owner</th></tr></thead>
+      <tbody>
+        <tr><td>Is this the same person? · Same person as… · become part of</td><td class="no">duplicate, merge, join, dedupe</td></tr>
+        <tr><td>Not part of the family · leave out</td><td class="no">delete, remove record, non-family role</td></tr>
+        <tr><td>Quick questions</td><td class="no">warnings, flags, errors, issues, things to check</td></tr>
+        <tr><td>Tell us</td><td class="no">ticket, support request, report a problem</td></tr>
+        <tr><td>Checked by our team</td><td class="no">merge review, tree review, lead approval, verdict</td></tr>
+        <tr><td>Put into families</td><td class="no">merged, consolidated, tree build</td></tr>
+        <tr><td>Your family tree file</td><td class="no">GEDCOM, export</td></tr>
+        <tr><td>The page</td><td class="no">scan, image, OCR, extraction</td></tr>
+        <tr><td>Shows up twice · listed twice</td><td class="no">pieces, disconnected trees, printed twice</td></tr>
+        <tr><td>Only mentioned</td><td class="no">role filter, cited person</td></tr>
+        <tr><td>How we put people together · places in the book · Move…</td><td class="no">merge review, buckets, regroup, records, split</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="tools">
+  <div class="in">
+    <h2>Where the full tools went</h2>
+    <p class="prose">Nothing from the last version is thrown away. Each tool is now in one of three places: <b>in this version</b> for the owner, in <b class="ours">our team's review</b>, or in <b class="later">More tools</b>, a later release behind a link a beginner never has to open. Owners who want to go further, like Lewis, get More tools.</p>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>In the last version</th><th>Where it is now</th></tr></thead>
+      <tbody>
+        <tr><td>Things to check: every question for the whole book, one at a time</td><td><b class="ours">Our team's review.</b> The owner sees at most three, only on a family they open.</td></tr>
+        <tr><td>Is this the same person?</td><td><b>In this version:</b> a quick question on the family's page (screen 5), and the button Same person as… (screens 3 and 4).</td></tr>
+        <tr><td>Family, or only mentioned?</td><td><b>In this version:</b> a quick question (screen 5), and the button Not part of the family.</td></tr>
+        <tr><td>One person, or seven? (separating people)</td><td><b>In this version:</b> How we put people together (screen 8), where a place moves to the right person or becomes a new person of their own. It is checked first in <b class="ours">our team's review</b>.</td></tr>
+        <tr><td>Is this family in your book? (a family the page doesn't print)</td><td><b class="ours">Our team's review.</b> An owner who spots one uses Not part of the family, or Tell us.</td></tr>
+        <tr><td>Are these their children? (a page turn)</td><td><b class="ours">Our team's review</b>, and a line in Good to know at download.</td></tr>
+        <tr><td>The book is not sure · this date can't be right · we couldn't read a page · who does John belong to?</td><td><b class="ours">Our team's review.</b> The owner can still fix a date with Fix a spelling or date.</td></tr>
+        <tr><td>My tree: the chart with check marks, and Check this family</td><td><b class="later">More tools.</b> In this version the owner walks the tree through each person's parents, wife or husband and children.</td></tr>
+        <tr><td>A person: Edit, See page, and Something's wrong? with seven choices</td><td><b>In this version:</b> three buttons and Tell us (screens 3 and 4). Changing a relative or adding someone is Tell us now, and in <b class="later">More tools</b>.</td></tr>
+        <tr><td>A page: everything read from it, edit, add someone, read it again</td><td><b>In this version:</b> The book, for reading (screen 6). Editing a page and reading it again are in <b class="later">More tools</b>.</td></tr>
+        <tr><td>Find a person</td><td><b>In this version:</b> the box on the first screen and at the top of every screen.</td></tr>
+        <tr><td>Undo and My changes</td><td><b>In this version:</b> Undo at the top of every screen, and See all my changes in its menu.</td></tr>
+        <tr><td>Go back to our first version</td><td><b class="later">More tools.</b></td></tr>
+        <tr><td>Download, with other files and choices</td><td><b>In this version:</b> one button, the tip and Good to know (screen 7). Other files and choices are in <b class="later">More tools</b>.</td></tr>
+        <tr><td>Keyboard keys</td><td><b>In this version</b>, where they still apply: / to find, Z to undo, Y, N and S on a question. Never needed.</td></tr>
+        <tr><td>My books</td><td><b>In this version</b>, unchanged: the account page lists the owner's books.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="team">
+  <div class="in">
+    <h2>For the team building it</h2>
+    <p class="prose">The owner's screens are fewer and smaller than in the last version. Underneath, the book takes the same road every book takes, with one new step at the end: the owner's look.</p>
+    <div class="flag"><b>For the project lead to confirm:</b> our review is a change from the first brief, which skipped it for books from the site. It adds a reviewer's and a lead's time to every site book, and the time a book waits for review. The price of $120 per 1,000 pages, rounded up to the whole dollar (a 980-page book is $118), was set without it, so the price and the time to a finished tree need confirming.</div>
+    <details class="team" open>
+      <summary>How it works underneath</summary>
+      <ul>
+        <li><b>Our review comes first.</b> A book uploaded on the site goes through the flow every book takes under our plan: extraction review, the machine stage, merge review and tree review, with a reviewer and a lead. Instead of publishing to FamilySearch, the reviewed tree goes to the owner, and we email them.</li>
+        <li><b>Which questions reach the owner.</b> After our review the checks run again on the reviewed tree. Only two kinds ever reach the owner: the same-person checks (printed twice, numbered under a parent, over the page, the same name nearby) and the only-mentioned check. A question shows only on the page of a family it names, at most three a family, strongest first, and never as a list. Everything else stays with our team.</li>
+        <li><b>Tell us</b> sends a message to our team with the person and the page attached. Our team makes the fix and emails the owner. The fix shows in the owner's changes as "Our team fixed …", and can be undone like any other.</li>
+        <li><b>How we put people together</b> (screen 8) is merge review's bucket screen for the owner. A person we put together is one bucket, and each place in the book is one record in it. A move takes a record out of one person and puts it into another person anywhere in the book, or leaves it as a new person of its own. It is saved as one change, like every other. The list is every person made from two or more places, most places first, and it is never counted for the owner.</li>
+        <li><b>Every change is saved.</b> The tree is rebuilt from the list of changes, so any change can be undone in any order. When a later change depends on an earlier one, Undo offers to take back both.</li>
+        <li><b>More tools</b> is a later release. Its design is the last version of this spec, kept as <i>2026-12-22-book2tree-workbench-design-full-tools.html</i>. The limits on reading a page again (3 times a page, 50 times a book) apply there and to our team.</li>
+        <li><b>How we know it works:</b> our review and the owner's look together reach Lewis's finished file. His file is the answer key.</li>
+        <li>The detailed spec, <i>2026-12-22-book2tree-workbench-design-detailed.html</i>, stays the technical reference for how changes are stored and what each check looks for. Where its screens differ from these, these win.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<footer><div class="in">book2tree workbench, beginner version · 23 December 2026 · draft for review, nothing built yet</div></footer>
+
+</body>
+</html>
