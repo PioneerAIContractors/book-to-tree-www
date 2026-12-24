@@ -185,3 +185,38 @@ export function pronouns(sex: string) {
   if (s === "F") return { he: "she", his: "her", him: "her", heIs: "she is", He: "She", stays: "stays" };
   return { he: "they", his: "their", him: "them", heIs: "they are", He: "They", stays: "stay" };
 }
+
+// ── How we put people together (screen 8) ───────────────────────────────────────────────────
+export const TOGETHER_LIST_HEAD = "People we put together from more than one place in the book";
+export const LOOK_UP_ANYONE = "Look up anyone in the book\u2026";
+export const placesCount = (n: string) => `${n} places`;
+export const SHOW_MORE_PEOPLE = "Show more people";
+export const PREV_PERSON = "\u2039 Previous";
+export const NEXT_PERSON = "Next person \u203a";
+export const NO_ONE_TOGETHER = "Everyone in your tree comes from one place in the book.";
+export const putTogetherFrom = (him: string, n: string) =>
+  `We put ${him} together from ${n} places in the book. If a place is about someone else, move it to the right person.`;
+export const foundOnce = (first: string, him: string) =>
+  `We found ${first} in one place in the book. If another place is about ${him}, add it.`;
+export const foundNowhere = (first: string, him: string) =>
+  `We did not find ${first} in the book. If a place is about ${him}, add it.`;
+export const MOVE = "Move\u2026";
+export const ownEntryHere = (name: string, his: string) => `${name} has an entry of ${his} own on this page.`;
+export const moveTheOne = (first: string, label: string) => `Move the ${first} on page ${label} to\u2026`;
+export const NEW_PERSON = "A new person of their own";
+export const newPersonWhen = (first: string) => `if this ${first} is no one else in the book`;
+export const bookSaysOn = (label: string) => `The book says, on page ${label}:`;
+export const MOVE_HERE = "Move here";
+export const becomesPartOf = (first: string, to: string) => `This ${first} becomes part of ${to}`;
+export const becomesOwn = (first: string) => `This ${first} becomes a person of their own`;
+export const othersStay = (n: string) => `, and the other ${n} places stay together. You can undo it.`;
+export const keepsTheOther = (first: string) => `, and ${first} keeps the other place. You can undo it.`;
+export const YOU_CAN_UNDO = ". You can undo it.";
+export const addPlaceTo = (first: string) => `+ Add a place from the book to ${first}`;
+export const addPlaceHead = (first: string) => `Add a place to ${first}`;
+export const nowPartOf = (name: string) => `now part of ${name}`;
+export const moveInto = (first: string) => `Move into ${first}`;
+export const NO_PLACE_MATCHES = "No place in your book matches that.";
+export const ALL_DIFFERENT = "These are all different people";
+export const makeEachOwn = (n: string) => `Make each of these ${n} places a person of their own? You can undo it.`;
+export const YES_ALL_DIFFERENT = "Yes, all different people";

@@ -127,7 +127,7 @@ export interface Place {
   label: string;
   quote: Quote;
   caption: string;
-  ownEntry: { id: string; name: string } | null;
+  ownEntry: { id: string; name: string; sex: string } | null;
 }
 
 export interface Entries {

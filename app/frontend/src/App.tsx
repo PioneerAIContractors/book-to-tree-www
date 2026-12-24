@@ -15,6 +15,7 @@ const Questions = lazy(() => import("./workbench/Questions"));
 const SamePair = lazy(() => import("./workbench/SamePair"));
 const MyChanges = lazy(() => import("./workbench/MyChanges"));
 const Download = lazy(() => import("./workbench/Download"));
+const Together = lazy(() => import("./workbench/Together"));
 
 function BookGate() {
   const { state } = useCustomerSession();
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="people/:pid/same-as/:other" element={<SamePair />} />
           <Route path="changes" element={<MyChanges />} />
           <Route path="download" element={<Download />} />
+          <Route path="together/:pid?" element={<Together />} />
           <Route path="*" element={null} />
         </Route>
         <Route path="*" element={<FrontDoor />} />
