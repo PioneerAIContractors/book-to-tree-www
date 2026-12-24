@@ -52,12 +52,22 @@ describe("WorkbenchLayout", () => {
     expectOwnerWords(container);
   });
 
+  it("puts the updating line in a status region, at the top with the bar", async () => {
+    vi.spyOn(api, "workbench").mockResolvedValue({ undo: null, build: { ...BUILT, builtThrough: 1 } });
+    const { container } = renderApp(`/books/${UID}`);
+    const line = await screen.findByText("Updating your tree\u2026");
+    expect(screen.getByRole("status")).toContainElement(line);
+    expect(line.closest(".cw-top")).toContainElement(container.querySelector(".cw-bar"));
+  });
+
   it("says nothing about updating when the tree is current", async () => {
     const wb = vi.spyOn(api, "workbench").mockResolvedValue(WORKBENCH);
     renderApp(`/books/${UID}`);
     await waitFor(() => expect(wb).toHaveBeenCalled());
     await screen.findByText("My tree");
     expect(screen.queryByText("Updating your tree\u2026")).not.toBeInTheDocument();
+    // The region waits, empty, so a screen reader hears the line when it comes.
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 
   it("asks again every 2 seconds while updating, then stops", async () => {

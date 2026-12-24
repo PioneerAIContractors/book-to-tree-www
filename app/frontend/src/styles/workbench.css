@@ -136,10 +136,9 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   padding: 12px 22px;
   background: var(--card);
   border-bottom: 1px solid var(--rule);
-  position: sticky;
-  top: 0;
-  z-index: 5;
 }
+/* The bar, our team's strip and the updating line stay at the top of the window together. */
+.cw-top { position: sticky; top: 0; z-index: 5; }
 .cw-tabs { display: flex; gap: 6px; }
 .cw-tab {
   color: var(--soft);
@@ -526,8 +525,8 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   .cw-why { font-size: 16px; }
 
   /* The bar in two rows, scrolling with the page: the wordmark and Undo, then the tabs, then Find a person. */
+  .cw-top { position: static; }
   .cw-bar {
-    position: static;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "mark undo" "tabs tabs" "find find";
@@ -544,7 +543,19 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   .cw-find-list { left: 0; right: 0; width: auto; max-height: 65vh; }
   .cw-undo-menu { position: fixed; left: 12px; right: 12px; top: 64px; min-width: 0; max-width: none; z-index: 25; }
   .cw-undo .cw-problem { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
-  .cw-team-strip, .cw-status { padding-inline: 14px; }
+  .cw-team-strip { padding-inline: 14px; }
+  /* The bar scrolls away on a phone, so the updating line floats at the foot of the screen, where a thumb is. */
+  .cw-status {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 20;
+    padding: 11px 16px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(43, 38, 32, 0.18);
+    border: 1px solid var(--rule);
+  }
 
   /* My tree */
   .cw-home { padding: 24px 16px 32px; }

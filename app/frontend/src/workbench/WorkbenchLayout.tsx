@@ -1,6 +1,7 @@
 /* The frame every screen shares: the wordmark, three tabs (D27), Find a person and Undo on the right, our team's
-   strip, and the line that says the tree is updating or could not be. On a phone the bar takes two rows: the
-   wordmark and Undo, then the tabs and Find a person (workbench.css). */
+   strip, and the line that says the tree is updating or could not be. The three stay at the top of the window
+   as the page scrolls, so a save made far down a page still shows its "Updating your tree…". On a phone the bar
+   takes three rows and scrolls away, and the line floats at the foot of the screen instead (workbench.css). */
 import { Link, Outlet, useLocation, useParams } from "react-router-dom";
 import { MY_CHANGES, NOT_UPDATED, TAB_BOOK, TAB_DOWNLOAD, TAB_TREE, TEAM_STRIP, UPDATING } from "../copy";
 import Wordmark from "../Wordmark";
@@ -28,28 +29,33 @@ export default function WorkbenchLayout() {
   return (
     <WorkbenchContext.Provider value={{ uid, title, team, workbench, version, refresh }}>
       <div className="cw-app">
-        <header className="cw-bar">
-          <span className="cw-wordmark"><Wordmark /></span>
-          <nav className="cw-tabs">
-            {tabs.map((t) => (
-              <Link key={t.key} to={t.to} className="cw-tab" aria-current={tab === t.key ? "page" : undefined}>
-                {t.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="cw-bar-right">
-            <FindBox />
-            <UndoButton />
+        <div className="cw-top">
+          <header className="cw-bar">
+            <span className="cw-wordmark"><Wordmark /></span>
+            <nav className="cw-tabs">
+              {tabs.map((t) => (
+                <Link key={t.key} to={t.to} className="cw-tab" aria-current={tab === t.key ? "page" : undefined}>
+                  {t.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="cw-bar-right">
+              <FindBox />
+              <UndoButton />
+            </div>
+          </header>
+          {team && <p className="cw-team-strip">{TEAM_STRIP}</p>}
+          {/* Always there, so a screen reader hears the line when it comes. */}
+          <div role="status">
+            {workbench?.build.error ? (
+              <p className="cw-status cw-status-bad">
+                {NOT_UPDATED} <Link to={`${base}/changes`}>{MY_CHANGES}</Link>.
+              </p>
+            ) : updating ? (
+              <p className="cw-status">{UPDATING}</p>
+            ) : null}
           </div>
-        </header>
-        {team && <p className="cw-team-strip">{TEAM_STRIP}</p>}
-        {workbench?.build.error ? (
-          <p className="cw-status cw-status-bad">
-            {NOT_UPDATED} <Link to={`${base}/changes`}>{MY_CHANGES}</Link>.
-          </p>
-        ) : updating ? (
-          <p className="cw-status">{UPDATING}</p>
-        ) : null}
+        </div>
         <main className="cw-main">
           <Outlet />
         </main>
