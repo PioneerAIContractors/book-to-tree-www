@@ -68,6 +68,35 @@ describe("The book", () => {
     expectOwnerWords(container);
   });
 
+  it("an address with a printed page number opens that page", async () => {
+    renderApp(`/books/${UID}/book/35`);
+    expect(await screen.findByText("OSCAR FENWICK, born 1801, page 35.")).toBeInTheDocument();
+    expect(page).toHaveBeenCalledWith(UID, "035");
+    expect(page).not.toHaveBeenCalledWith(UID, "35");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("an address for a page the book does not have opens the first page, and says so", async () => {
+    const { container } = renderApp(`/books/${UID}/book/999`);
+    expect(await screen.findByText("There is no page 999 in this book.")).toBeInTheDocument();
+    expect(screen.getByText("OSCAR FENWICK, born 1801, page 33.")).toBeInTheDocument();
+    expect(page).not.toHaveBeenCalledWith(UID, "999");
+    expect(screen.queryByText("Something went wrong. Please try again.")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next page \u203a" }));
+    expect(await screen.findByText("OSCAR FENWICK, born 1801, page 34.")).toBeInTheDocument();
+    expect(screen.queryByText("There is no page 999 in this book.")).not.toBeInTheDocument();
+    expectOwnerWords(container);
+  });
+
+  it("says so when the next page cannot be reached, and keeps the page on show", async () => {
+    renderApp(`/books/${UID}/book/033`);
+    await screen.findByText("OSCAR FENWICK, born 1801, page 33.");
+    page.mockRejectedValueOnce(new Error("offline"));
+    fireEvent.click(screen.getByRole("button", { name: "Next page \u203a" }));
+    expect(await screen.findByText("Something went wrong. Please try again.")).toBeInTheDocument();
+    expect(screen.getByText("OSCAR FENWICK, born 1801, page 33.")).toBeInTheDocument();
+  });
+
   it("says so for a page we could not read, and for a page with no one on it", async () => {
     page.mockResolvedValue(view(1, { lines: null }));
     const { container } = renderApp(`/books/${UID}/book/034`);

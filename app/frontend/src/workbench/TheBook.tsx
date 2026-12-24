@@ -10,6 +10,16 @@ import {
 import type { PageRef, PageView } from "../types";
 import { useWorkbench } from "./context";
 
+/** The page an address asks for: a page by its own name, or by its printed number typed by hand; the first page
+ *  when it asks for none. `lost` is what it asked for when the book has no such page; the first page shows, and
+ *  says so. */
+function pageFor(pages: PageRef[], asked: string | undefined): { scan?: string; lost: string } {
+  if (!asked) return { scan: pages[0]?.scan, lost: "" };
+  if (pages.some((p) => p.scan === asked)) return { scan: asked, lost: "" };
+  const printed = pages.find((p) => p.label === asked);
+  return printed ? { scan: printed.scan, lost: "" } : { scan: pages[0]?.scan, lost: asked };
+}
+
 export default function TheBook() {
   const { uid, version } = useWorkbench();
   const { scan: asked } = useParams();
@@ -17,7 +27,8 @@ export default function TheBook() {
   const [pages, setPages] = useState<PageRef[] | null>(null);
   const [view, setView] = useState<PageView | null>(null);
   const [problem, setProblem] = useState(false);
-  const scan = asked ?? pages?.[0]?.scan;
+  // The page waits for the list, so an address the book has no page for never asks for one.
+  const { scan, lost } = pages ? pageFor(pages, asked) : { scan: undefined, lost: "" };
 
   useEffect(() => {
     let live = true;
@@ -94,7 +105,8 @@ export default function TheBook() {
           <button type="button" className="cw-button cw-button-quiet cw-sm" disabled={!view.next} onClick={() => go(view.next)}>
             {NEXT_PAGE}
           </button>
-          {miss && <p className="cw-problem" role="alert">{noSuchPage(miss)}</p>}
+          {(miss || lost) && <p className="cw-problem" role="alert">{noSuchPage(miss || lost)}</p>}
+          {problem && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
         </div>
         <div className="cw-printed">
           {view.lines ? view.lines.map((line, i) => <p key={i}>{line}</p>) : <p className="cw-none">{UNREAD_PAGE}</p>}
