@@ -37,6 +37,8 @@ export interface Change {
 export interface Workbench {
   undo: Change | null;
   build: BuildState;
+  /** For our team only: the owner's messages still waiting for an answer. */
+  messages?: number;
 }
 
 export interface PersonRow {
@@ -194,4 +196,26 @@ export interface UndoResult {
 
 export interface MessageResult {
   id: string;
+}
+
+/** A message to our team (Tell us), with the person and page it was sent about and our team's answer. A person
+ *  no longer in the tree has `id` ""; a page the book no longer has, `scan` "". */
+export interface TeamMessage {
+  id: string;
+  text: string;
+  person: { id: string; name: string } | null;
+  page: PageRef | null;
+  at: string;
+  answeredAt: string | null;
+  note: string;
+}
+
+export interface MessagesList {
+  messages: TeamMessage[];
+  build: BuildState;
+}
+
+export interface AnswerResult {
+  message: TeamMessage;
+  build: BuildState;
 }

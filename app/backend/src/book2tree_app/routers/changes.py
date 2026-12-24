@@ -1,4 +1,4 @@
-"""Changes, undo and Tell us (D21, D33): every write a screen makes, behind the session's own book.
+"""Changes, undo and Tell us (D21, D31, D33): every write a screen makes, behind the session's own book.
 
 A change is checked against the current tree, the people active lines made and the people left out, with the
 session's author: an owner may make an owner's kind, our team any. It is written with its plain label and the
@@ -20,7 +20,7 @@ from book2tree_app.core import current, history, to_check
 from book2tree_app.core.labels import page_label
 from book2tree_app.deps import book_of_session, now, require_session, require_write_header
 from book2tree_app.links import Session
-from book2tree_app.model import CustomerBook
+from book2tree_app.model import TEAM, CustomerBook
 
 router = APIRouter(prefix="/api/books", dependencies=[Depends(require_write_header)])
 
@@ -37,6 +37,10 @@ LONG_MESSAGE = f"That is too long. Keep it under {MESSAGE_MAX_CHARS:,} character
 TOO_MANY = f"You have sent {MESSAGES_PER_DAY} messages today. Write again tomorrow."
 NO_SUCH_PAGE = "No such page."
 NO_SUCH_QUESTION = "That question is not in your book any more."
+NO_SUCH_MESSAGE = "No such message."
+TEAM_ANSWERS = "Only our team can answer a message."
+ANSWER_NEEDS_WORDS = "Write what our team did first."
+LONG_ANSWER = f"That is too long. Keep it under {MESSAGE_MAX_CHARS:,} characters."
 
 
 class ChangeBody(BaseModel):
@@ -53,6 +57,10 @@ class MessageBody(BaseModel):
     text: str = ""
     person: str = ""
     page: str = ""
+
+
+class AnswerBody(BaseModel):
+    note: str = ""
 
 
 def _fresh(request: Request, book: CustomerBook) -> CustomerBook:
@@ -163,3 +171,31 @@ def post_message(body: MessageBody, request: Request, book: CustomerBook = Depen
     m = store.add_message(book.uid, person=person, page=page_label(body.page) if body.page else "", text=text,
                           now=stamp)
     return {"id": m.id}
+
+
+@router.get("/{uid}/messages")
+def get_messages(request: Request, book: CustomerBook = Depends(book_of_session)) -> dict:
+    """The book's messages to our team, newest first, each with our team's answer once it has one: our team's
+    list to work through, and the owner's way to see what came of each."""
+    view = request.app.state.views.get(book)
+    return {"messages": [wv.message_json(view, m) for m in request.app.state.store.messages(book.uid)],
+            "build": _build(request, book)}
+
+
+@router.post("/{uid}/messages/{message_id}/answered")
+def answer_message(message_id: str, body: AnswerBody, request: Request, session: Session = Depends(require_session),
+                   book: CustomerBook = Depends(book_of_session)) -> dict:
+    """Our team says what it did about a message; the owner reads it beside the message. Saying it again
+    replaces the words."""
+    if session.author != TEAM:
+        raise HTTPException(status_code=403, detail=TEAM_ANSWERS)
+    store = request.app.state.store
+    if not any(m.id == message_id for m in store.messages(book.uid)):
+        raise HTTPException(status_code=404, detail=NO_SUCH_MESSAGE)
+    note = body.note.strip()
+    if not note:
+        raise HTTPException(status_code=400, detail=ANSWER_NEEDS_WORDS)
+    if len(note) > MESSAGE_MAX_CHARS:
+        raise HTTPException(status_code=400, detail=LONG_ANSWER)
+    m = store.answer_message(message_id, note, now())
+    return {"message": wv.message_json(request.app.state.views.get(book), m), "build": _build(request, book)}

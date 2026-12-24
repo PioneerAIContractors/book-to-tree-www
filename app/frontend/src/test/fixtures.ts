@@ -1,4 +1,4 @@
-import type { BuildState, Change, PersonRow, Workbench } from "../types";
+import type { BuildState, Change, PersonRow, TeamMessage, Workbench } from "../types";
 
 export const UID = "a".repeat(32);
 export const TITLE = "The Fenwick Family History";
@@ -17,3 +17,13 @@ export const ROWS: PersonRow[] = [
   { id: "G2", name: "Oscar Fenwick", line: "born 1840 · child of Oscar Fenwick", page: "50", group: "oscar fenwick" },
   { id: "GL", name: "Oscar Thornbury", line: "born 1850 · married to Eliza Kemp", page: "244", group: "oscar thornbury" },
 ];
+
+/** Two messages to our team: one waiting, about Oscar Fenwick on page 47; one answered, about nothing. */
+export const WAITING_MESSAGE: TeamMessage = {
+  id: "m1", text: "Oscar's mother was Ada Moss, not Ada Kemp.", person: { id: "G1", name: "Oscar Fenwick" },
+  page: { scan: "047", label: "47" }, at: "2026-12-24T09:00:00Z", answeredAt: null, note: "",
+};
+export const ANSWERED_MESSAGE: TeamMessage = {
+  id: "m2", text: "Please add my aunt Nell.", person: null, page: null, at: "2026-12-20T09:00:00Z",
+  answeredAt: "2026-12-21T09:00:00Z", note: "Added Nell Pell as Ada's daughter.",
+};

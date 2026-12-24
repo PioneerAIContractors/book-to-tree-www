@@ -13,7 +13,7 @@ from tests.wb_fixture import C1, C2, GL, GS, HO, HY, ITEMS, J141, J244, make_wor
 
 UID = "b" * 32
 WRITE_ROUTES = [("/changes", {"kind": "not_same", "params": {"a": C1, "b": C2}}), ("/changes/1/undo", {}),
-                ("/messages", {"text": "x"})]
+                ("/messages", {"text": "x"}), ("/messages/x/answered", {"note": "x"})]
 
 
 class FakeBuilds:
@@ -237,3 +237,78 @@ def test_an_empty_or_long_message_is_refused(owner):
     assert r.status_code == 400 and r.json() == {"detail": "Write a few words first."}
     r = post(owner, "/messages", {"text": "x" * 2001})
     assert r.status_code == 400 and r.json() == {"detail": "That is too long. Keep it under 2,000 characters."}
+
+
+# ── our team's answers ──────────────────────────────────────────────────────────────────────
+def get(client, suffix):
+    return client.get(f"/api/books/{UID}{suffix}", headers=H)
+
+
+def _sent(app_store, text, *, person="", page="", minutes_ago=0):
+    return app_store.add_message(UID, person=person, page=page, text=text,
+                                 now=datetime.now(UTC) - timedelta(minutes=minutes_ago))
+
+
+def test_the_messages_list_newest_first_with_the_person_and_page_to_open(owner, app_store):
+    post(owner, "/messages", {"text": "Oscar is my great-grandfather.", "person": GS, "page": "050"})
+    _sent(app_store, "An older one.", minutes_ago=30)
+    first, second = get(owner, "/messages").json()["messages"]
+    assert first["text"] == "Oscar is my great-grandfather."
+    assert first["person"] == {"id": GS, "name": "Oscar Fenwick"} and first["page"] == {"scan": "050", "label": "50"}
+    assert first["answeredAt"] is None and first["note"] == ""
+    assert second["text"] == "An older one." and second["person"] is None and second["page"] is None
+
+
+def test_someone_gone_from_the_tree_keeps_the_name_the_message_was_sent_with(owner, app_store):
+    _sent(app_store, "x", person="Ann Pell (nobody)", page="999")
+    [m] = get(owner, "/messages").json()["messages"]
+    assert m["person"] == {"id": "", "name": "Ann Pell"} and m["page"] == {"scan": "", "label": "999"}
+
+
+def test_our_team_answers_a_message_and_the_owner_reads_the_answer(team, app_store):
+    m = _sent(app_store, "His death year is 1921.", person=f"Oscar Fenwick ({GS})", page="50")
+    r = post(team, f"/messages/{m.id}/answered", {"note": "  Changed it to 1921.  "})
+    assert r.status_code == 200
+    body = r.json()["message"]
+    assert body["note"] == "Changed it to 1921." and body["answeredAt"]
+    [stored] = app_store.messages(UID)
+    assert stored.note == "Changed it to 1921." and stored.answered_at is not None
+
+
+def test_the_owner_sees_our_teams_answer(owner, app_store):
+    m = _sent(app_store, "His death year is 1921.")
+    app_store.answer_message(m.id, "Changed it to 1921.", datetime.now(UTC))
+    [row] = get(owner, "/messages").json()["messages"]
+    assert row["note"] == "Changed it to 1921." and row["answeredAt"]
+
+
+def test_only_our_team_answers_and_only_with_a_few_words(owner, app_store):
+    m = _sent(app_store, "x")
+    r = post(owner, f"/messages/{m.id}/answered", {"note": "done"})
+    assert r.status_code == 403 and r.json() == {"detail": "Only our team can answer a message."}
+    assert app_store.messages(UID)[0].answered_at is None
+
+
+def test_an_answer_needs_words_and_a_message_of_this_book(team, app_store, ann_book):
+    m = _sent(app_store, "x")
+    r = post(team, f"/messages/{m.id}/answered", {"note": "   "})
+    assert r.status_code == 400 and r.json() == {"detail": "Write what our team did first."}
+    r = post(team, f"/messages/{m.id}/answered", {"note": "x" * 2001})
+    assert r.status_code == 400
+    theirs = app_store.add_message(ann_book.uid, person="", page="", text="y", now=datetime.now(UTC))
+    r = post(team, f"/messages/{theirs.id}/answered", {"note": "done"})
+    assert r.status_code == 404 and r.json() == {"detail": "No such message."}
+    assert app_store.messages(ann_book.uid)[0].answered_at is None
+
+
+def test_the_workbench_counts_open_messages_for_our_team_only(client, app_store, builds):
+    _open(client, app_store, "team")
+    _sent(app_store, "open")
+    done = _sent(app_store, "answered")
+    app_store.answer_message(done.id, "ok", datetime.now(UTC))
+    assert get(client, "/workbench").json()["messages"] == 1
+
+
+def test_the_owners_workbench_has_no_count(owner, app_store):
+    _sent(app_store, "open")
+    assert "messages" not in get(owner, "/workbench").json()

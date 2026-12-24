@@ -124,6 +124,23 @@ export const TELL_US_PLAIN = "We'll send your message to our team. Our team fixe
 export const SEND = "Send to our team";
 export const SENT = "Sent. Our team will email you when it's fixed.";
 
+// ── messages to our team ──
+export const YOUR_MESSAGES = "Your messages to our team";
+export const WITH_OUR_TEAM = "Our team has it.";
+export const ourTeamAnswered = (time: string) => `Our team answered, ${time}:`;
+export const ABOUT = "About";
+export const TEAM_MESSAGES = "Messages from the owner";
+export const teamMessagesLink = (n: number) => (n ? `${TEAM_MESSAGES} (${n} waiting)` : TEAM_MESSAGES);
+export const TEAM_MESSAGES_SUB = "Make each fix in this team view, then say what you did. The owner reads your answer "
+  + "under My changes.";
+export const WAITING = "Waiting for an answer";
+export const ANSWERED = "Answered";
+export const NO_MESSAGES = "The owner has not sent a message yet.";
+export const NONE_WAITING = "Every message has an answer.";
+export const WHAT_WE_DID = "What we did";
+export const MARK_ANSWERED = "Mark answered";
+export const CHANGE_ANSWER = "Change the answer";
+
 // ── the quick questions ──
 export const questionTop = (n: number, total: number, about: string) =>
   `Question ${n} of ${total} \u00b7 about ${about}'s family`;

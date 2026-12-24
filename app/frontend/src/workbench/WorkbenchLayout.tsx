@@ -4,7 +4,9 @@
    takes three rows and scrolls away, and the line floats at the foot of the screen instead (workbench.css). */
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useParams } from "react-router-dom";
-import { MY_CHANGES, NOT_UPDATED, TAB_BOOK, TAB_DOWNLOAD, TAB_TREE, TEAM_STRIP, UPDATING, WORDMARK } from "../copy";
+import {
+  MY_CHANGES, NOT_UPDATED, TAB_BOOK, TAB_DOWNLOAD, TAB_TREE, TEAM_STRIP, teamMessagesLink, UPDATING, WORDMARK,
+} from "../copy";
 import Wordmark from "../Wordmark";
 import { useCustomerSession } from "../session";
 import { WorkbenchContext } from "./context";
@@ -53,7 +55,12 @@ export default function WorkbenchLayout() {
               <UndoButton />
             </div>
           </header>
-          {team && <p className="cw-team-strip">{TEAM_STRIP}</p>}
+          {team && (
+            <p className="cw-team-strip">
+              {TEAM_STRIP}{" "}
+              <Link to={`${base}/messages`}>{teamMessagesLink(workbench?.messages ?? 0)}</Link>
+            </p>
+          )}
           {/* Always there, so a screen reader hears the line when it comes. */}
           <div role="status">
             {workbench?.build.error ? (

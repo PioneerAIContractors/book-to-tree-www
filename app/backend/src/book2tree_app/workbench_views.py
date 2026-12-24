@@ -30,7 +30,7 @@ from book2tree_app.checks.book_numbers import entry_gen
 from book2tree_app.core import current, history, shape, to_check, words
 from book2tree_app.core.labels import page_label
 from book2tree_app.core.to_check import Item
-from book2tree_app.model import CustomerBook
+from book2tree_app.model import CustomerBook, Message
 
 QUOTE_MAX = 300
 #: Characters kept each side of a fact in its quote: one line, as the spec's Fix a spelling or date shows it.
@@ -624,3 +624,26 @@ def change_json(c: history.Change) -> dict:
     return {"seq": c.seq, "author": c.author, "kind": c.kind, "label": c.label, "page": c.page,
             "at": c.created_at.isoformat(), "undoneAt": c.undone_at.isoformat() if c.undone_at else None,
             "failed": c.failed, "canUndo": c.undone_at is None and not c.failed}
+
+
+# ── Tell us ─────────────────────────────────────────────────────────────────────────────────
+#: How a message keeps the person it was sent about: their name then, and their id (`routers.changes`).
+_SENT_ABOUT = re.compile(r"^(?P<name>.*) \((?P<id>[^()]+)\)$")
+
+
+def message_json(view: View, m: Message) -> dict:
+    """A message to our team, with the person and the page it was sent about, to open: the person by their
+    name now, or the name it was sent with when they are no longer in the tree (``id`` then ``""``); the page by
+    its number, ``scan`` ``""`` when the book no longer has it."""
+    person = None
+    if m.person:
+        about = _SENT_ABOUT.match(m.person)
+        pid = about["id"] if about else ""
+        here = pid in view.people
+        person = {"id": pid if here else "",
+                  "name": view.names.get(pid, "") if here else (about["name"] if about else m.person)}
+    page = None
+    if m.page:
+        page = {"scan": next((s for s in view.scans if page_label(s) == m.page), ""), "label": m.page}
+    return {"id": m.id, "text": m.text, "person": person, "page": page, "at": m.created_at.isoformat(),
+            "answeredAt": m.answered_at.isoformat() if m.answered_at else None, "note": m.note}

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/ApiError";
 import { api } from "../api";
 import type { Change } from "../types";
-import { BUILT, CHANGE, UID, WORKBENCH } from "../test/fixtures";
+import { ANSWERED_MESSAGE, BUILT, CHANGE, UID, WAITING_MESSAGE, WORKBENCH } from "../test/fixtures";
 import { expectOwnerWords } from "../test/ownerWords";
 import { renderApp } from "../test/render";
 import { timeOf } from "../format";
@@ -24,6 +24,7 @@ beforeEach(() => {
   vi.spyOn(api, "workbench").mockResolvedValue(WORKBENCH);
   vi.spyOn(api, "search").mockResolvedValue({ total: 0, people: [], build: BUILT });
   vi.spyOn(api, "changes").mockResolvedValue({ changes: [NEWER, TEAM, UNDONE, FAILED], build: BUILT });
+  vi.spyOn(api, "messages").mockResolvedValue({ messages: [], build: BUILT });
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -74,5 +75,26 @@ describe("MyChanges", () => {
     expect(undo).not.toHaveBeenCalledWith(UID, 5, true);
     fireEvent.click(within(confirm).getByRole("button", { name: "Undo all 2" }));
     await waitFor(() => expect(undo).toHaveBeenCalledWith(UID, 5, true));
+  });
+
+  it("lists the owner's messages to our team, each with our team's answer once it has one", async () => {
+    vi.mocked(api.messages).mockResolvedValue({ messages: [WAITING_MESSAGE, ANSWERED_MESSAGE], build: BUILT });
+    const { container } = renderApp(`/books/${UID}/changes`);
+    expect(await screen.findByRole("heading", { name: "Your messages to our team" })).toBeInTheDocument();
+    expect(within(rowOf(WAITING_MESSAGE.text)).getByText("Our team has it.")).toBeInTheDocument();
+    expect(rowOf(ANSWERED_MESSAGE.text).textContent).toContain("Our team answered");
+    expect(rowOf(ANSWERED_MESSAGE.text).textContent).toContain(ANSWERED_MESSAGE.note);
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expectOwnerWords(container);
+  });
+
+  it("has no messages heading when the owner has sent none, and leaves them to our team's own list", async () => {
+    renderApp(`/books/${UID}/changes`);
+    await screen.findByText(NEWER.label);
+    expect(screen.queryByText("Your messages to our team")).not.toBeInTheDocument();
+    vi.mocked(api.messages).mockClear();
+    renderApp(`/books/${UID}/changes`, { team: true });
+    await waitFor(() => expect(screen.getAllByText(NEWER.label).length).toBe(2));
+    expect(api.messages).not.toHaveBeenCalled();
   });
 });

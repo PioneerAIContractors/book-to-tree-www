@@ -8,8 +8,9 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from book2tree_app import workbench_views as wv
 from book2tree_app.core import current, history
 from book2tree_app.core.labels import page_label
-from book2tree_app.deps import book_of_session, require_write_header
-from book2tree_app.model import CustomerBook
+from book2tree_app.deps import book_of_session, require_session, require_write_header
+from book2tree_app.links import Session
+from book2tree_app.model import TEAM, CustomerBook
 
 router = APIRouter(prefix="/api/books", dependencies=[Depends(require_write_header)])
 
@@ -39,9 +40,15 @@ def _page_ref(scan: str | None) -> dict | None:
 
 
 @router.get("/{uid}/workbench")
-def workbench(request: Request, book: CustomerBook = Depends(book_of_session)) -> dict:
+def workbench(request: Request, session: Session = Depends(require_session),
+              book: CustomerBook = Depends(book_of_session)) -> dict:
+    """What every screen's frame shows: the change Undo takes back, the builds, and for our team the number of
+    the owner's messages still waiting for an answer."""
     undo = history.newest_undoable(_changes(request, book))
-    return {"undo": wv.change_json(undo) if undo else None, "build": _build(request, book)}
+    out = {"undo": wv.change_json(undo) if undo else None, "build": _build(request, book)}
+    if session.author == TEAM:
+        out["messages"] = len(request.app.state.store.messages(book.uid, open_only=True))
+    return out
 
 
 @router.get("/{uid}/search")

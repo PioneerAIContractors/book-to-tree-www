@@ -3,8 +3,8 @@
 import { ApiError } from "@/ApiError";
 import { SOMETHING_WRONG } from "./copy";
 import type {
-  ChangeResult, ChangesList, Compare, CustomerBook, Entries, MessageResult, OpenedBook, PageView, PagesIndex,
-  Person, PlacesResult, SearchResult, Together, UndoResult, Workbench,
+  AnswerResult, ChangeResult, ChangesList, Compare, CustomerBook, Entries, MessageResult, MessagesList, OpenedBook,
+  PageView, PagesIndex, Person, PlacesResult, SearchResult, Together, UndoResult, Workbench,
 } from "./types";
 
 const enc = encodeURIComponent;
@@ -99,6 +99,9 @@ export class CustomerApi {
   places(uid: string, q: string, { offset = 0 }: { offset?: number } = {}) {
     return this.get<PlacesResult>(`/books/${enc(uid)}/places${query({ q, offset })}`);
   }
+  messages(uid: string) {
+    return this.get<MessagesList>(`/books/${enc(uid)}/messages`);
+  }
 
   // ── writes ──
   change(uid: string, kind: string, params: Record<string, unknown>, item?: string) {
@@ -109,6 +112,9 @@ export class CustomerApi {
   }
   message(uid: string, body: { text: string; person?: string; page?: string }) {
     return this.post<MessageResult>(`/books/${enc(uid)}/messages`, body);
+  }
+  answer(uid: string, id: string, note: string) {
+    return this.post<AnswerResult>(`/books/${enc(uid)}/messages/${enc(id)}/answered`, { note });
   }
 
   // ── links (no fetch) ──
