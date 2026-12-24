@@ -8,6 +8,7 @@ import WorkbenchLayout from "./workbench/WorkbenchLayout";
 /* Every screen is lazy, at module scope: react-router v7 runs each navigation in a transition, and a lazy() made
    inside a component would suspend a transition that never ends. App.routes.test.ts holds the line. */
 const Open = lazy(() => import("./screens/Open"));
+const Home = lazy(() => import("./workbench/Home"));
 
 function BookGate() {
   const { state } = useCustomerSession();
@@ -31,6 +32,7 @@ export default function App() {
       <Routes>
         <Route path="/open" element={<Open />} />
         <Route path="/books/:uid" element={<BookGate />}>
+          <Route index element={<Home />} />
           <Route path="*" element={null} />
         </Route>
         <Route path="*" element={<FrontDoor />} />

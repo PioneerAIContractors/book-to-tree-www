@@ -243,3 +243,21 @@ button { font: inherit; }
 .cw-confirm-head { font-weight: 700; }
 .cw-confirm ul { margin: 0 0 1em; padding-left: 1.2em; color: var(--soft); }
 .cw-confirm-actions { display: flex; gap: 10px; }
+
+/* ── My tree ── */
+.cw-home { max-width: 860px; }
+.cw-home-title { color: var(--sage-ink); font-weight: 700; margin-bottom: 0.3em; }
+.cw-lead { color: var(--soft); font-size: 1.1rem; }
+.cw-home-search { margin: 28px 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow-sm); }
+.cw-home-ask { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.3rem; margin-bottom: 10px; }
+.cw-home-row { display: flex; gap: 10px; }
+.cw-input { flex: 1; font: inherit; padding: 0.5em 0.8em; border: 1px solid var(--rule); border-radius: 10px; background: var(--cream); color: var(--ink); }
+.cw-home-results { margin-top: 14px; }
+.cw-home-results > .cw-button { margin-top: 10px; }
+.cw-none { margin: 14px 0 0; color: var(--soft); }
+.cw-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cw-card { display: flex; flex-direction: column; gap: 4px; padding: 20px 22px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow-sm); }
+.cw-card:hover { border-color: var(--terra); color: var(--ink); }
+.cw-card-title { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; color: var(--terra); }
+.cw-card-text { color: var(--soft); }
+.cw-home-foot { margin-top: 32px; color: var(--soft); }

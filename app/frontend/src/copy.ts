@@ -26,6 +26,19 @@ export const peopleCalled = (n: number, name: string) => `${n} people called ${n
 export const pageOf = (label: string) => `page ${label}`;
 export const noMatch = (q: string) => `No one in your book matches \u201c${q}\u201d.`;
 
+// ── My tree: your family tree is ready ──
+export const TREE_READY = "Your family tree is ready";
+export const TREE_READY_SUB = "Everyone in your book is in it, put into families and checked by our team.";
+export const WHO_LOOKING = "Who are you looking for?";
+export const FIND = "Find";
+export const SHOW_MORE = "Show more";
+export const CARD_BOOK = "Read the book";
+export const CARD_BOOK_TEXT = "Turn the pages, and see who we found on each one.";
+export const CARD_DOWNLOAD = "Download your tree";
+export const CARD_DOWNLOAD_TEXT = "One file for your family tree program.";
+export const HOME_FOOT = "See a mistake? Open the person and fix it. You don't need to check everything.";
+export const CLOSER_LOOK = "Want a closer look? See how we put people together \u203a";
+
 // ── Undo ──
 export const UNDO = "\u21b6 Undo";
 export const undoThis = (label: string) => `Undo: ${label}`;
