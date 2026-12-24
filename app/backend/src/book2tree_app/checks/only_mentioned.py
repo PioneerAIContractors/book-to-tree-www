@@ -8,7 +8,10 @@ an office: in its own name ("President Smith"), or within :data:`WORDS_BEFORE` w
 surname on the page ("In the days of Governors Abbott, Barlow and Crane").
 
 A candidate is shown on a family, so it needs an **anchor**: the nearest row above it on the same
-page that has a link. Candidates sharing a page and an anchor are one :class:`Mention`.
+page that has a link, or, when that row is printed in someone else's numbered entry, the person of
+that entry. An entry names a husband or wife and their parents before its notes, so the row just
+above a mention is often the wife's mother, and the entry may have begun on the page before.
+Candidates sharing a page and an anchor are one :class:`Mention`.
 """
 
 from __future__ import annotations
@@ -20,11 +23,12 @@ from dataclasses import dataclass
 
 from book_to_tree.extract_catch_all.role_person_filter import ACTION_KEPT
 
-from book2tree_app.checks.book_numbers import book_order
+from book2tree_app.checks.book_numbers import book_order, entry_gen
 
 OFFICE_PLURALS = {"president": "presidents", "presidents": "presidents", "governor": "governors",
                   "governors": "governors", "senator": "senators", "senators": "senators",
-                  "congressman": "congressmen", "judge": "judges", "general": "generals"}
+                  "congressman": "congressmen", "congressmen": "congressmen", "judge": "judges", "judges": "judges",
+                  "general": "generals", "generals": "generals"}
 WORDS_BEFORE = 6
 
 _SPOUSE_COLUMNS = ("spouse_1_id", "spouse_2_id", "spouse_3_id", "spouse_4_id")
@@ -79,6 +83,24 @@ def mentions(rows: Sequence[Mapping[str, str]], texts: Mapping[str, str], *, kep
     def linked(r: Mapping[str, str]) -> bool:
         return bool(_ids(r, ("father_id", "mother_id", *_SPOUSE_COLUMNS))) or r["id"] in parents
 
+    by_id = {r["id"]: r for r in ordered}
+    children: dict[str, list[Mapping[str, str]]] = {}
+    for r in ordered:
+        for pid in _ids(r, ("father_id", "mother_id")):
+            children.setdefault(pid, []).append(r)
+
+    def entry_of(a: Mapping[str, str]) -> Mapping[str, str]:
+        """The person whose numbered entry prints ``a``: ``a`` itself, the husband or wife ``a`` married, or
+        the one their child married; ``a`` when no entry is found."""
+        if entry_gen(a) is not None:
+            return a
+        for who in (a, *children.get(a["id"], ())):
+            for s in _ids(who, _SPOUSE_COLUMNS):
+                z = by_id.get(s)
+                if z is not None and entry_gen(z) is not None:
+                    return z
+        return a
+
     groups: dict[tuple[str, str], list[tuple[str, str]]] = {}
     for i, r in enumerate(ordered):
         if linked(r) or r["id"] in named or (r.get("birth_date") or "").strip() \
@@ -94,7 +116,7 @@ def mentions(rows: Sequence[Mapping[str, str]], texts: Mapping[str, str], *, kep
         anchor = next((a for a in reversed(ordered[:i]) if a.get("image", "") == page and linked(a)), None)
         if anchor is None:
             continue
-        groups.setdefault((page, anchor["id"]), []).append((r["id"], office))
+        groups.setdefault((page, entry_of(anchor)["id"]), []).append((r["id"], office))
     out = []
     for (page, anchor), people in groups.items():
         offices = {o for _, o in people}

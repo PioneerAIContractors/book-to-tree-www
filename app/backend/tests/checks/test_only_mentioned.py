@@ -88,6 +88,37 @@ def test_office_six_words_back_and_no_further():
     assert OFFICE_PLURALS["congressman"] == "congressmen"
 
 
+def test_an_office_printed_in_the_plural_counts_for_every_name_it_covers():
+    text = "He served in the War of 1812 under Generals Abbott Pell and Silas Crane."
+    assert office_before(text, "pell") == office_before(text, "crane") == "generals"
+    assert office_before("before Judges Dunn and Reed", "reed") == "judges"
+    assert office_before("Congressmen Moss and Kemp", "kemp") == "congressmen"
+    rows = rows_212()[:3] + [row("PELL-G", "0212", "Abbott Pell"), row("CRANE-G", "0212", "Silas Crane")]
+    assert mentions(rows, {"0212": text}, kept=set()) == [
+        Mention("0212", ("PELL-G", "CRANE-G"), "MABEL", "generals")]
+
+
+def test_a_mention_after_a_marriage_is_anchored_on_the_person_of_the_entry():
+    """The row just above the generals is the wife's mother; the entry is her son-in-law's."""
+    rows = [
+        row("SILAS", "0300", "Silas Pell", gen="3", spouse="ADA", sex="M"),
+        row("ADA", "0300", "Ada Crane", spouse="SILAS", father="OTIS", mother="RUTH", sex="F"),
+        row("OTIS", "0300", "Otis Crane", spouse="RUTH", sex="M"),
+        row("RUTH", "0300", "Ruth (Moss) Crane", spouse="OTIS", sex="F"),
+        row("TUTTLE", "0300", "Hiram Tuttle"),
+        row("MAPES", "0300", "Rufus Mapes"),
+    ]
+    text = ("He married Ada, daughter of Otis and Ruth (Moss) Crane. "
+            "He served under Generals Hiram Tuttle and Rufus Mapes.")
+    assert mentions(rows, {"0300": text}, kept=set()) == [Mention("0300", ("TUTTLE", "MAPES"), "SILAS", "generals")]
+    # Begun on the page before: the anchor is still the person of the entry.
+    over = [{**r, "image": "0299"} if r["id"] == "SILAS" else r for r in rows]
+    assert mentions(over, {"0300": text}, kept=set()) == [Mention("0300", ("TUTTLE", "MAPES"), "SILAS", "generals")]
+    # A book without entry numbers keeps the nearest linked row.
+    plain = [{**r, "gen_number": ""} for r in rows]
+    assert mentions(plain, {"0300": text}, kept=set())[0].anchor == "RUTH"
+
+
 def test_kept_by_role_filter_reads_kept_rows_through_the_remap():
     audit = [{"id": "r1", "action": ACTION_KEPT}, {"id": "r2", "action": ACTION_TAGGED},
              {"id": "r3", "action": ACTION_KEPT}]
