@@ -10,6 +10,15 @@ import { renderApp, where } from "../test/render";
 afterEach(() => vi.restoreAllMocks());
 
 describe("Person", () => {
+  it("names the person and the book in the browser's tab, and only the book once it is closed", async () => {
+    personApi();
+    renderApp(`/books/${UID}/people/G1`);
+    await screen.findByRole("heading", { name: "Oscar Fenwick" });
+    await waitFor(() => expect(document.title).toBe("Oscar Fenwick \u00b7 The Fenwick Family History \u00b7 book2tree"));
+    fireEvent.click(screen.getByRole("link", { name: "My tree" }));
+    await waitFor(() => expect(document.title).toBe("The Fenwick Family History \u00b7 book2tree"));
+  });
+
   it("shows the questions about this family as a banner the owner can ignore", async () => {
     personApi();
     const { container } = renderApp(`/books/${UID}/people/G1`);

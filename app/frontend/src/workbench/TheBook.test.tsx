@@ -39,6 +39,12 @@ describe("The book", () => {
     expectOwnerWords(container);
   });
 
+  it("names the page and the book in the browser's tab", async () => {
+    renderApp(`/books/${UID}/book/034`);
+    await screen.findByText("OSCAR FENWICK, born 1801, page 34.");
+    await waitFor(() => expect(document.title).toBe("Page 34 \u00b7 The Fenwick Family History \u00b7 book2tree"));
+  });
+
   it("Previous and Next move one page, and are disabled at the ends", async () => {
     renderApp(`/books/${UID}/book/033`);
     await screen.findByText("OSCAR FENWICK, born 1801, page 33.");

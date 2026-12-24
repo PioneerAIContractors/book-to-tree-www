@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
 import {
-  CHOOSE_A_NAME, LOADING, NEXT_PAGE, NO_ONE_ON_PAGE, noSuchPage, OPEN_PERSON, PAGE, PEOPLE_ON_PAGE, PREV_PAGE,
+  CHOOSE_A_NAME, LOADING, NEXT_PAGE, NO_ONE_ON_PAGE, noSuchPage, OPEN_PERSON, PAGE, pageHead, PEOPLE_ON_PAGE, PREV_PAGE,
   SEE_PICTURE, SOMETHING_WRONG, UNREAD_PAGE,
 } from "../copy";
 import type { PageRef, PageView } from "../types";
-import { useWorkbench } from "./context";
+import { useScreenName, useWorkbench } from "./context";
 
 /** The page an address asks for: a page by its own name, or by its printed number typed by hand; the first page
  *  when it asks for none. `lost` is what it asked for when the book has no such page; the first page shows, and
@@ -26,6 +26,7 @@ export default function TheBook() {
   const navigate = useNavigate();
   const [pages, setPages] = useState<PageRef[] | null>(null);
   const [view, setView] = useState<PageView | null>(null);
+  useScreenName(view ? pageHead(view.label) : undefined);
   const [problem, setProblem] = useState(false);
   // The page waits for the list, so an address the book has no page for never asks for one.
   const { scan, lost } = pages ? pageFor(pages, asked) : { scan: undefined, lost: "" };

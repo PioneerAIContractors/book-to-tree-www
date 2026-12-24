@@ -10,7 +10,7 @@ import {
 } from "../copy";
 import { inWords } from "../format";
 import type { Fact, Person as PersonData, Relative } from "../types";
-import { useWorkbench } from "./context";
+import { useScreenName, useWorkbench } from "./context";
 import FixDialog from "./FixDialog";
 import NotPartDialog from "./NotPartDialog";
 import Quote from "./Quote";
@@ -53,6 +53,7 @@ export default function Person() {
   const [problem, setProblem] = useState("");
   const [open, setOpen] = useState<Open>(null);
   const undo = useUndo();
+  useScreenName(person && person.id === pid ? person.name : undefined);
 
   useEffect(() => {
     let live = true;
