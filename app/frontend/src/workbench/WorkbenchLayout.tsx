@@ -10,6 +10,7 @@ import { useCustomerSession } from "../session";
 import { WorkbenchContext } from "./context";
 import FindBox from "./FindBox";
 import UndoButton from "./UndoButton";
+import { useScrollMemory } from "./useScrollMemory";
 import { useBuildState } from "./useBuildState";
 
 export default function WorkbenchLayout() {
@@ -17,6 +18,7 @@ export default function WorkbenchLayout() {
   const { pathname } = useLocation();
   const { state } = useCustomerSession();
   const { workbench, version, refresh, updating } = useBuildState(uid);
+  useScrollMemory();
   const title = state.status === "open" ? state.title : "";
   const team = state.status === "open" && state.team;
   const base = `/books/${uid}`;
