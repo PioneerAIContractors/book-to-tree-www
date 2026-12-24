@@ -508,8 +508,9 @@ steps, and each part ends in its own commit.
 | 7. The frame, My tree and The book | 7a, 7b, 7c | the workbench's frontend build, opening a book from its link, the frame (three tabs, Find a person, Undo, keys, the owner-words check), "Your family tree is ready", and The book |
 | 8. A person, the questions, team tools, changes, Download, and how we put people together | 8a, 8b, 8c, 8d, 8e | a person with the three buttons and Tell us, the quick questions, our team's tools, My changes, Download, and How we put people together |
 | 9. The doc, local runs, the deploy files, CI, the gates and the PR | one | `app/README.md` and the pointers to it, the local dev server, the deploy files, CI, the full gates and the PR |
+| 10. Going live **(dropped)** | — | **Dropped on 24 December, the owner's call.** The work asked for was the workbench's screens and how they feel to an owner, not a launch to customers. Going live needs AWS set up first: a storage bucket and an access user for customers' books, a server and the `app.book2tree.com` address, and a database. None of that was needed to build and try the screens, which run on a local computer. It comes back as its own task when the launch is decided. |
 
-Tasks 1 to 9 go into the one PR. There is no rollout task (see Standing gates).
+Tasks 1 to 9 go into the one PR. Task 10 was dropped (see "No rollout in this plan", under Standing gates).
 
 ---
 
