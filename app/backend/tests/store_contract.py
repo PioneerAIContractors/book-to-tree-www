@@ -14,8 +14,8 @@ from tests.books import UID, make_book
 
 def contract_book_round_trip(store, now):
     store.add_book(make_book())
-    assert store.book_by_uid(UID).title == "The Fenwick Family Record"
-    assert store.book_by_dir("Fenwick_Record").uid == UID
+    assert store.book_by_uid(UID).title == "The Fenwick Family History"
+    assert store.book_by_dir("Fenwick_History").uid == UID
     assert store.book_by_link("owner-hash") == (store.book_by_uid(UID), "owner")
     assert store.book_by_link("team-hash")[1] == "team"
     assert store.book_by_link("nothing") is None

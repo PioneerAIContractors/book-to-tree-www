@@ -19,7 +19,7 @@ def test_no_session_reads_as_open_from_the_link(client):
 def test_open_round_trip(client, app_store):
     open_with(client, app_store)
     r = client.get("/api/me")
-    assert r.status_code == 200 and r.json() == {"uid": UID, "title": "The Fenwick Family Record", "team": False}
+    assert r.status_code == 200 and r.json() == {"uid": UID, "title": "The Fenwick Family History", "team": False}
     assert client.post("/api/close", headers=H).status_code == 204
     assert client.get("/api/me").status_code == 401
 
