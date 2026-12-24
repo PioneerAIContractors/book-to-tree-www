@@ -18,9 +18,8 @@ says and why.
 
 ## The workbench
 
-`app/` holds the book2tree workbench, the app where a book's owner checks and fixes their family tree, served on
-its own at `app.book2tree.com`. Pages publishes none of it (`_config.yml` excludes `app/`). `app/README.md` is its
-doc: how it runs on the pinned pipeline, how to run it locally, and how it is deployed.
+The workbench, the app where a book's owner checks and fixes their family tree, is not here. Its code moved to the
+private repo `book-to-tree-app` on 2026-12-24 and is served at `app.book2tree.com`. This repo holds static pages only.
 
 ## The sample
 
