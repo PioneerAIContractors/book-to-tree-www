@@ -27,3 +27,28 @@ def _local_data(tmp_path, monkeypatch):
     storage.reset_backend()
     yield
     storage.reset_backend()
+
+
+@pytest.fixture
+def now():
+    from datetime import datetime
+
+    from tests.books import NOW_ISO
+
+    return datetime.fromisoformat(NOW_ISO)
+
+
+@pytest.fixture
+def settings(monkeypatch):
+    from book2tree_app.settings import load_settings
+
+    monkeypatch.setenv("CUSTOMER_APP_ORIGIN", "http://localhost:5174")
+    monkeypatch.setenv("CUSTOMER_SESSION_DAYS", "30")
+    return load_settings()
+
+
+@pytest.fixture
+def store():
+    from book2tree_app.store_memory import MemoryCustomerStore
+
+    return MemoryCustomerStore()
