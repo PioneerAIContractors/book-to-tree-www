@@ -8,7 +8,8 @@ owner's link and team link, the same on every start. A book with no draft is giv
 WITHOUT asking our team's review: on a laptop there is no review store to ask, and that is the only reason a
 local book can exist. It is also why this refuses anything but local storage and the memory store. The real way in
 is `workbench_book make`, which asks the review gate first (D6). No unit runs this file
-(tests/test_deploy_files.py).
+(tests/test_deploy_files.py). A restart empties the memory store, so a book whose files still hold the changes it
+forgot is built again from its draft (`forgotten_builds`).
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from book_to_tree import config
+from book_to_tree.review import overlay
 from fastapi import FastAPI
 
 from book2tree_app import app as app_module
@@ -64,6 +66,22 @@ def seed_local_books(store, settings) -> list[str]:
     return lines
 
 
+def forgotten_builds(store) -> list[str]:
+    """The local books whose files hold a build of changes ``store`` does not have. The memory store empties on
+    every restart (and ``--reload`` restarts on every save), but a book's last build stays written: its overlay
+    then differs from its draft's, and the screens would show changes that no Undo can reach. Each is built
+    again, from its draft and the changes there are now."""
+    uids = []
+    for dir_name in sorted(p.name for p in Path(config.EXTRACTED_DIR).iterdir() if p.is_dir()):
+        book = store.book_by_dir(dir_name)
+        if book is None or store.changes(book.uid):
+            continue
+        written = overlay.overlay_path(config.EXTRACTED_DIR / dir_name)
+        if overlay.load(written) != current.draft_overlay(dir_name):
+            uids.append(book.uid)
+    return uids
+
+
 def create_app() -> FastAPI:
     """The workbench's app (`app.create_app`), with the local books added once it has started. A factory, so
     importing this file changes nothing: only `uvicorn --factory` runs it."""
@@ -75,6 +93,8 @@ def create_app() -> FastAPI:
         async with real(a):
             for line in seed_local_books(a.state.store, a.state.settings):
                 print(line, flush=True)
+            for uid in forgotten_builds(a.state.store):
+                a.state.builds.request(uid)
             yield
 
     app.router.lifespan_context = lifespan

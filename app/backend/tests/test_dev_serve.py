@@ -85,3 +85,31 @@ def test_the_factory_is_a_fresh_app_that_seeds_on_start(monkeypatch, settings, c
     with TestClient(app) as c:
         assert c.app.state.store.book_by_dir("fenwick") is not None
     assert "fenwick: owner " in capsys.readouterr().out
+
+
+def test_a_restart_rebuilds_a_book_whose_files_kept_changes_it_forgot(settings):
+    """The memory store empties on every restart, but the last build stays written: that book is built again from
+    its draft, so no change shows that the Undo menu cannot reach."""
+    from datetime import UTC, datetime
+
+    from book2tree_app import rebuild_one
+    from book2tree_app.builds import in_process
+    from tests.wb_fixture import HY
+
+    make_workbench_book("fenwick")
+    before = MemoryCustomerStore()
+    dev_serve.seed_local_books(before, settings)
+    uid = before.book_by_dir("fenwick").uid
+    assert dev_serve.forgotten_builds(before) == []
+    before.add_change(uid, author="owner", kind="leave_out", params={"people": [HY]}, label="", page="", item="",
+                      now=datetime.now(UTC))
+    rebuild_one.rebuild(uid, store=before, now=datetime.now(UTC))
+    assert dev_serve.forgotten_builds(before) == []  # its store still has the change
+    assert HY not in {r["id"] for r in current.read_rows("fenwick")}
+
+    after = MemoryCustomerStore()
+    dev_serve.seed_local_books(after, settings)
+    assert dev_serve.forgotten_builds(after) == [uid]
+    assert in_process(after)(uid) == (True, "")
+    assert dev_serve.forgotten_builds(after) == []
+    assert HY in {r["id"] for r in current.read_rows("fenwick")}

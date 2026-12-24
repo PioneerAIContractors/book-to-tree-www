@@ -327,6 +327,13 @@ prints its owner's link and team link, the same on every start. It gives a book 
 anything but local storage and `CUSTOMER_STORE=memory`, and why no unit runs it (`tests/test_deploy_files.py`). The
 real way in is `workbench_book make`.
 
+A local book needs what a reviewed book has: its stored tree and its merge's files (`extracted.csv`,
+`extracted-merged.csv`, `merge-audit.csv`). Without `merge-audit.csv` the build keeps the merged rows as they are,
+so Same person, Together and Move change nothing. On the memory store a build runs in the API's own thread
+(`builds.in_process`): a child process could not see the store's books. The store empties on every restart, and
+`--reload` restarts on every save, so the changes made so far are forgotten; `dev_serve` then builds any book whose
+files still hold them again from its draft (`dev_serve.forgotten_builds`).
+
 **Tests.**
 
 ```bash

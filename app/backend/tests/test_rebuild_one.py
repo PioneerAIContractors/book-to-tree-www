@@ -123,3 +123,24 @@ def test_the_first_rebuild_reads_the_draft_rows(store, tmp_merged_book):
     rebuild_one.rebuild(UID, store=store, now=NOW)
     rows = {r["id"]: r for r in current.read_rows("bk")}
     assert rows[HAL]["spouse_1_id"] == "" and rows[WIFE]["spouse_1_id"] == ""
+
+
+def test_the_memory_store_builds_in_the_apis_own_process(store, tmp_merged_book, settings):
+    """A child process could not see the memory store's books, so a laptop run builds in the queue's thread."""
+    from book2tree_app.builds import BuildQueue
+
+    assert settings.store == "memory"
+    add(store, "edit_person", {"person": EDITED, "fields": {"birth_date": "1812"}})
+    q = BuildQueue(store, settings)
+    q.start()
+    q.drain(60)
+    assert {r["id"]: r for r in current.read_rows("bk")}[EDITED]["birth_date"] == "1812"
+    book = store.book_by_uid(UID)
+    assert (book.built_seq, book.built_edits, book.build_error) == (1, 1, "")
+    assert not store.changes(UID)[0].failed
+
+
+def test_an_in_process_build_names_its_error(store):
+    from book2tree_app.builds import in_process
+
+    assert in_process(store)("0" * 32) == (False, f"LookupError: no workbench book {'0' * 32}")

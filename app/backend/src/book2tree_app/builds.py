@@ -1,4 +1,5 @@
-"""The build queue (D21): one build at a time, in a child process, coalesced per book.
+"""The build queue (D21): one build at a time, in a child process, coalesced per book. On the memory store,
+which a child cannot see, the build runs in the queue's own thread instead (:func:`in_process`).
 
 A change, an undo or a failed line moves the book's ``edits``; the API then asks for a build, or, for a line
 that changes nothing in the tree, marks the book built through it (:meth:`BuildQueue.unchanged`).
@@ -15,6 +16,7 @@ import sys
 import threading
 import time
 from collections.abc import Callable
+from datetime import datetime, timezone
 
 from book2tree_app.core.history import active
 from book2tree_app.model import CustomerBook
@@ -41,8 +43,25 @@ def run_child(uid: str) -> tuple[bool, str]:
     return False, lines[-1].strip() if lines else f"exit {proc.returncode}"
 
 
+def in_process(store) -> Callable[[str], tuple[bool, str]]:
+    """Builds in the API's own process, for the memory store: its books live in this process only, so a child
+    would find none (a laptop run; the customer app uses Postgres and `run_child`)."""
+    from book2tree_app import rebuild_one
+
+    def run(uid: str) -> tuple[bool, str]:
+        try:
+            rebuild_one.rebuild(uid, store=store, now=datetime.now(timezone.utc))
+        except Exception as e:  # noqa: BLE001 - the queue marks the lines failed, as for a child's error
+            return False, f"{type(e).__name__}: {e}"
+        return True, ""
+
+    return run
+
+
 class BuildQueue:
-    def __init__(self, store, settings, *, run: Callable[[str], tuple[bool, str]] = run_child):
+    def __init__(self, store, settings, *, run: Callable[[str], tuple[bool, str]] | None = None):
+        if run is None:
+            run = in_process(store) if settings.store == "memory" else run_child
         self._store, self._settings, self._run = store, settings, run
         self._cond = threading.Condition()
         self._pending: list[str] = []
