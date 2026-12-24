@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { UID } from "../test/fixtures";
 import { expectOwnerWords } from "../test/ownerWords";
@@ -19,5 +19,16 @@ describe("TeamTools", () => {
     expect(screen.getByRole("button", { name: "Change a relative" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add a relative" })).toBeInTheDocument();
     expectOwnerWords(container);
+  });
+
+  it("each tool has a Close, since a phone has no Escape and no space around the tool", async () => {
+    personApi();
+    renderApp(`/books/${UID}/people/G1`, { team: true });
+    for (const name of ["Change a relative", "Add a relative"]) {
+      fireEvent.click(await screen.findByRole("button", { name }));
+      expect(screen.getByRole("dialog", { name })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Close" }));
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    }
   });
 });

@@ -544,6 +544,11 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   .cw-undo-menu { position: fixed; left: 12px; right: 12px; top: 64px; min-width: 0; max-width: none; z-index: 25; }
   .cw-undo .cw-problem { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
   .cw-team-strip { padding-inline: 14px; }
+  /* Our team's relatives: the label and the name on one line, Change… and Remove under the name. */
+  .cw-rel-row { flex-wrap: wrap; row-gap: 6px; }
+  .cw-rel-label { width: 6.5em; }
+  .cw-rel-name { flex: 1 1 calc(100% - 6.5em - 10px); min-width: 0; }
+  .cw-rel-name + .cw-button { margin-left: calc(6.5em + 10px); }
   /* The bar scrolls away on a phone, so the updating line floats at the foot of the screen, where a thumb is. */
   .cw-status {
     position: fixed;
@@ -577,8 +582,8 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
   /* Dialogs fill the screen, their buttons always in reach at the bottom. */
   .cw-dialog-back { padding-top: 0; align-items: stretch; }
   .cw-dialog, .cw-dialog-wide { width: 100%; max-height: none; height: 100%; border-radius: 0; border: 0; padding: 18px 16px 20px; }
-  .cw-dialog-actions { margin-top: auto; padding-top: 10px; }
-  .cw-dialog-actions .cw-button { flex: 1 1 0; }
+  .cw-dialog > .cw-dialog-actions { margin-top: auto; padding-top: 10px; }
+  .cw-dialog > .cw-dialog-actions .cw-button { flex: 1 1 0; }
   /* A date is short, a place is long: the place box takes the wider share. */
   .cw-field-pair > .cw-field:first-child { flex: 2 1 0; }
   .cw-field-pair > .cw-field:last-child { flex: 3 1 0; }
