@@ -47,7 +47,7 @@ def test_the_unit_runs_the_app_on_localhost_with_no_settings_of_its_own():
     [start] = [ln for ln in unit.splitlines() if ln.startswith("ExecStart=")]
     assert "book2tree_app.app:app" in start and "--host 127.0.0.1" in start and "--port 8100" in start
     assert "Environment" not in unit and "EnvironmentFile" not in unit
-    assert "dev_serve" not in unit
+    assert "dev_serve" not in unit and "dev_book" not in unit
     assert "MemoryMax=" in unit and "User=ubuntu" in unit
 
 

@@ -316,6 +316,8 @@ stops if anything is left, then removes its row. Its changes, messages and sessi
 ```bash
 app/scripts/get_pipeline.sh --from ~/book-to-tree     # once, and whenever app/PIPELINE_COMMIT moves
 # copy a reviewed book's local files under app/backend/data-dev/: extracted/, ocr_output/, images/, output/
+# or make the made-up one, "The Fenwick Family of Ohio" (about 10 seconds; --force makes it again):
+BOOK_TO_TREE_DATA_DIR=app/backend/data-dev app/py -m book2tree_app.dev_book
 BOOK_TO_TREE_DATA_DIR=app/backend/data-dev CUSTOMER_STORE=memory \
   app/py -m uvicorn book2tree_app.dev_serve:create_app --factory --reload --port 8100
 cd app/frontend && npm install && npm run dev            # the screens on :5174; Vite passes /api to :8100
@@ -325,7 +327,15 @@ cd app/frontend && npm install && npm run dev            # the screens on :5174;
 prints its owner's link and team link, the same on every start. It gives a book with no draft one through
 `draft.make_draft`, **without asking our team's review**: a laptop has no review store. That is why it refuses
 anything but local storage and `CUSTOMER_STORE=memory`, and why no unit runs it (`tests/test_deploy_files.py`). The
-real way in is `workbench_book make`.
+real way in is `workbench_book make`. A book opens under the title in its `dev-title.txt` when it has one, else
+under its directory's name.
+
+`dev_book` (DEV ONLY) writes a made-up family history in `fenwick-family/`, so the workbench can be tried with no
+real book on the laptop. Everyone in it is invented. It is written the way the pipeline leaves a book: a picture of
+each page, the page's text as read, one row per person per page as extraction writes them, then the pipeline's own
+merge and tree build, with no model asked. The book has the habits the owner's questions are for: one branch's
+lists of children give first names only, a son is listed by the name he went by, two generals and a judge are
+named in passing, and cousins share a grandfather's name. The same seed always makes the same book.
 
 A local book needs what a reviewed book has: its stored tree and its merge's files (`extracted.csv`,
 `extracted-merged.csv`, `merge-audit.csv`). Without `merge-audit.csv` the build keeps the merged rows as they are,

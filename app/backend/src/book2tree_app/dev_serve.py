@@ -4,7 +4,8 @@
       app/py -m uvicorn book2tree_app.dev_serve:create_app --factory --reload --port 8100
 
 On start it adds every book directory under the local data's extracted/ to the memory store and prints its
-owner's link and team link, the same on every start. A book with no draft is given one by `draft.make_draft`
+owner's link and team link, the same on every start, under the title in the book's `dev-title.txt` when it has
+one (`dev_book` writes it), else its directory's name. A book with no draft is given one by `draft.make_draft`
 WITHOUT asking our team's review: on a laptop there is no review store to ask, and that is the only reason a
 local book can exist. It is also why this refuses anything but local storage and the memory store. The real way in
 is `workbench_book make`, which asks the review gate first (D6). No unit runs this file
@@ -24,6 +25,7 @@ from book_to_tree.review import overlay
 from fastapi import FastAPI
 
 from book2tree_app import app as app_module
+from book2tree_app import dev_book
 from book2tree_app.core import current, draft
 from book2tree_app.links import link_url
 from book2tree_app.model import CustomerBook
@@ -57,9 +59,11 @@ def seed_local_books(store, settings) -> list[str]:
                 lines.append(f"{dir_name}: not opened ({type(exc).__name__}: {exc})")
                 continue
         images = Path(draft.book_prefixes(dir_name)[2])
+        named = root / dir_name / dev_book.TITLE_FILE
+        title = (named.read_text(encoding="utf-8").strip() if named.is_file() else "") or dir_name
         owner, team = dev_key("owner", dir_name), dev_key("team", dir_name)
         store.add_book(CustomerBook(
-            uid=hashlib.sha256(dir_name.encode()).hexdigest()[:32], dir_name=dir_name, title=dir_name,
+            uid=hashlib.sha256(dir_name.encode()).hexdigest()[:32], dir_name=dir_name, title=title,
             pages=sum(1 for f in images.rglob("*") if f.is_file()) if images.is_dir() else 0,
             link_hash=_hash(owner), team_link_hash=_hash(team), created_at=datetime.now(UTC)))
         lines.append(f"{dir_name}: owner {link_url(settings, owner)}  team {link_url(settings, team)}")
