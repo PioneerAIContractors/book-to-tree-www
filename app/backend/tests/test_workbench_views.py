@@ -44,7 +44,37 @@ def test_person_row_reads_as_the_spec(view):
 def test_a_quote_is_the_paragraph_holding_the_mark(view):
     q = wv.quote(view, "050", ["Barlow", "Crane"])
     assert q == {"scan": "050", "label": "50", "text": "Pallbearers at his funeral were Barlow and Crane.",
-                 "marks": ["Barlow", "Crane"], "caption": None}
+                 "marks": ["Barlow", "Crane"], "focus": None, "caption": None}
+
+
+def _marked(q):
+    return q["text"][q["focus"][0]:q["focus"][1]], q["text"][:q["focus"][0]]
+
+
+def test_two_entries_with_one_name_on_a_page_each_quote_their_own_line():
+    page = ["Amos Reed, b. 1800, of Clinton. Ida Reed, b. 1825. Amos Reed, b. 1845, Clinton."]
+    first, second = {"id": "a", "name": "Amos Reed"}, {"id": "b", "name": "Amos Reed"}
+    on_page = [first, {"id": "i", "name": "Ida Reed"}, second]
+    assert wv.own_place(page, on_page, first) == ("Amos Reed", (0, 0, 9))
+    assert wv.own_place(page, on_page, second) == ("Amos Reed", (0, 51, 60))
+    # A third entry of the name, with the page printing it twice, takes the last place it is printed.
+    assert wv.own_place(page, [*on_page, {"id": "c", "name": "Amos Reed"}], {"id": "c", "name": "Amos Reed"})[1] \
+        == (0, 51, 60)
+
+
+def test_a_child_listed_by_first_name_quotes_the_list_not_a_longer_name(view):
+    # Page 244 prints "Jasper" in his father's whole name first, then in the list of children.
+    page = ["4. Jasper Otis Hollis married Nora Belle Quist. Children: Jasper, Jasper Reed."]
+    on_page = [{"id": "f", "name": "Jasper Otis Hollis"}, {"id": "c", "name": "Jasper"},
+               {"id": "r", "name": "Jasper Reed Hollis"}]
+    assert wv.own_place(page, on_page, on_page[1]) == ("Jasper", (0, 58, 64))
+    marked, before = _marked(wv.place_json(view, J244)["quote"])
+    assert marked == "Jasper" and before.endswith("Children: ")
+
+
+def test_a_person_quote_marks_their_own_place_once(view):
+    marked, before = _marked(wv.person_json(view, GS, [])["quote"])
+    assert (marked, before) == ("Oscar Fenwick", "3. ")
 
 
 def test_a_long_paragraph_is_cut_around_the_mark(view):
@@ -81,7 +111,7 @@ def test_a_fixed_name_still_quotes_the_name_the_page_prints(view):
     q = wv.person_json(view, GS, [])["quote"]
     assert q["marks"] == ["Oscar Fenwick"] and q["text"].startswith("3. Oscar Fenwick died about 1920")
     # A page with no entry of theirs marks the name as it is now.
-    assert wv.quote_mark(view, GS, "060") == "Oskar"
+    assert wv.person_quote(view, GS, "060")["marks"] == ["Oskar"]
 
 
 def test_a_place_marks_its_name_as_printed(view):

@@ -233,20 +233,36 @@ def _find(text: str, mark: str) -> re.Match | None:
     return re.search(rf"(?<!\w){re.escape(mark)}(?!\w)", text, re.IGNORECASE) if mark else None
 
 
+Printed = tuple[int, int, int]
+"""Where a name is printed: the paragraph, then its start and end in it."""
+
+
+def _printed(paragraphs: Sequence[str] | None, mark: str) -> list[Printed]:
+    if not mark:
+        return []
+    pattern = re.compile(rf"(?<!\w){re.escape(mark)}(?!\w)", re.IGNORECASE)
+    return [(i, m.start(), m.end()) for i, p in enumerate(paragraphs or ()) for m in pattern.finditer(p)]
+
+
 def quote_of_text(scan: str, label: str, paragraphs: Sequence[str] | None, marks: Sequence[str],
-                  caption: dict | None) -> dict:
-    """The paragraph holding the first mark, cut to :data:`QUOTE_MAX` characters around it."""
-    text = ""
-    for para in paragraphs or ():
-        m = _find(para, marks[0]) if marks else None
-        if m is None:
-            continue
-        start = max(0, m.start() - QUOTE_MAX // 2)
+                  caption: dict | None, at: Printed | None = None) -> dict:
+    """The paragraph holding the first mark, or one entry's own place ``at``, cut to :data:`QUOTE_MAX` characters
+    around it. With ``at``, ``focus`` is where it falls in the text: the one place the screens mark."""
+    first = at or next(iter(_printed(paragraphs, marks[0] if marks else "")), None)
+    text, focus = "", None
+    if first is not None and paragraphs:
+        n, s, e = first
+        para = paragraphs[n]
+        start = max(0, s - QUOTE_MAX // 2)
         end = min(len(para), start + QUOTE_MAX)
         start = max(0, end - QUOTE_MAX)
-        text = ("…" if start else "") + para[start:end].strip() + ("…" if end < len(para) else "")
-        break
-    return {"scan": scan, "label": label, "text": text, "marks": list(marks), "caption": caption}
+        cut = para[start:end]
+        before = "…" if start else ""
+        text = before + cut.strip() + ("…" if end < len(para) else "")
+        if at is not None:
+            shift = len(before) - start - (len(cut) - len(cut.lstrip()))
+            focus = [s + shift, e + shift]
+    return {"scan": scan, "label": label, "text": text, "marks": list(marks), "focus": focus, "caption": caption}
 
 
 def mention_marks(paragraphs: Sequence[str] | None, names: Sequence[str]) -> list[str]:
@@ -267,16 +283,6 @@ def quote(view: View, scan: str, marks: Sequence[str], caption: dict | None = No
     return quote_of_text(scan, page_label(scan), view.paragraphs(scan), marks, caption)
 
 
-def quote_mark(view: View, pid: str, scan: str) -> str:
-    """What a person's quote from ``scan`` marks, as the spec's quotes do: their entry on that page as printed
-    (:func:`record_mark`), so a name the owner has fixed still finds its line; else their first name now."""
-    now = first_word(view, pid)
-    paragraphs = view.paragraphs(scan) or ()
-    printed = [record_mark(paragraphs, r) for rid in view.entries.get(pid, ())
-               if (r := view.record_by_id.get(rid, {})).get("image") == scan]
-    return next((w for w in (*printed, now) if w and any(_find(p, w) for p in paragraphs)), now)
-
-
 def record_mark(paragraphs: Sequence[str] | None, r: Mapping[str, str]) -> str:
     """What a quote of one entry marks: its name as printed when the page has it whole ("General Silas Dunn"),
     else its first word (a child the page lists by first name only, "Children: Ada, Tom")."""
@@ -286,9 +292,51 @@ def record_mark(paragraphs: Sequence[str] | None, r: Mapping[str, str]) -> str:
     return _record_given(r)
 
 
+def own_place(paragraphs: Sequence[str] | None, on_page: Sequence[Mapping[str, str]],
+              r: Mapping[str, str]) -> tuple[str, Printed | None]:
+    """An entry's mark (:func:`record_mark`) and its own place on its page, among the entries ``on_page`` in the
+    page's order. The nth entry printing a name quotes the nth place the page prints it (two Amos Reeds, father
+    and son), past every place that is only part of another entry's longer name ("Jasper" in "Jasper Otis
+    Hollis", where a child listed as "Children: Jasper" is not). An entry past the places printed takes the last."""
+    mark = record_mark(paragraphs, r)
+    same, longer = [], set()
+    for other in on_page:
+        other_mark = record_mark(paragraphs, other)
+        if fold(other_mark) == fold(mark):
+            same.append(other.get("id"))
+        elif len(other_mark) > len(mark):
+            longer.add(other_mark)
+    taken = [t for m in longer for t in _printed(paragraphs, m)]
+    printed = _printed(paragraphs, mark)
+    free = [p for p in printed if not any(t[0] == p[0] and t[1] <= p[1] and p[2] <= t[2] for t in taken)] or printed
+    if not free:
+        return mark, None
+    nth = same.index(r.get("id")) if r.get("id") in same else 0
+    return mark, free[min(nth, len(free) - 1)]
+
+
+def entry_quote(view: View, r: Mapping[str, str], caption: dict | None = None) -> dict:
+    """One entry's own line from its page, its name marked once."""
+    scan = r.get("image", "")
+    paragraphs = view.paragraphs(scan)
+    mark, at = own_place(paragraphs, [o for o in view.records if o.get("image") == scan], r)
+    return quote_of_text(scan, page_label(scan), paragraphs, [mark], caption, at)
+
+
+def person_quote(view: View, pid: str, scan: str, caption: dict | None = None) -> dict:
+    """A person's line from ``scan``: their entry there as printed (:func:`entry_quote`), so a name the owner has
+    fixed still finds its line; else the first place the page prints their first name now."""
+    for rid in view.entries.get(pid, ()):
+        r = view.record_by_id.get(rid) or {}
+        if r.get("image") == scan:
+            q = entry_quote(view, r, caption)
+            if q["text"]:
+                return q
+    return quote(view, scan, [first_word(view, pid)], caption)
+
+
 def _person_quote(view: View, pid: str, scan: str) -> dict:
-    return quote(view, scan, [quote_mark(view, pid, scan)], {"name": view.names.get(pid, ""),
-                                                             "line": who_line(view, pid)})
+    return person_quote(view, pid, scan, {"name": view.names.get(pid, ""), "line": who_line(view, pid)})
 
 
 # ── questions ───────────────────────────────────────────────────────────────────────────────
@@ -379,7 +427,7 @@ def person_json(view: View, pid: str, changes: Sequence[history.Change]) -> dict
         "spouses": [relative(view, x, pid) for x in k.spouses],
         "children": [relative(view, x, pid) for x in k.children],
         "entries": len(view.entries.get(pid, [])), "leftOut": left_out_seq(changes, pid),
-        "quote": quote(view, scan, [quote_mark(view, pid, scan)]) if scan else None,
+        "quote": person_quote(view, pid, scan) if scan else None,
         "questions": questions_for(view, pid, changes),
     }
 
@@ -456,7 +504,7 @@ def place_json(view: View, rid: str) -> dict:
     scan = r.get("image", "")
     return {"entry": rid, "person": pid, "personName": view.names.get(pid) or r.get("name", ""),
             "personPlaces": len(view.entries.get(pid, [])), "scan": scan, "label": page_label(scan),
-            "quote": quote(view, scan, [record_mark(view.paragraphs(scan), r)]), "caption": caption(view, r),
+            "quote": entry_quote(view, r), "caption": caption(view, r),
             "ownEntry": own_entry(view, r)}
 
 

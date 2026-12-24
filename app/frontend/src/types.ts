@@ -57,6 +57,8 @@ export interface Quote {
   label: string;
   text: string;
   marks: string[];
+  /** One entry's own place in ``text``, in characters (code points): the one place to mark. */
+  focus?: [number, number] | null;
   caption: { name: string; line: string } | null;
 }
 
