@@ -1,5 +1,5 @@
-/* The keys (never needed: every one has a button). No key acts while the person is typing, and the browser's
-   own shortcuts (Ctrl, Cmd, Alt) are left alone. */
+/* The keys (never needed: every one has a button). No key acts while the person is typing or while a dialog is
+   open over the screen, and the browser's own shortcuts (Ctrl, Cmd, Alt) are left alone. */
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 export function isTyping(target: EventTarget | null): boolean {
@@ -18,6 +18,7 @@ export function useKeys(map: Record<string, () => void>): void {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || isTyping(e.target)) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       const act = current.current[e.key];
       if (!act) return;
       e.preventDefault();

@@ -23,6 +23,20 @@ describe("useKeys", () => {
     expect(onZ).toHaveBeenCalledTimes(1);
   });
 
+  it("no key acts on the screen behind an open dialog", () => {
+    const onZ = vi.fn();
+    render(createElement(Keys, { onZ }));
+    const dialog = document.createElement("div");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    document.body.appendChild(dialog);
+    fireEvent.keyDown(document.body, { key: "z" });
+    expect(onZ).not.toHaveBeenCalled();
+    dialog.remove();
+    fireEvent.keyDown(document.body, { key: "z" });
+    expect(onZ).toHaveBeenCalledTimes(1);
+  });
+
   it("leaves the browser's own shortcuts alone", () => {
     const onZ = vi.fn();
     render(createElement(Keys, { onZ }));
