@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import re
 import threading
-import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -26,6 +25,7 @@ from book_to_tree.ocr.render import readable_paragraphs
 from book_to_tree.page_number import page_number
 from book_to_tree.review import overlay, tree_build
 
+from book2tree_app import finding
 from book2tree_app.checks.book_numbers import entry_gen
 from book2tree_app.core import current, history, shape, to_check, words
 from book2tree_app.core.labels import page_label
@@ -40,9 +40,7 @@ FACT_TAGS = (("born", "BIRT"), ("christened", "CHR"), ("died", "DEAT"), ("buried
 SAME_PERSON_AS = "same_person_as"
 
 
-def fold(text: str) -> str:
-    decomposed = unicodedata.normalize("NFKD", text or "")
-    return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold().strip()
+fold = finding.fold
 
 
 # ── the view of one book ────────────────────────────────────────────────────────────────────
@@ -64,6 +62,10 @@ class View:
     scans: list[str]
     readable: dict[int, list[Path]] = field(default_factory=dict)
     _texts: dict[str, list[str] | None] = field(default_factory=dict)
+    #: The search indexes, made at the first search (two requests at once may both make one; either will do).
+    _found_people: finding.Index | None = field(default=None, repr=False)
+    _found_places: finding.Index | None = field(default=None, repr=False)
+    _people_order: dict[str, tuple] = field(default_factory=dict, repr=False)
 
     def paragraphs(self, scan: str) -> list[str] | None:
         if scan not in self._texts:
@@ -511,30 +513,34 @@ def person_json(view: View, pid: str, changes: Sequence[history.Change]) -> dict
 
 
 # ── search ──────────────────────────────────────────────────────────────────────────────────
-def _name_forms(p: Individual) -> list[str]:
-    return [fold(x) for x in (p.name, *p.alt_full_names) if x]
-
-
 def _birth_year(p: Individual) -> int:
     m = _YEAR.search(_date(p, "BIRT"))
     return int(m.group(1)) if m else 10_000
 
 
-def search(view: View, q: str) -> list[dict]:
-    """Everyone whose name, a place, a year or a page matches ``q`` (everyone when it is empty), by name, then
-    birth year, so people with one name sit together."""
-    needle = fold(q)
-    found = []
-    for pid, p in view.people.items():
-        if needle:
-            places = [fold(e.place or "") for e in p.events]
+def _people_index(view: View) -> finding.Index:
+    if view._found_people is None:
+        index = finding.Index()
+        for pid, p in view.people.items():
             years = {m.group(1) for e in p.events for m in _YEAR.finditer(e.date or "")}
-            labels = {page_label(s) for s in _pages(p)}
-            if not (any(needle in n for n in _name_forms(p)) or any(needle in x for x in places if x)
-                    or needle in years or needle in labels):
-                continue
-        found.append((fold(p.name), _birth_year(p), pid))
-    return [person_row(view, pid) for *_k, pid in sorted(found)]
+            index.add(pid, names=(p.name, *p.alt_full_names), places=[e.place or "" for e in p.events],
+                      numbers=[*years, *{page_label(s) for s in _pages(p)}])
+        view._people_order = {pid: (" ".join(finding.words(p.name)), _birth_year(p), pid)
+                              for pid, p in view.people.items()}
+        view._found_people = index
+    return view._found_people
+
+
+def search(view: View, q: str) -> list[dict]:
+    """Everyone ``q`` finds (`finding`: every word of it matches a name, the start of one, a name spelled a
+    little differently, a place, a year or a page; everyone when it is empty). Best match first, then by name
+    and birth year, so people with one name sit together."""
+    found = _people_index(view).find(q)
+    order = view._people_order
+    # Among people who match as well, the name with fewer words is the closer one ("Amos Reed" before
+    # "Amos Lyle Reed"); one name has one count, so people with one name still sit together.
+    key = order.__getitem__ if found is None else (lambda pid: (len(order[pid][0].split()), *order[pid]))
+    return [person_row(view, pid) for pid in finding.ranked(found, view.people, key)]
 
 
 # ── entries and places ──────────────────────────────────────────────────────────────────────
@@ -593,10 +599,20 @@ def together(view: View) -> list[str]:
 
 
 def search_places(view: View, q: str) -> list[str]:
-    needle = fold(q)
-    hits = [r for r in view.records if r.get("id") and (
-        not needle or needle in fold(r.get("name", "")) or needle == page_label(r.get("image", "")))]
-    return [r["id"] for r in sorted(hits, key=lambda r: (fold(r.get("name", "")), _scan_key(r.get("image", ""))))]
+    """The entries ``q`` finds by their printed name or their page, the way `search` finds people: best match
+    first, then by name and page."""
+    if view._found_places is None:
+        index = finding.Index()
+        for r in view.records:
+            if r.get("id"):
+                index.add(r["id"], names=[r.get("name", "")], numbers=[page_label(r.get("image", ""))])
+        view._found_places = index
+
+    def order(rid: str) -> tuple:
+        r = view.record_by_id[rid]
+        return fold(r.get("name", "")), _scan_key(r.get("image", ""))
+
+    return finding.ranked(view._found_places.find(q), view.record_by_id, order)
 
 
 # ── pages and the history ───────────────────────────────────────────────────────────────────

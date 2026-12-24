@@ -183,6 +183,34 @@ def test_an_unnamed_child_is_not_printed(view):
     assert wv.relative(view, ES, GS)["printed"] is True
 
 
+def test_search_takes_words_in_any_order_names_with_a_year_and_names_spelled_differently(view):
+    def ids(q):
+        return [r["id"] for r in wv.search(view, q)]
+
+    assert GS in ids("fenwick oscar") and GS in ids("Oscar Fenwick")
+    assert ids("Hollis 1901") == [HO]                       # a name and the year he was born
+    assert set(ids("Jaspar")) == set(ids("Jasper")) != set()  # one letter off
+    assert set(ids("Holis")) == set(ids("Hollis"))
+    assert ids("Jasper Zebulon") == []
+
+
+def test_search_puts_the_name_with_fewer_words_first_when_both_match(view):
+    names = [r["name"] for r in wv.search(view, "jasper hollis")]
+    assert names.index("Jasper Hollis") < names.index("Jasper Otis Hollis")
+
+
+def test_search_puts_names_spelled_as_typed_before_names_spelled_differently(view):
+    names = [r["name"] for r in wv.search(view, "Marsh")]
+    assert names and all("Marsh" in n for n in names)
+    assert wv.search(view, "Masrh")[0]["name"] == names[0]  # swapped letters still find her
+
+
+def test_places_search_takes_words_in_any_order(view):
+    found = wv.search_places(view, "hollis jasper")
+    names = {view.record_by_id[r]["name"] for r in found}
+    assert names == {"Jasper Hollis", "Jasper Otis Hollis", "Jasper Reed Hollis"}
+
+
 def test_search_orders_people_with_one_name_together(view):
     ids = [r["id"] for r in wv.search(view, "")]
     assert abs(ids.index(C1) - ids.index(C2)) == 1
