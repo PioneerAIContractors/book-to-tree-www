@@ -11,6 +11,8 @@ const Open = lazy(() => import("./screens/Open"));
 const Home = lazy(() => import("./workbench/Home"));
 const TheBook = lazy(() => import("./workbench/TheBook"));
 const Person = lazy(() => import("./workbench/Person"));
+const Questions = lazy(() => import("./workbench/Questions"));
+const SamePair = lazy(() => import("./workbench/SamePair"));
 
 function BookGate() {
   const { state } = useCustomerSession();
@@ -37,6 +39,8 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="book/:scan?" element={<TheBook />} />
           <Route path="people/:pid" element={<Person />} />
+          <Route path="people/:pid/questions/:n" element={<Questions />} />
+          <Route path="people/:pid/same-as/:other" element={<SamePair />} />
           <Route path="*" element={null} />
         </Route>
         <Route path="*" element={<FrontDoor />} />

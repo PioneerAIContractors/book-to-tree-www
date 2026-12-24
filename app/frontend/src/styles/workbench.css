@@ -324,3 +324,12 @@ button { font: inherit; }
 .cw-pick-list { max-height: 40vh; overflow: auto; margin: 10px 0; }
 .cw-picked { background: var(--sage-pale); }
 .cw-message { width: 100%; resize: vertical; }
+
+/* ── the quick questions ── */
+.cw-walk-top { display: flex; gap: 24px; align-items: baseline; color: var(--soft); margin-bottom: 18px; }
+.cw-question h1 { font-size: 1.9rem; }
+.cw-question-pages { display: grid; gap: 18px; margin: 18px 0; }
+.cw-question-pages.cw-two { grid-template-columns: 1fr 1fr; }
+.cw-answers { display: flex; gap: 12px; flex-wrap: wrap; }
+.cw-big { font-size: 1.1rem; padding: 0.7em 1.4em; }
+.cw-effect { margin-top: 14px; color: var(--soft); }

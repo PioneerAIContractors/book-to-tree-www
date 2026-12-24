@@ -120,6 +120,12 @@ export const TELL_US_PLAIN = "We'll send your message to our team. Our team fixe
 export const SEND = "Send to our team";
 export const SENT = "Sent. Our team will email you when it's fixed.";
 
+// ── the quick questions ──
+export const questionTop = (n: number, total: number, about: string) =>
+  `Question ${n} of ${total} \u00b7 about ${about}'s family`;
+export const backTo = (first: string) => `\u2039 Back to ${first}`;
+export const pageHead = (label: string) => `Page ${label}`;
+
 // ── Undo ──
 export const UNDO = "\u21b6 Undo";
 export const undoThis = (label: string) => `Undo: ${label}`;
