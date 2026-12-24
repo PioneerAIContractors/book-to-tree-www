@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
-import { CANCEL, PICK_ONE, SHOW_BOTH, whoElse } from "../copy";
+import { CANCEL, PICK_ONE, SAME_BUTTON, SHOW_BOTH, whoElse } from "../copy";
 import type { Person, PersonRow } from "../types";
 import Dialog from "./Dialog";
 import { FIND_WAIT_MS } from "./FindBox";
@@ -47,7 +47,7 @@ export default function SamePersonAs({ uid, person, onClose }: Props) {
   }, [uid, q, person.id]);
 
   return (
-    <Dialog title={title} onClose={onClose} wide>
+    <Dialog title={title} from={SAME_BUTTON} onClose={onClose} wide>
       <input type="search" className="cw-input cw-wide-input" aria-label={title} value={q}
         onChange={(e) => setQ(e.target.value)} />
       <div className="cw-pick-list">
@@ -58,7 +58,7 @@ export default function SamePersonAs({ uid, person, onClose }: Props) {
           <NoMatch q={q.trim()} failed={false} />
         ))}
       </div>
-      <p className="cw-hint">{PICK_ONE}</p>
+      <p>{PICK_ONE}</p>
       <div className="cw-dialog-actions">
         <button type="button" className="cw-button" disabled={!picked}
           onClick={() => navigate(`/books/${uid}/people/${person.id}/same-as/${picked}`)}>

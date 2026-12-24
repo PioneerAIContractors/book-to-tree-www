@@ -13,8 +13,9 @@ describe("Person", () => {
   it("shows the questions about this family as a banner the owner can ignore", async () => {
     personApi();
     const { container } = renderApp(`/books/${UID}/people/G1`);
-    expect(await screen.findByText(
-      "2 quick questions about this family \u00b7 Oscar may be listed twice in the book.")).toBeInTheDocument();
+    const count = await screen.findByText("2 quick questions about this family");
+    expect(count.closest("p")!.textContent).toBe(
+      "2 quick questions about this family \u00b7 Oscar may be listed twice in the book.");
     expectOwnerWords(container);
     fireEvent.click(screen.getByRole("button", { name: "Answer them" }));
     await waitFor(() => expect(where()).toBe(`/books/${UID}/people/G1/questions/1`));
@@ -23,7 +24,7 @@ describe("Person", () => {
   it("reads one question in the singular, and shows no banner with none", async () => {
     personApi({ G1: { ...OSCAR, questions: { about: "Oscar Fenwick", items: [OSCAR.questions.items[0]] } } });
     const view = renderApp(`/books/${UID}/people/G1`);
-    expect(await screen.findByText(/^1 quick question about this family \u00b7/)).toBeInTheDocument();
+    expect(await screen.findByText("1 quick question about this family")).toBeInTheDocument();
     view.unmount();
     renderApp(`/books/${UID}/people/EK`);
     await screen.findByRole("heading", { name: "Eliza Kemp" });
@@ -109,6 +110,7 @@ describe("Person", () => {
     expect(await screen.findByRole("button", { name: "Fix a spelling or date" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Same person as\u2026" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Not part of the family" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Something else wrong? Tell us" })).toBeInTheDocument();
+    const tell = screen.getByRole("button", { name: "Tell us" });
+    expect(tell.closest("p")!.textContent).toBe("Something else wrong? Tell us");
   });
 });

@@ -10,7 +10,7 @@ afterEach(() => vi.restoreAllMocks());
 const JASPER_SAYS = "We put him together from seven places in the book. If a place is about someone else, move it "
   + "to the right person.";
 const cardOf = (label: string) => [...document.querySelectorAll<HTMLElement>("article.cw-place")]
-  .find((a) => a.querySelector(".cw-chip")?.textContent === `page ${label}`)!;
+  .find((a) => a.querySelector(".cw-pg")?.textContent === `page ${label}`)!;
 
 describe("Together", () => {
   it("opens the first person of the list when none is given", async () => {
@@ -61,6 +61,25 @@ describe("Together", () => {
     expect(await screen.findByText("4 places")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Show more people" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Next person \u203a" })).toBeDisabled();
+  });
+
+  it("the list scrolls in its own box and says when more people are further down", async () => {
+    togetherApi();
+    const { container } = renderApp(`/books/${UID}/together/JASPER`);
+    await screen.findByText(JASPER_SAYS);
+    const box = container.querySelector<HTMLElement>("ul.cw-together-people")!;
+    const size = (scrollTop: number) => {
+      for (const [k, v] of Object.entries({ scrollHeight: 600, clientHeight: 300, scrollTop })) {
+        Object.defineProperty(box, k, { configurable: true, value: v });
+      }
+      fireEvent.scroll(box);
+    };
+    expect(screen.queryByText("More people further down \u2193")).toBeNull();
+    size(0);
+    expect(await screen.findByText("More people further down \u2193")).toBeInTheDocument();
+    size(300);
+    await waitFor(() => expect(screen.queryByText("More people further down \u2193")).toBeNull());
+    expect(screen.getByRole("button", { name: "Next person \u203a" })).toBeInTheDocument();
   });
 
   it("Show more people adds the next people to the list", async () => {

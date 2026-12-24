@@ -14,11 +14,13 @@ export default function Download() {
   const [telling, setTelling] = useState(false);
   return (
     <div className="cw-download">
-      <h1>{DOWNLOAD_TITLE}</h1>
-      <p className="cw-lead">{DOWNLOAD_SUB}</p>
-      <a className="cw-button cw-big cw-download-button" href={api.fileUrl(uid)} download>{DOWNLOAD_BUTTON}</a>
-      <p className="cw-hint">{DOWNLOAD_UNDER}</p>
-      <p className="cw-tip"><strong>{TIP}</strong> {TIP_TEXT}</p>
+      <div>
+        <h1>{DOWNLOAD_TITLE}</h1>
+        <p className="cw-why">{DOWNLOAD_SUB}</p>
+        <a className="cw-button cw-big" href={api.fileUrl(uid)} download>{DOWNLOAD_BUTTON}</a>
+        <p className="cw-mute cw-download-under">{DOWNLOAD_UNDER}</p>
+        <p className="cw-tip"><strong>{TIP}</strong> {TIP_TEXT}</p>
+      </div>
       <section className="cw-good-to-know">
         <h2>{GOOD_TO_KNOW}</h2>
         <p>{MAY_STILL_BE}</p>

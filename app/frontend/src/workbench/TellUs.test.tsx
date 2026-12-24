@@ -10,7 +10,7 @@ import { renderApp } from "../test/render";
 afterEach(() => vi.restoreAllMocks());
 
 async function openTellUs() {
-  fireEvent.click(await screen.findByRole("button", { name: "Something else wrong? Tell us" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Tell us" }));
   return screen.getByRole("dialog", { name: "Tell us what's wrong" });
 }
 

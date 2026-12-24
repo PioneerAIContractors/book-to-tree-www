@@ -51,9 +51,13 @@ export default function Quote({ quote }: { quote: QuoteData }) {
     at = e;
   }
   if (at < quote.text.length) parts.push({ text: quote.text.slice(at), mark: false });
+  // A page we could not read, or one the name is not found on, gives no lines: no empty paper then.
+  if (!quote.text && !quote.caption) return null;
   return (
     <figure className="cw-quote">
-      <blockquote>{parts.map((p, i) => (p.mark ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>))}</blockquote>
+      {quote.text && (
+        <blockquote>{parts.map((p, i) => (p.mark ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>))}</blockquote>
+      )}
       {quote.caption && (
         <figcaption>
           <strong>{quote.caption.name}</strong> {quote.caption.line}

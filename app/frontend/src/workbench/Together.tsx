@@ -2,13 +2,13 @@
    first, and for the open one each place with its line from the book. A place can move to anyone in the book or
    become a person of its own, a place from anywhere can be added, and every change can be undone. It is never the
    first screen and never shows how many people there are (D34). */
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ApiError } from "@/ApiError";
 import { api } from "../api";
 import {
-  addPlaceTo, ALL_DIFFERENT, CANCEL, foundNowhere, foundOnce, LOADING, LOOK_UP_ANYONE, makeEachOwn, NEXT_PERSON,
-  NO_ONE_TOGETHER, placesCount, PREV_PERSON, pronouns, putTogetherFrom, SHOW_MORE_PEOPLE, SOMETHING_WRONG,
+  addPlaceTo, ALL_DIFFERENT, CANCEL, foundNowhere, foundOnce, LOADING, LOOK_UP_ANYONE, makeEachOwn,
+  MORE_PEOPLE_BELOW, NEXT_PERSON, NO_ONE_TOGETHER, placesCount, PREV_PERSON, pronouns, putTogetherFrom, SHOW_MORE_PEOPLE, SOMETHING_WRONG,
   TOGETHER_LIST_HEAD, YES_ALL_DIFFERENT,
 } from "../copy";
 import { inWords } from "../format";
@@ -54,6 +54,13 @@ export default function Together() {
   const fetching = useRef(false);
   const sending = useRef(false);
   const found = useSearch(uid, q);
+  // The list scrolls in its own box, so Previous and Next stay in sight; a line says when people are hidden below.
+  const box = useRef<HTMLUListElement>(null);
+  const [below, setBelow] = useState(false);
+  const look = useCallback(() => {
+    const el = box.current;
+    setBelow(!!el && el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+  }, []);
 
   if (seenPid !== pid) {
     setSeenPid(pid);
@@ -107,6 +114,12 @@ export default function Together() {
   const at = rows.findIndex((r) => r.id === pid);
   const prev = at > 0 ? rows[at - 1] : null;
   const canNext = at + 1 < rows.length || !!list?.next;
+
+  useEffect(() => {
+    look();
+    window.addEventListener("resize", look);
+    return () => window.removeEventListener("resize", look);
+  }, [look, rows.length]);
 
   /** The next people of the list, added to it; the whole list after, or null when none came. */
   const more = async (): Promise<Row[] | null> => {
@@ -178,7 +191,7 @@ export default function Together() {
         ))}
         {listProblem && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
         {list && !rows.length && <p className="cw-none">{NO_ONE_TOGETHER}</p>}
-        <ul className="cw-together-people">
+        <ul className="cw-together-people" ref={box} onScroll={look}>
           {rows.map((r) => (
             <li key={r.id}>
               <button type="button" className="cw-together-row" aria-current={r.id === pid ? "true" : undefined}
@@ -189,15 +202,16 @@ export default function Together() {
             </li>
           ))}
         </ul>
+        {below && <p className="cw-mute cw-more-below">{MORE_PEOPLE_BELOW}</p>}
         {list?.next && (
-          <button type="button" className="cw-button cw-button-quiet" onClick={() => void more()}>
+          <button type="button" className="cw-button cw-button-quiet cw-sm" onClick={() => void more()}>
             {SHOW_MORE_PEOPLE}
           </button>
         )}
         <div className="cw-together-walk">
-          <button type="button" className="cw-button cw-button-quiet" disabled={!prev}
+          <button type="button" className="cw-button cw-button-quiet cw-sm" disabled={!prev}
             onClick={() => prev && go(prev.id)}>{PREV_PERSON}</button>
-          <button type="button" className="cw-button cw-button-quiet" disabled={!canNext}
+          <button type="button" className="cw-button cw-sm" disabled={!canNext}
             onClick={() => void next()}>{NEXT_PERSON}</button>
         </div>
       </aside>
@@ -212,14 +226,14 @@ export default function Together() {
           return (
             <>
               <h1>{shown.person.name}</h1>
-              <p className="cw-lead">
+              <p className="cw-why">
                 {n >= 2 ? putTogetherFrom(him, inWords(n)) : n === 1 ? foundOnce(first, him) : foundNowhere(first, him)}
               </p>
               {pairs(shown.places).map((row) => (
                 <Fragment key={row[0].entry}>
                   <div className="cw-place-row">
                     {row.map((p) => (
-                      <PlaceCard key={p.entry} place={p} onMove={() => {
+                      <PlaceCard key={p.entry} place={p} moving={p.entry === moving} onMove={() => {
                         setAdding(false);
                         setMoving(p.entry);
                       }} />
@@ -232,12 +246,12 @@ export default function Together() {
                 </Fragment>
               ))}
               <div className="cw-together-actions">
-                <button type="button" className="cw-button cw-button-quiet" onClick={() => {
+                <button type="button" className="cw-link-button" onClick={() => {
                   setMoving("");
                   setAdding(true);
                 }}>{addPlaceTo(first)}</button>
                 {n >= 2 && (
-                  <button type="button" className="cw-button cw-button-quiet" onClick={() => setAskApart(true)}>
+                  <button type="button" className="cw-button cw-button-quiet cw-sm" onClick={() => setAskApart(true)}>
                     {ALL_DIFFERENT}
                   </button>
                 )}

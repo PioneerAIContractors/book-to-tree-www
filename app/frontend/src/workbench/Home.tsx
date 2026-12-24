@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import {
-  CARD_BOOK, CARD_BOOK_TEXT, CARD_DOWNLOAD, CARD_DOWNLOAD_TEXT, CLOSER_LOOK, FIND, HOME_FOOT, SHOW_MORE,
+  CARD_BOOK, CARD_BOOK_TEXT, CARD_DOWNLOAD, CARD_DOWNLOAD_TEXT, CLOSER_LOOK, CLOSER_LOOK_ASK, FIND, HOME_FOOT, SHOW_MORE,
   SOMETHING_WRONG, TREE_READY, TREE_READY_SUB, WHO_LOOKING,
 } from "../copy";
 import type { PersonRow } from "../types";
@@ -69,30 +69,34 @@ export default function Home() {
 
   return (
     <div className="cw-home">
-      <p className="cw-home-title">{title}</p>
+      <p className="cw-home-title cw-mute">{title}</p>
       <h1>{TREE_READY}</h1>
-      <p className="cw-lead">{TREE_READY_SUB}</p>
+      <p className="cw-why">{TREE_READY_SUB}</p>
 
-      <section className="cw-home-search">
+      <section className="cw-look">
         <label htmlFor="cw-home-q" className="cw-home-ask">{WHO_LOOKING}</label>
-        <div className="cw-home-row">
-          <input id="cw-home-q" type="search" className="cw-input" value={q} onChange={(e) => setQ(e.target.value)}
+        <div className="cw-sbox">
+          <input id="cw-home-q" type="search" value={q} onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") submit();
             }} />
           <button type="button" className="cw-button" onClick={submit}>{FIND}</button>
         </div>
-        {found && (found.rows.length ? (
-          <div className="cw-home-results">
-            <PeopleResults rows={found.rows} onPick={(id) => navigate(`/books/${uid}/people/${id}`)} />
-            {found.rows.length < found.total && (
-              <button type="button" className="cw-button cw-button-quiet" onClick={showMore}>{SHOW_MORE}</button>
+        {found && (
+          <div className="cw-results">
+            {found.rows.length ? (
+              <>
+                <PeopleResults rows={found.rows} onPick={(id) => navigate(`/books/${uid}/people/${id}`)} />
+                {found.rows.length < found.total && (
+                  <button type="button" className="cw-button cw-button-quiet cw-sm" onClick={showMore}>{SHOW_MORE}</button>
+                )}
+                {moreFailed && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
+              </>
+            ) : (
+              <NoMatch q={found.q} failed={found.failed} />
             )}
-            {moreFailed && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
           </div>
-        ) : (
-          <NoMatch q={found.q} failed={found.failed} />
-        ))}
+        )}
       </section>
 
       <div className="cw-cards">
@@ -106,9 +110,9 @@ export default function Home() {
         </Link>
       </div>
 
-      <footer className="cw-home-foot">
+      <footer className="cw-home-foot cw-mute">
         <p>{HOME_FOOT}</p>
-        <Link to={`/books/${uid}/together`}>{CLOSER_LOOK}</Link>
+        <p>{CLOSER_LOOK_ASK} <Link className="cw-lk" to={`/books/${uid}/together`}>{CLOSER_LOOK}</Link></p>
       </footer>
     </div>
   );

@@ -98,8 +98,9 @@ describe("Home", () => {
     expect(screen.getByText("One file for your family tree program.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Read the book/ })).toHaveAttribute("href", `/books/${UID}/book`);
     expect(screen.getByRole("link", { name: /Download your tree/ })).toHaveAttribute("href", `/books/${UID}/download`);
-    expect(screen.getByRole("link", { name: "Want a closer look? See how we put people together \u203a" }))
-      .toHaveAttribute("href", `/books/${UID}/together`);
+    const closer = screen.getByRole("link", { name: "See how we put people together \u203a" });
+    expect(closer).toHaveAttribute("href", `/books/${UID}/together`);
+    expect(closer.closest("p")!.textContent).toBe("Want a closer look? See how we put people together \u203a");
   });
 
   it("holds no number of questions and no Start button", async () => {

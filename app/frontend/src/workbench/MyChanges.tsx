@@ -34,7 +34,7 @@ export default function MyChanges() {
   return (
     <div className="cw-changes">
       <h1>{EVERY_CHANGE}</h1>
-      <p className="cw-lead">{UNDO_ANY}</p>
+      <p className="cw-why">{UNDO_ANY}</p>
       {problem && !lines && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
       {!problem && !lines && <p className="cw-wait">{LOADING}</p>}
       {lines && (lines.length ? (
@@ -48,7 +48,7 @@ export default function MyChanges() {
                 {c.failed && <span className="cw-change-note cw-bad">{COULD_NOT_MAKE}</span>}
               </span>
               {c.canUndo && (
-                <button type="button" className="cw-button cw-button-quiet" onClick={() => undo.run(c.seq)}>{UNDO_ONE}</button>
+                <button type="button" className="cw-button cw-button-quiet cw-sm" onClick={() => undo.run(c.seq)}>{UNDO_ONE}</button>
               )}
             </li>
           ))}

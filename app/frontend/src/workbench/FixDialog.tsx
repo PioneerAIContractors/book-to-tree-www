@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { ApiError } from "@/ApiError";
 import { api } from "../api";
-import { CANCEL, FACT_LABEL, fixTitle, NAME, SAVE, SOMETHING_WRONG, THE_BOOK_SAYS, WHERE, whereOf } from "../copy";
+import { CANCEL, FACT_LABEL, FIX_BUTTON, fixTitle, NAME, SAVE, SOMETHING_WRONG, THE_BOOK_SAYS, WHERE, whereOf } from "../copy";
 import type { Person } from "../types";
 import Dialog from "./Dialog";
 import Quote from "./Quote";
@@ -51,38 +51,36 @@ export default function FixDialog({ uid, person, onDone, onClose }: Props) {
   };
 
   return (
-    <Dialog title={fixTitle(person.first)} onClose={onClose} wide>
-      <div className="cw-fix">
-        <div className="cw-form">
-          <label className="cw-field">
-            <span>{NAME}</span>
-            <input className="cw-input" value={values.name} onChange={(e) => set("name", e.target.value)} />
-          </label>
-          {shown.map(([kind, field]) => (
-            <div className="cw-field-pair" key={kind}>
-              <label className="cw-field">
-                <span>{FACT_LABEL[kind]}</span>
-                <input className="cw-input" value={values[`${field}_date`]}
-                  onChange={(e) => set(`${field}_date`, e.target.value)} />
-              </label>
-              <label className="cw-field">
-                <span>{WHERE}</span>
-                <input className="cw-input" aria-label={whereOf(FACT_LABEL[kind])} value={values[`${field}_place`]}
-                  onChange={(e) => set(`${field}_place`, e.target.value)} />
-              </label>
-            </div>
-          ))}
-        </div>
-        {person.quote && (
-          <div className="cw-fix-book">
-            <p className="cw-label">{THE_BOOK_SAYS}</p>
-            <Quote quote={person.quote} />
+    <Dialog title={fixTitle(person.first)} from={FIX_BUTTON} onClose={onClose}>
+      <div className="cw-form">
+        <label className="cw-field">
+          <span>{NAME}</span>
+          <input className="cw-input" value={values.name} onChange={(e) => set("name", e.target.value)} />
+        </label>
+        {shown.map(([kind, field]) => (
+          <div className="cw-field-pair" key={kind}>
+            <label className="cw-field">
+              <span>{FACT_LABEL[kind]}</span>
+              <input className="cw-input" value={values[`${field}_date`]}
+                onChange={(e) => set(`${field}_date`, e.target.value)} />
+            </label>
+            <label className="cw-field">
+              <span>{WHERE}</span>
+              <input className="cw-input" aria-label={whereOf(FACT_LABEL[kind])} value={values[`${field}_place`]}
+                onChange={(e) => set(`${field}_place`, e.target.value)} />
+            </label>
           </div>
-        )}
+        ))}
       </div>
+      {person.quote && (
+        <div className="cw-fix-book">
+          <p>{THE_BOOK_SAYS}</p>
+          <Quote quote={person.quote} />
+        </div>
+      )}
       {problem && <p className="cw-problem" role="alert">{problem}</p>}
       <div className="cw-dialog-actions">
-        <button type="button" className="cw-button" onClick={save}>{SAVE}</button>
+        <button type="button" className="cw-button cw-button-yes" onClick={save}>{SAVE}</button>
         <button type="button" className="cw-button cw-button-quiet" onClick={onClose}>{CANCEL}</button>
       </div>
     </Dialog>

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { ApiError } from "@/ApiError";
 import { api } from "../api";
-import { keepThem, leaveOut, leaveTitle, onlyMentions, pronouns, SOMETHING_WRONG } from "../copy";
+import { keepThem, leaveOut, leaveTitle, NOT_PART_BUTTON, onlyMentions, pronouns, SOMETHING_WRONG } from "../copy";
 import type { Person } from "../types";
 import Dialog from "./Dialog";
 import Quote from "./Quote";
@@ -36,7 +36,7 @@ export default function NotPartDialog({ uid, person, onDone, onClose }: Props) {
   };
 
   return (
-    <Dialog title={leaveTitle(person.name)} onClose={onClose}>
+    <Dialog title={leaveTitle(person.name)} from={NOT_PART_BUTTON} onClose={onClose}>
       {person.quote && <Quote quote={person.quote} />}
       <p>{onlyMentions(person.quote?.label ?? "", p.him, p.He, p.stays)}</p>
       {problem && <p className="cw-problem" role="alert">{problem}</p>}

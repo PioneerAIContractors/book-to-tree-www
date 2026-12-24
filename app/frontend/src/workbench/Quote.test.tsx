@@ -14,4 +14,12 @@ describe("Quote", () => {
     expect([...container.querySelectorAll("mark")].map((m) => m.textContent)).toEqual(["Oscar Fenwick"]);
     expect(container.querySelector("figcaption")!.textContent).toBe("Oscar Fenwick child of Abraham Fenwick");
   });
+
+  it("draws no empty paper when the page gave no lines", () => {
+    const empty = { scan: "060", label: "60", text: "", marks: ["Oscar"], caption: null };
+    expect(render(<Quote quote={empty} />).container.innerHTML).toBe("");
+    const { container } = render(<Quote quote={{ ...empty, caption: { name: "Oscar Fenwick", line: "" } }} />);
+    expect(container.querySelector("blockquote")).toBeNull();
+    expect(container.querySelector("figcaption")!.textContent).toBe("Oscar Fenwick ");
+  });
 });

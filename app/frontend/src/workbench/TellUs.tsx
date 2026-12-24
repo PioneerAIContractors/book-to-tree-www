@@ -3,7 +3,9 @@
 import { useRef, useState } from "react";
 import { ApiError } from "@/ApiError";
 import { api } from "../api";
-import { CANCEL, CLOSE, SEND, SENT, SOMETHING_WRONG, TELL_US_PLAIN, TELL_US_TITLE, tellUsWith, YOUR_MESSAGE } from "../copy";
+import {
+  CANCEL, CLOSE, SEND, SENT, SOMETHING_WRONG, TELL_US_BUTTON, TELL_US_PLAIN, TELL_US_TITLE, tellUsWith, YOUR_MESSAGE,
+} from "../copy";
 import Dialog from "./Dialog";
 
 interface Props {
@@ -36,7 +38,7 @@ export default function TellUs({ uid, person, page, onClose }: Props) {
   };
 
   return (
-    <Dialog title={TELL_US_TITLE} onClose={onClose}>
+    <Dialog title={TELL_US_TITLE} from={TELL_US_BUTTON} onClose={onClose}>
       {sent ? (
         <>
           <p>{SENT}</p>
@@ -48,7 +50,7 @@ export default function TellUs({ uid, person, page, onClose }: Props) {
         <>
           <textarea className="cw-input cw-message" aria-label={YOUR_MESSAGE} rows={5} value={text}
             onChange={(e) => setText(e.target.value)} />
-          <p className="cw-hint">{person || page ? tellUsWith(person?.name ?? "", page?.label ?? "") : TELL_US_PLAIN}</p>
+          <p>{person || page ? tellUsWith(person?.name ?? "", page?.label ?? "") : TELL_US_PLAIN}</p>
           {problem && <p className="cw-problem" role="alert">{problem}</p>}
           <div className="cw-dialog-actions">
             <button type="button" className="cw-button" onClick={send}>{SEND}</button>

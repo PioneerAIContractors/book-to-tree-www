@@ -24,7 +24,9 @@ describe("WorkbenchLayout", () => {
     expect(tabs.map((t) => [t.textContent, t.getAttribute("href")])).toEqual([
       ["My tree", `/books/${UID}`], ["The book", `/books/${UID}/book`], ["Download", `/books/${UID}/download`]]);
     expect(screen.getByText("My tree")).toHaveAttribute("aria-current", "page");
-    expect(screen.getByText("book2tree")).toBeInTheDocument();
+    const mark = container.querySelector(".cw-wordmark")!;
+    expect(mark.textContent).toBe("book2tree");
+    expect(mark.querySelector("span")!.textContent).toBe("2");
     expect(screen.getByPlaceholderText("Find a person…")).toBeInTheDocument();
     expect(screen.getByText("Please open this on a computer. It needs a wider window.")).toBeInTheDocument();
     expectOwnerWords(container);

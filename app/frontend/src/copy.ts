@@ -4,6 +4,8 @@
 
 // ── the frame ──
 export const WORDMARK = "book2tree";
+/** The wordmark as the site sets it: "book", the "2" in terracotta, "tree". */
+export const WORDMARK_PARTS = ["book", "2", "tree"] as const;
 export const TAB_TREE = "My tree";
 export const TAB_BOOK = "The book";
 export const TAB_DOWNLOAD = "Download";
@@ -37,7 +39,8 @@ export const CARD_BOOK_TEXT = "Turn the pages, and see who we found on each one.
 export const CARD_DOWNLOAD = "Download your tree";
 export const CARD_DOWNLOAD_TEXT = "One file for your family tree program.";
 export const HOME_FOOT = "See a mistake? Open the person and fix it. You don't need to check everything.";
-export const CLOSER_LOOK = "Want a closer look? See how we put people together \u203a";
+export const CLOSER_LOOK_ASK = "Want a closer look?";
+export const CLOSER_LOOK = "See how we put people together \u203a";
 
 // ── The book ──
 export const PREV_PAGE = "\u2039 Previous page";
@@ -52,8 +55,7 @@ export const OPEN_PERSON = "Open \u203a";
 export const NO_ONE_ON_PAGE = "We found no one on this page.";
 
 // ── a person ──
-export const questionsBanner = (n: number, banner: string) =>
-  `${n} quick ${n === 1 ? "question" : "questions"} about this family \u00b7 ${banner}`;
+export const questionsCount = (n: number) => `${n} quick ${n === 1 ? "question" : "questions"} about this family`;
 export const ANSWER_THEM = "Answer them";
 export const FACT_LABEL: Record<string, string> = {
   born: "Born", christened: "Christened", married: "Married", died: "Died", buried: "Buried",
@@ -79,7 +81,8 @@ export const AND = "and";
 export const FIX_BUTTON = "Fix a spelling or date";
 export const SAME_BUTTON = "Same person as\u2026";
 export const NOT_PART_BUTTON = "Not part of the family";
-export const TELL_US_BUTTON = "Something else wrong? Tell us";
+export const SOMETHING_ELSE = "Something else wrong?";
+export const TELL_US_BUTTON = "Tell us";
 export const fromPage = (label: string) => `From page ${label} of the book`;
 export const SEE_WHOLE_PAGE = "See the whole page \u203a";
 export const leftOutLine = (first: string) => `${first} is left out of your tree.`;
@@ -191,6 +194,7 @@ export const TOGETHER_LIST_HEAD = "People we put together from more than one pla
 export const LOOK_UP_ANYONE = "Look up anyone in the book\u2026";
 export const placesCount = (n: string) => `${n} places`;
 export const SHOW_MORE_PEOPLE = "Show more people";
+export const MORE_PEOPLE_BELOW = "More people further down \u2193";
 export const PREV_PERSON = "\u2039 Previous";
 export const NEXT_PERSON = "Next person \u203a";
 export const NO_ONE_TOGETHER = "Everyone in your tree comes from one place in the book.";

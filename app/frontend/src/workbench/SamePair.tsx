@@ -37,7 +37,8 @@ export default function SamePair() {
   return (
     <div className="cw-walk">
       <div className="cw-walk-top">
-        <Link to={person}>{backTo(pair.people[0]?.first ?? "")}</Link>
+        <span />
+        <Link className="cw-button cw-button-quiet cw-sm" to={person}>{backTo(pair.people[0]?.first ?? "")}</Link>
       </div>
       <QuestionCard uid={uid} item={pair}
         onAnswered={() => {

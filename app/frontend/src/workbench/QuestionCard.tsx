@@ -61,18 +61,18 @@ export default function QuestionCard({ uid, item, onAnswered, onSkip }: Props) {
   return (
     <section className="cw-question">
       <h1>{item.question}</h1>
-      {item.why && <p className="cw-lead">{item.why}</p>}
+      {item.why && <p className="cw-why">{item.why}</p>}
       <div className={`cw-question-pages${item.quotes.length > 1 ? " cw-two" : ""}`}>
         {item.quotes.map((q, i) => (
           <div key={`${q.scan}-${i}`}>
-            <p className="cw-label">{pageHead(q.label)}</p>
+            <p className="cw-page-head">{pageHead(q.label)}</p>
             <Quote quote={q} />
           </div>
         ))}
       </div>
       <div className="cw-answers">
         {real.map((x, i) => (
-          <button key={x.key} type="button" className={`cw-button cw-big${i ? " cw-button-quiet" : ""}`}
+          <button key={x.key} type="button" className={`cw-button cw-big ${i ? "cw-button-quiet" : "cw-button-yes"}`}
             onClick={() => answer(x.key)}>
             {x.label}
           </button>

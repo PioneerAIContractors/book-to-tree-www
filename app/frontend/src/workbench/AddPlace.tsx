@@ -81,7 +81,7 @@ export default function AddPlace({ uid, person, onDone, onCancel }: Props) {
               <label className={`cw-place-result${picked?.entry === p.entry ? " cw-picked" : ""}`}>
                 <input type="radio" name="cw-add-place" checked={picked?.entry === p.entry}
                   onChange={() => setPicked(p)} />
-                <span className="cw-chip">{pageOf(p.label)}</span>
+                <span className="cw-pg">{pageOf(p.label)}</span>
                 <Quote quote={p.quote} />
                 {p.personPlaces > 1 && <span className="cw-place-now">{nowPartOf(p.personName)}</span>}
               </label>

@@ -2,7 +2,8 @@
    strip, and the line that says the tree is updating or could not be. Below 1024 px the screens give way to one
    sentence (the media query in workbench.css; the sentence is always in the page). */
 import { Link, Outlet, useLocation, useParams } from "react-router-dom";
-import { MY_CHANGES, NARROW, NOT_UPDATED, TAB_BOOK, TAB_DOWNLOAD, TAB_TREE, TEAM_STRIP, UPDATING, WORDMARK } from "../copy";
+import { MY_CHANGES, NARROW, NOT_UPDATED, TAB_BOOK, TAB_DOWNLOAD, TAB_TREE, TEAM_STRIP, UPDATING } from "../copy";
+import Wordmark from "../Wordmark";
 import { useCustomerSession } from "../session";
 import { WorkbenchContext } from "./context";
 import FindBox from "./FindBox";
@@ -29,7 +30,7 @@ export default function WorkbenchLayout() {
       <p className="cw-narrow">{NARROW}</p>
       <div className="cw-app">
         <header className="cw-bar">
-          <span className="cw-wordmark">{WORDMARK}</span>
+          <span className="cw-wordmark"><Wordmark /></span>
           <nav className="cw-tabs">
             {tabs.map((t) => (
               <Link key={t.key} to={t.to} className="cw-tab" aria-current={tab === t.key ? "page" : undefined}>

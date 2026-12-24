@@ -4,12 +4,12 @@ import { MOVE, ownEntryHere, pageOf, pronouns } from "../copy";
 import type { Place } from "../types";
 import Quote from "./Quote";
 
-export default function PlaceCard({ place, onMove }: { place: Place; onMove(): void }) {
+export default function PlaceCard({ place, moving, onMove }: { place: Place; moving?: boolean; onMove(): void }) {
   return (
-    <article className="cw-place">
+    <article className={`cw-place${moving ? " cw-moving" : ""}`}>
       <div className="cw-place-head">
-        <span className="cw-chip">{pageOf(place.label)}</span>
-        <button type="button" className="cw-button cw-button-quiet" onClick={onMove}>{MOVE}</button>
+        <span className="cw-pg">{pageOf(place.label)}</span>
+        <button type="button" className={`cw-button cw-sm${moving ? "" : " cw-button-quiet"}`} onClick={onMove}>{MOVE}</button>
       </div>
       <Quote quote={place.quote} />
       {place.caption && <p className="cw-place-caption">{place.caption}</p>}

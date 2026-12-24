@@ -78,54 +78,53 @@ export default function TheBook() {
 
   return (
     <div className="cw-book">
-      <div className="cw-book-top">
-        <button type="button" className="cw-button cw-button-quiet" disabled={!view.prev} onClick={() => go(view.prev)}>
-          {PREV_PAGE}
-        </button>
-        <label htmlFor="cw-page-box" className="cw-book-page-label">{PAGE}</label>
-        <input id="cw-page-box" type="text" inputMode="numeric" className="cw-page-box" value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") jump();
-          }} />
-        <button type="button" className="cw-button cw-button-quiet" disabled={!view.next} onClick={() => go(view.next)}>
-          {NEXT_PAGE}
-        </button>
-        {miss && <p className="cw-problem" role="alert">{noSuchPage(miss)}</p>}
-      </div>
+      <section className="cw-book-left">
+        <div className="cw-book-top">
+          <button type="button" className="cw-button cw-button-quiet cw-sm" disabled={!view.prev} onClick={() => go(view.prev)}>
+            {PREV_PAGE}
+          </button>
+          <span className="cw-book-page">
+            <label htmlFor="cw-page-box" className="cw-book-page-label">{PAGE}</label>
+            <input id="cw-page-box" type="text" inputMode="numeric" className="cw-page-box" value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") jump();
+              }} />
+          </span>
+          <button type="button" className="cw-button cw-button-quiet cw-sm" disabled={!view.next} onClick={() => go(view.next)}>
+            {NEXT_PAGE}
+          </button>
+          {miss && <p className="cw-problem" role="alert">{noSuchPage(miss)}</p>}
+        </div>
+        <div className="cw-printed">
+          {view.lines ? view.lines.map((line, i) => <p key={i}>{line}</p>) : <p className="cw-none">{UNREAD_PAGE}</p>}
+        </div>
+        <a href={api.imageUrl(uid, view.scan, "full")} target="_blank" rel="noopener">{SEE_PICTURE}</a>
+      </section>
 
-      <div className="cw-book-body">
-        <section className="cw-book-left">
-          <div className="cw-printed">
-            {view.lines ? view.lines.map((line, i) => <p key={i}>{line}</p>) : <p className="cw-none">{UNREAD_PAGE}</p>}
-          </div>
-          <a href={api.imageUrl(uid, view.scan, "full")} target="_blank" rel="noopener">{SEE_PICTURE}</a>
-        </section>
-
-        <section className="cw-book-right">
-          <h2>{PEOPLE_ON_PAGE}</h2>
-          <p className="cw-hint">{CLICK_A_NAME}</p>
-          {view.rows.length ? (
-            <ul className="cw-on-page">
-              {view.rows.map((r) => (
-                <li key={r.id}>
-                  <span className="cw-person-text">
-                    <button type="button" className="cw-link-button cw-person-name" onClick={() => openPerson(r.id)}>
-                      {r.name}
-                    </button>
-                    <span className="cw-person-line">{r.line}</span>
-                  </span>
-                  <button type="button" className="cw-button cw-button-quiet" onClick={() => openPerson(r.id)}>
-                    {OPEN_PERSON}
+      <section className="cw-book-right">
+        <h2>{PEOPLE_ON_PAGE}</h2>
+        <p className="cw-mute">{CLICK_A_NAME}</p>
+        {view.rows.length ? (
+          <ul className="cw-on-page">
+            {view.rows.map((r) => (
+              <li key={r.id}>
+                <span className="cw-person-text">
+                  <button type="button" className="cw-link-button cw-person-name" onClick={() => openPerson(r.id)}>
+                    {r.name}
                   </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="cw-none">{NO_ONE_ON_PAGE}</p>
-          )}
-        </section>
-      </div>
+                  {r.line && <span className="cw-person-line">{r.line}</span>}
+                </span>
+                <button type="button" className="cw-link-button cw-open" onClick={() => openPerson(r.id)}>
+                  {OPEN_PERSON}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="cw-none">{NO_ONE_ON_PAGE}</p>
+        )}
+      </section>
     </div>
   );
 }

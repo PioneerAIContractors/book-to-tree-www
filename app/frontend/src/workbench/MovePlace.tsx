@@ -112,18 +112,18 @@ export default function MovePlace({ uid, person, place, others, onDone, onCancel
               <Quote quote={shown} />
             </>
           )}
+          <div className="cw-dialog-actions">
+            <button type="button" className="cw-button cw-button-yes" disabled={!picked} onClick={move}>{MOVE_HERE}</button>
+            <button type="button" className="cw-button cw-button-quiet" onClick={onCancel}>{CANCEL}</button>
+          </div>
+          {picked && (
+            <p className="cw-effect">
+              {(picked.id ? becomesPartOf(person.first, picked.name) : becomesOwn(person.first)) + tail}
+            </p>
+          )}
+          {problem && <p className="cw-problem" role="alert">{problem}</p>}
         </div>
       </div>
-      <div className="cw-dialog-actions">
-        <button type="button" className="cw-button" disabled={!picked} onClick={move}>{MOVE_HERE}</button>
-        <button type="button" className="cw-button cw-button-quiet" onClick={onCancel}>{CANCEL}</button>
-      </div>
-      {picked && (
-        <p className="cw-effect">
-          {(picked.id ? becomesPartOf(person.first, picked.name) : becomesOwn(person.first)) + tail}
-        </p>
-      )}
-      {problem && <p className="cw-problem" role="alert">{problem}</p>}
     </section>
   );
 }

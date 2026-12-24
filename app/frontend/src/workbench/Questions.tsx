@@ -49,8 +49,8 @@ export default function Questions() {
   return (
     <div className="cw-walk">
       <div className="cw-walk-top">
-        <Link to={person}>{backTo(walk.first)}</Link>
         <span>{questionTop(at, walk.items.length, walk.about)}</span>
+        <Link className="cw-button cw-button-quiet cw-sm" to={person}>{backTo(walk.first)}</Link>
       </div>
       <QuestionCard key={walk.items[at - 1].key} uid={uid} item={walk.items[at - 1]}
         onAnswered={() => {

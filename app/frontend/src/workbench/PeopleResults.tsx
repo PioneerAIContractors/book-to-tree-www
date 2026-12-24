@@ -1,5 +1,5 @@
 /* A list of people: rows with one name sit together, under "{n} people called {name}" when there are two or
-   more. Each row shows the name, its line, and the page it is first on. */
+   more. Each row shows the name, who they are when we know more than the page, and the page they are first on. */
 import { pageOf, peopleCalled } from "../copy";
 import type { PersonRow } from "../types";
 
@@ -35,9 +35,9 @@ export default function PeopleResults({ rows, onPick, exclude, picked }: Props) 
                   aria-pressed={picked === undefined ? undefined : picked === r.id} onClick={() => onPick(r.id)}>
                   <span className="cw-person-text">
                     <span className="cw-person-name">{r.name}</span>
-                    <span className="cw-person-line">{r.line}</span>
+                    {r.line && <span className="cw-person-line">{r.line}</span>}
                   </span>
-                  <span className="cw-person-page">{pageOf(r.page)}</span>
+                  {r.page && <span className="cw-pg">{pageOf(r.page)}</span>}
                 </button>
               </li>
             ))}
