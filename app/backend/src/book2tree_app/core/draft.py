@@ -114,6 +114,12 @@ def _role_audit(dir_name: str) -> list[dict]:
     return storage.read_rows(path)[1] if storage.exists(path) else []
 
 
+def _extracted(dir_name: str) -> list[dict]:
+    """The rows as extraction read them, before the merge, in its order; ``[]`` when there are none."""
+    path = _ext(dir_name) / config.EXTRACTED_CSV_NAME
+    return storage.read_rows(path)[1] if storage.exists(path) else []
+
+
 def make_draft(dir_name: str, *, reasons: dict[str, str] | None = None) -> list[Item]:
     """The owner's questions, ordered strongest first (D17), written with the draft, the current rows and the
     tree's counts. Through the storage facade only. ``reasons``, when given, is filled with each pair's own
@@ -124,16 +130,20 @@ def make_draft(dir_name: str, *, reasons: dict[str, str] | None = None) -> list[
     if built is None:
         raise NotReady(f"{dir_name}: no stored tree")
     texts = page_texts(dir_name, rows)
+    remap = overlay.effective_remap(ext)
 
-    pairs = list(book_numbers.printed_twice(rows))
+    # The book's numbers are read in the book's order: an entry joined to its line in a list of children is
+    # read where the entry is printed, not where the merge left it.
+    printed = book_numbers.as_printed(rows, _extracted(dir_name), remap)
+    pairs = list(book_numbers.printed_twice(printed))
     taken = {pid for p in pairs for pid in (p.a, p.b)}
-    under = book_numbers.numbered_under(rows, taken=taken)
+    under = book_numbers.numbered_under(printed, taken=taken)
     pairs += under
     taken |= {pid for p in under for pid in (p.a, p.b)}
-    pairs += book_numbers.over_the_page(rows, texts, taken=taken)
+    pairs += book_numbers.over_the_page(printed, texts, taken=taken)
     pairs += to_check.same_name_nearby(built.individuals, shape.piece_of(built.individuals, built.families),
                                        taken={frozenset({p.a, p.b}) for p in pairs})
-    kept = only_mentioned.kept_by_role_filter(_role_audit(dir_name), overlay.effective_remap(ext))
+    kept = only_mentioned.kept_by_role_filter(_role_audit(dir_name), remap)
     mentions = only_mentioned.mentions(rows, texts, kept=kept)
 
     found = to_check.build_items(pairs=pairs, mentions=mentions, individuals=built.individuals,

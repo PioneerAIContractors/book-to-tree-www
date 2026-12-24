@@ -56,6 +56,36 @@ def book_order(rows: Sequence[Mapping[str, str]]) -> list[Mapping[str, str]]:
     return [r for _, r in sorted(enumerate(rows), key=lambda ir: (ir[1].get("image", ""), ir[0]))]
 
 
+def as_printed(rows: Sequence[Mapping[str, str]], extracted: Sequence[Mapping[str, str]],
+               remap: Mapping[str, str]) -> list[dict[str, str]]:
+    """``rows`` (the people after the merge) in the order the book prints them, for the readings here.
+
+    The merge joins a child's line in a list of children to the child's numbered entry, and the
+    person it makes keeps the list line's id and page: read in that order, the entry seems printed
+    in its parents' list. Each row is put back in the place of its own line in ``extracted`` (the
+    rows extraction read, in its order), and an entry joined to a line that is not one in the place
+    of its entry, with that page as its ``image``. ``remap`` takes an extracted row's id to its
+    person's (``overlay.effective_remap``; a row it lacks is its own person). A row extraction never
+    read stays on its page, after the rest. Copies: ``rows`` is not changed."""
+    if not extracted:
+        return [dict(r) for r in rows]
+    own: dict[str, tuple[str, int]] = {}
+    entry_line: dict[str, tuple[str, int]] = {}
+    for i, r in enumerate(extracted):
+        own.setdefault(r["id"], (r.get("image", ""), i))
+        if entry_gen(r) is not None:
+            entry_line.setdefault(remap.get(r["id"], r["id"]), (r.get("image", ""), i))
+
+    def place(k: int, r: Mapping[str, str]) -> tuple[str, int]:
+        line = own.get(r["id"])
+        if entry_gen(r) is not None and (line is None or entry_gen(extracted[line[1]]) is None):
+            line = entry_line.get(r["id"], line)
+        return line if line is not None else (r.get("image", ""), len(extracted) + k)
+
+    placed = sorted(((place(k, r), k, r) for k, r in enumerate(rows)), key=lambda t: (t[0], t[1]))
+    return [{**r, "image": image} for (image, _), _, r in placed]
+
+
 def entry_gen(row: Mapping[str, str]) -> int | None:
     """The printed generation number of an entry, or None for a row that is not one.
 

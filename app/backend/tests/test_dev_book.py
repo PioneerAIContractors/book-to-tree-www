@@ -73,9 +73,16 @@ def test_a_made_book_opens_under_its_title_with_the_owners_questions(app_store, 
 
     items = to_check.read(dev_book.DIR)
     kinds = {i.kind for i in items}
-    assert {"printed_twice", "only_mentioned"} <= kinds
+    assert {"printed_twice", "over_the_page", "only_mentioned"} <= kinds
     assert {i.suggestion["office"] for i in items if i.kind == "only_mentioned"} == {"generals", "judges"}
     with open(ext / config.EXTRACTED_CSV_NAME, encoding="utf-8") as f:
         names = {r["id"]: r["name"] for r in csv.DictReader(f)}
     pairs = [[names[p] for p in i.people] for i in items if i.kind == "printed_twice"]
     assert any("\u201c" in b and a in b for a, b in pairs)    # the son listed by the name he went by
+    # Every child the late branch lists by first name is asked about, though the merge joined their brothers
+    # and sisters to their entries: the book's numbers are read where the entries are printed.
+    with open(ext / config.EXTRACTED_CSV_NAME, encoding="utf-8") as f:
+        first_names = {r["id"] for r in csv.DictReader(f)
+                       if r["child_number"] and " " not in r["name"] and not r["birth_date"]}
+    asked = {p for i in items for p in i.people}
+    assert len(first_names) >= 5 and first_names <= asked

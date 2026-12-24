@@ -5,6 +5,7 @@ from __future__ import annotations
 from book2tree_app.checks.book_numbers import (
     WINDOW_SCANS,
     Pair,
+    as_printed,
     book_order,
     entry_gen,
     names_match,
@@ -193,3 +194,87 @@ def test_names_match_reads_first_middle_and_nickname():
 def test_book_order_is_image_then_position():
     rows = [row("B", "0002", "B"), row("A", "0001", "A"), row("C", "0002", "C")]
     assert [r["id"] for r in book_order(rows)] == ["A", "B", "C"]
+
+
+# ── after the merge ─────────────────────────────────────────────────────────────────────────────
+# The merge joins a child's line in a list of children to the child's own numbered entry, and the
+# joined person keeps the list line's id and page. `as_printed` puts the entry back where it is
+# printed, so the readings above see the book's order, not the merge's.
+
+def joined_book():
+    """Henry Amos and Nell are listed under Ruth (0101) and joined to their entries (0102, 0104);
+    Henry Amos's list names Silas, whose entry (0103) was not joined."""
+    extracted = [
+        row("RUTH", "0101", "Ruth Calloway", gen="5", sex="F"),
+        row("HAF-L", "0101", "Henry Amos", mother="RUTH"),
+        row("NELL-L", "0101", "Nell", mother="RUTH"),
+        row("HAF-E", "0102", "Henry Amos Fenwick", gen="6", spouse="ADA", sex="M"),
+        row("ADA", "0102", "Ada Moss", spouse="HAF-E", sex="F"),
+        row("SILAS-L", "0102", "Silas", father="HAF-E", mother="ADA"),
+        row("SILAS-E", "0103", "Silas Fenwick", gen="7"),
+        row("NELL-E", "0104", "Nell Fenwick", gen="6"),
+    ]
+    remap = {"HAF-E": "HAF-L", "NELL-E": "NELL-L"}
+    merged = [
+        row("RUTH", "0101", "Ruth Calloway", gen="5", sex="F"),
+        row("HAF-L", "0101", "Henry Amos Fenwick", gen="6", mother="RUTH", spouse="ADA", sex="M"),
+        row("NELL-L", "0101", "Nell Fenwick", gen="6", mother="RUTH"),
+        row("ADA", "0102", "Ada Moss", spouse="HAF-L", sex="F"),
+        row("SILAS-L", "0102", "Silas", father="HAF-L", mother="ADA"),
+        row("SILAS-E", "0103", "Silas Fenwick", gen="7"),
+    ]
+    return merged, extracted, remap
+
+
+def test_as_printed_puts_a_joined_entry_where_its_entry_is_printed():
+    merged, extracted, remap = joined_book()
+    printed = as_printed(merged, extracted, remap)
+    assert [(r["id"], r["image"]) for r in printed] == [
+        ("RUTH", "0101"), ("HAF-L", "0102"), ("ADA", "0102"), ("SILAS-L", "0102"), ("SILAS-E", "0103"),
+        ("NELL-L", "0104")]
+    assert printed[1]["name"] == "Henry Amos Fenwick" and printed[1]["mother_id"] == "RUTH"
+    assert merged[1]["image"] == "0101"     # the rows handed in are not changed
+
+
+def test_as_printed_keeps_rows_extraction_never_read_after_the_rest_of_their_page():
+    merged, extracted, remap = joined_book()
+    added = merged + [row("NEW", "0102", "Asa Fenwick")]
+    assert [r["id"] for r in as_printed(added, extracted, remap) if r["image"] == "0102"] == [
+        "HAF-L", "ADA", "SILAS-L", "NEW"]
+    assert as_printed(merged, [], {}) == merged       # a book with no extraction rows is left as it is
+
+
+def test_printed_twice_reads_past_a_brother_joined_to_his_entry():
+    merged, extracted, remap = joined_book()
+    assert printed_twice(merged) == []      # Nell, joined, stood right after Henry Amos in the merge's order
+    [pair] = printed_twice(as_printed(merged, extracted, remap))
+    assert (pair.a, pair.b, pair.pages) == ("SILAS-L", "SILAS-E", ("0102", "0103"))
+    assert pair.why.startswith("In the list of children of Henry Amos Fenwick, page 0102;")
+
+
+def test_numbered_under_finds_the_parent_where_its_entry_is_printed():
+    merged, extracted, remap = joined_book()
+    assert numbered_under(merged, taken=set()) == []
+    [pair] = numbered_under(as_printed(merged, extracted, remap), taken=set())
+    assert (pair.a, pair.b, pair.under) == ("SILAS-L", "SILAS-E", "HAF-L")
+
+
+def test_over_the_page_finds_a_cut_entry_joined_to_its_list_line():
+    extracted = [
+        row("ABEL", "0201", "Abel Reed", gen="2", sex="M"),
+        row("DAN-L", "0201", "Daniel", father="ABEL"),
+        row("OTIS", "0205", "Otis Reed", gen="3", sex="M"),
+        row("DAN-E", "0205", "Daniel Reed", gen="3", sex="M"),
+        row("AGAIN", "0206", "Daniel"),
+    ]
+    merged = [
+        row("ABEL", "0201", "Abel Reed", gen="2", sex="M"),
+        row("DAN-L", "0201", "Daniel Reed", gen="3", father="ABEL", sex="M"),
+        row("OTIS", "0205", "Otis Reed", gen="3", sex="M"),
+        row("AGAIN", "0206", "Daniel"),
+    ]
+    texts = {"0201": "2. Abel Reed.\nChildren: Daniel.", "0205": "3. Otis Reed, b 1801.\n\n3. Daniel Reed, b 1803, m",
+             "0206": "REED 206\nMary Pell in 1830. In 1840 Daniel removed to Iowa."}
+    assert over_the_page(merged, texts, taken=set()) == []
+    [pair] = over_the_page(as_printed(merged, extracted, {"DAN-E": "DAN-L"}), texts, taken=set())
+    assert (pair.kind, pair.a, pair.b, pair.pages) == ("over_the_page", "DAN-L", "AGAIN", ("0205", "0206"))
