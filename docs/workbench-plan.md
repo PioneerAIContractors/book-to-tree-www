@@ -94,7 +94,7 @@ so the move changed none of them.
 
 **For the project lead to confirm (the spec's flag):** our review is a change from the first brief, which skipped
 it for site books. It adds a reviewer's and a lead's time to every site book, and the time a book waits for review.
-The price and the time to a finished tree need confirming.
+The price ($120 per 1,000 pages, rounded up to the whole dollar) and the time to a finished tree need confirming.
 Nothing this plan builds depends on the answer.
 
 
