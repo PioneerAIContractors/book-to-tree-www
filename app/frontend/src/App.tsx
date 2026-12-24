@@ -9,6 +9,7 @@ import WorkbenchLayout from "./workbench/WorkbenchLayout";
    inside a component would suspend a transition that never ends. App.routes.test.ts holds the line. */
 const Open = lazy(() => import("./screens/Open"));
 const Home = lazy(() => import("./workbench/Home"));
+const TheBook = lazy(() => import("./workbench/TheBook"));
 
 function BookGate() {
   const { state } = useCustomerSession();
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/open" element={<Open />} />
         <Route path="/books/:uid" element={<BookGate />}>
           <Route index element={<Home />} />
+          <Route path="book/:scan?" element={<TheBook />} />
           <Route path="*" element={null} />
         </Route>
         <Route path="*" element={<FrontDoor />} />

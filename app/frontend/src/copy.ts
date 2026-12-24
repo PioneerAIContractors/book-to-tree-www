@@ -39,6 +39,18 @@ export const CARD_DOWNLOAD_TEXT = "One file for your family tree program.";
 export const HOME_FOOT = "See a mistake? Open the person and fix it. You don't need to check everything.";
 export const CLOSER_LOOK = "Want a closer look? See how we put people together \u203a";
 
+// ── The book ──
+export const PREV_PAGE = "\u2039 Previous page";
+export const NEXT_PAGE = "Next page \u203a";
+export const PAGE = "Page";
+export const noSuchPage = (x: string) => `There is no page ${x} in this book.`;
+export const UNREAD_PAGE = "We could not read this page.";
+export const SEE_PICTURE = "See the picture of this page";
+export const PEOPLE_ON_PAGE = "People on this page";
+export const CLICK_A_NAME = "Click a name to open the person.";
+export const OPEN_PERSON = "Open \u203a";
+export const NO_ONE_ON_PAGE = "We found no one on this page.";
+
 // ── Undo ──
 export const UNDO = "\u21b6 Undo";
 export const undoThis = (label: string) => `Undo: ${label}`;
