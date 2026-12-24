@@ -101,8 +101,9 @@ def _scans(rows: Sequence[Mapping[str, str]]) -> list[str]:
 def page_texts(dir_name: str, rows: Sequence[Mapping[str, str]]) -> dict[str, str]:
     """``{scan: its printed lines}`` for every scan a row cites whose readable text exists."""
     out = {}
+    pages = current.readable_pages(dir_name)
     for scan in _scans(rows):
-        lines = current.page_lines(dir_name, scan)
+        lines = current.page_lines(dir_name, scan, pages)
         if lines is not None:
             out[scan] = "\n".join(lines)
     return out

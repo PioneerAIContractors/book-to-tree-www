@@ -4,6 +4,7 @@ entries read the merge's way."""
 from __future__ import annotations
 
 import pytest
+from book_to_tree import config, storage
 
 from book2tree_app import workbench_views as wv
 from tests.wb_fixture import C1, C2, ES, GL, GS, HO, HY, J141, J244, UN, make_workbench_book
@@ -29,14 +30,15 @@ def test_relation_line_falls_back_to_the_spouse_then_the_children(view):
 def test_who_line_joins_spouse_and_children(view):
     assert wv.who_line(view, GS) == "husband of Ida Marsh, father of Lena and 1 more"
     assert wv.who_line(view, GL) == "son of Henry Amos Fenwick and Ada Moss"
-    assert wv.who_line(view, HY) == "page 50"
+    assert wv.who_line(view, HY) == ""  # nothing known: the quote it captions already names its page
 
 
 def test_person_row_reads_as_the_spec(view):
     row = wv.person_row(view, GS)
     assert row == {"id": GS, "name": "Oscar Fenwick", "line": "died about 1920 · husband of Ida Marsh",
                    "page": "50", "group": "oscar fenwick"}
-    assert wv.person_row(view, C2)["line"] == "page 61"
+    # Nothing known but the page: no line, for the row shows its page beside the name already.
+    assert wv.person_row(view, C2)["line"] == "" and wv.person_row(view, C2)["page"] == "61"
 
 
 def test_a_quote_is_the_paragraph_holding_the_mark(view):
@@ -50,6 +52,45 @@ def test_a_long_paragraph_is_cut_around_the_mark(view):
     q = wv.quote_of_text("050", "50", [text], ["Lena"], None)
     assert len(q["text"]) <= 302 and q["text"].startswith("…") and q["text"].endswith("…")
     assert "Lena" in q["text"]
+
+
+def test_a_scan_named_for_its_image_quotes_its_page(view):
+    # Real books' rows say "050.jpg"; the page's text is "050.txt".
+    assert wv.quote(view, "050.jpg", ["Barlow"])["text"] == "Pallbearers at his funeral were Barlow and Crane."
+
+
+def test_a_page_in_two_parts_is_one_page(view):
+    storage.write_text(config.ocr_readable_dir(DIR) / f"050_2{config.OCR_READABLE_SUFFIX}", "Lena married Tom Reed.\n")
+    again = wv.build_view(DIR)
+    assert again.scans.count("050") == 1 and "050_2" not in again.scans
+    assert wv.quote(again, "050", ["Tom"])["text"] == "Lena married Tom Reed."
+
+
+def test_a_mention_is_marked_as_printed_when_the_page_has_it_whole():
+    page = ["Pallbearers were Capt. Amos Reed and General Silas Dunn of the county."]
+    assert wv.mention_marks(page, ["General Silas Dunn", "Amos Reed"]) == ["General Silas Dunn", "Amos Reed"]
+    # "President Crane" is printed "Presidents Crane, Abbott and Barlow": its last word is what the page has.
+    page = ["During the terms of Presidents Crane, Abbott and Barlow the farm grew."]
+    assert wv.mention_marks(page, ["President Crane", "Barlow", ""]) == ["Crane", "Barlow"]
+    assert wv.mention_marks(None, ["President Crane"]) == ["Crane"]
+
+
+def test_a_fixed_name_still_quotes_the_name_the_page_prints(view):
+    # The owner fixed "Oscar" to "Oskar": the page still prints "Oscar Fenwick", so the quote marks that.
+    view.given[GS], view.names[GS] = "Oskar", "Oskar Fenwick"
+    q = wv.person_json(view, GS, [])["quote"]
+    assert q["marks"] == ["Oscar Fenwick"] and q["text"].startswith("3. Oscar Fenwick died about 1920")
+    # A page with no entry of theirs marks the name as it is now.
+    assert wv.quote_mark(view, GS, "060") == "Oskar"
+
+
+def test_a_place_marks_its_name_as_printed(view):
+    # "General Silas Dunn" is printed whole, so a card marks it whole, not the title it starts with.
+    assert wv.record_mark(["Pallbearers were General Silas Dunn and Crane."],
+                          {"name": "General Silas Dunn"}) == "General Silas Dunn"
+    # A child the page lists by first name only ("Children: Ada, Tom") is marked by that name.
+    assert wv.record_mark(["Children: Ada, Tom."], {"name": "Tom Reed"}) == "Tom"
+    assert wv.place_json(view, GS)["quote"]["marks"] == ["Oscar Fenwick"]
 
 
 def test_a_page_we_could_not_read_quotes_nothing(view):

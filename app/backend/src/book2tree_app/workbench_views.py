@@ -16,6 +16,7 @@ import threading
 import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from book_to_tree import config, storage
 from book_to_tree.dedup.pipeline import merge_records
@@ -59,12 +60,13 @@ class View:
     entries: dict[str, list[str]]
     items: list[Item]
     scans: list[str]
+    readable: dict[int, list[Path]] = field(default_factory=dict)
     _texts: dict[str, list[str] | None] = field(default_factory=dict)
 
     def paragraphs(self, scan: str) -> list[str] | None:
         if scan not in self._texts:
-            path = config.ocr_readable_dir(self.dir) / f"{scan}{config.OCR_READABLE_SUFFIX}"
-            self._texts[scan] = readable_paragraphs(storage.read_text(path)) if storage.exists(path) else None
+            text = current.page_text(self.dir, scan, self.readable)
+            self._texts[scan] = None if text is None else readable_paragraphs(text)
         return self._texts[scan]
 
 
@@ -97,9 +99,11 @@ def build_view(dir_name: str) -> View:
     _header, raw = storage.read_rows(ext / config.EXTRACTED_CSV_NAME)
     records = records_of(raw)
     remap = overlay.effective_remap(ext)
-    readable = {p.stem for p in storage.list_keys(config.ocr_readable_dir(dir_name),
-                                                   suffix=config.OCR_READABLE_SUFFIX)}
-    scans = sorted({r.get("image", "") for r in records if r.get("image")} | readable, key=_scan_key)
+    # One scan per page: the rows' images, then any page read that no row is on, by its first text file.
+    readable = current.readable_pages(dir_name)
+    images = {r.get("image", "") for r in records if r.get("image")}
+    numbered = {page_number(s) for s in images}
+    scans = sorted(images | {paths[0].stem for n, paths in readable.items() if n not in numbered}, key=_scan_key)
     return View(
         dir=dir_name, people=people, families=built.families, kin=shape.kin(people, built.families),
         names={pid: p.name for pid, p in people.items()}, given={pid: p.given for pid, p in people.items()},
@@ -107,7 +111,8 @@ def build_view(dir_name: str) -> View:
         row_order=[r["id"] for r in rows if r.get("id") in people] + sorted(set(people) - {r.get("id") for r in rows}),
         records=records, record_by_id={r["id"]: r for r in records if r.get("id")},
         person_of_record={r["id"]: remap.get(r["id"], r["id"]) for r in records if r.get("id")},
-        entries=entries_by_person(records, remap), items=to_check.read(dir_name) or [], scans=scans)
+        entries=entries_by_person(records, remap), items=to_check.read(dir_name) or [], scans=scans,
+        readable=readable)
 
 
 class ViewCache:
@@ -195,18 +200,19 @@ def relation_line(view: View, pid: str) -> str:
 
 
 def who_line(view: View, pid: str) -> str:
-    """The parents when known; else the husband or wife and the children; else the page."""
+    """The parents when known; else the husband or wife and the children; else ``""``: the quote this line
+    captions sits under its page's number already."""
     if line := _parents_clause(view, pid):
         return line
-    parts = [c for c in (_spouse_clause(view, pid), _children_clause(view, pid)) if c]
-    return ", ".join(parts) or f"page {page_label(first_page(view, pid))}"
+    return ", ".join(c for c in (_spouse_clause(view, pid), _children_clause(view, pid)) if c)
 
 
 def person_row(view: View, pid: str) -> dict:
+    """A row of a list of people: the name, who they are (``""`` when nothing is known but the page, which the
+    row shows beside the name) and the page they are first on."""
     parts = [x for x in (life(view, pid), relation_line(view, pid)) if x]
-    label = page_label(first_page(view, pid))
-    return {"id": pid, "name": view.names.get(pid, ""), "line": " · ".join(parts) or f"page {label}",
-            "page": label, "group": fold(view.names.get(pid, ""))}
+    return {"id": pid, "name": view.names.get(pid, ""), "line": " · ".join(parts),
+            "page": page_label(first_page(view, pid)), "group": fold(view.names.get(pid, ""))}
 
 
 def relative(view: View, rid: str, pid: str) -> dict:
@@ -243,12 +249,46 @@ def quote_of_text(scan: str, label: str, paragraphs: Sequence[str] | None, marks
     return {"scan": scan, "label": label, "text": text, "marks": list(marks), "caption": caption}
 
 
+def mention_marks(paragraphs: Sequence[str] | None, names: Sequence[str]) -> list[str]:
+    """What to mark for each person a page only mentions: the name as printed when the page has it whole
+    ("General Silas Dunn"), else its last word ("Crane" of "President Crane", printed "Presidents Crane, Abbott
+    and Barlow")."""
+    marks = []
+    for name in names:
+        words_ = name.split()
+        if not words_:
+            continue
+        whole = " ".join(words_)
+        marks.append(whole if any(_find(p, whole) for p in paragraphs or ()) else words_[-1])
+    return marks
+
+
 def quote(view: View, scan: str, marks: Sequence[str], caption: dict | None = None) -> dict:
     return quote_of_text(scan, page_label(scan), view.paragraphs(scan), marks, caption)
 
 
+def quote_mark(view: View, pid: str, scan: str) -> str:
+    """What a person's quote from ``scan`` marks, as the spec's quotes do: their entry on that page as printed
+    (:func:`record_mark`), so a name the owner has fixed still finds its line; else their first name now."""
+    now = first_word(view, pid)
+    paragraphs = view.paragraphs(scan) or ()
+    printed = [record_mark(paragraphs, r) for rid in view.entries.get(pid, ())
+               if (r := view.record_by_id.get(rid, {})).get("image") == scan]
+    return next((w for w in (*printed, now) if w and any(_find(p, w) for p in paragraphs)), now)
+
+
+def record_mark(paragraphs: Sequence[str] | None, r: Mapping[str, str]) -> str:
+    """What a quote of one entry marks: its name as printed when the page has it whole ("General Silas Dunn"),
+    else its first word (a child the page lists by first name only, "Children: Ada, Tom")."""
+    whole = " ".join((r.get("name") or "").split())
+    if whole and any(_find(p, whole) for p in paragraphs or ()):
+        return whole
+    return _record_given(r)
+
+
 def _person_quote(view: View, pid: str, scan: str) -> dict:
-    return quote(view, scan, [first_word(view, pid)], {"name": view.names.get(pid, ""), "line": who_line(view, pid)})
+    return quote(view, scan, [quote_mark(view, pid, scan)], {"name": view.names.get(pid, ""),
+                                                             "line": who_line(view, pid)})
 
 
 # ── questions ───────────────────────────────────────────────────────────────────────────────
@@ -263,7 +303,7 @@ def item_state(view: View, item: Item, answered: Mapping[str, str], left: set[st
 def item_json(view: View, item: Item, *, state: str = "open") -> dict:
     labels = {s: page_label(s) for s in item.pages}
     if item.kind == "only_mentioned":
-        marks = [w[-1] for pid in item.people if (w := view.names.get(pid, "").split())]
+        marks = mention_marks(view.paragraphs(item.pages[0]), [view.names.get(pid, "") for pid in item.people])
         quotes = [quote(view, item.pages[0], marks)]
     else:
         quotes = [_person_quote(view, pid, scan) for pid, scan in zip(item.people, item.pages, strict=False)]
@@ -339,7 +379,7 @@ def person_json(view: View, pid: str, changes: Sequence[history.Change]) -> dict
         "spouses": [relative(view, x, pid) for x in k.spouses],
         "children": [relative(view, x, pid) for x in k.children],
         "entries": len(view.entries.get(pid, [])), "leftOut": left_out_seq(changes, pid),
-        "quote": quote(view, scan, [first_word(view, pid)]) if scan else None,
+        "quote": quote(view, scan, [quote_mark(view, pid, scan)]) if scan else None,
         "questions": questions_for(view, pid, changes),
     }
 
@@ -416,7 +456,7 @@ def place_json(view: View, rid: str) -> dict:
     scan = r.get("image", "")
     return {"entry": rid, "person": pid, "personName": view.names.get(pid) or r.get("name", ""),
             "personPlaces": len(view.entries.get(pid, [])), "scan": scan, "label": page_label(scan),
-            "quote": quote(view, scan, [_record_given(r)]), "caption": caption(view, r),
+            "quote": quote(view, scan, [record_mark(view.paragraphs(scan), r)]), "caption": caption(view, r),
             "ownEntry": own_entry(view, r)}
 
 

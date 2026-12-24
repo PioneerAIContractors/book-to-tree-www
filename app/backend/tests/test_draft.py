@@ -10,7 +10,14 @@ from book_to_tree.export import gedcom
 from book_to_tree.review import overlay, tree_build, upload_gate
 
 from book2tree_app.core import current, to_check
-from book2tree_app.core.draft import NotReady, book_prefixes, check_source, make_draft, review_refusals
+from book2tree_app.core.draft import (
+    NotReady,
+    book_prefixes,
+    check_source,
+    make_draft,
+    page_texts,
+    review_refusals,
+)
 from tests.books import make_merged_book
 
 from .test_compile import AUDIT, C1, C2, RECORDS, merged_rows
@@ -161,3 +168,9 @@ def test_make_draft_keeps_out_whom_the_role_filter_kept(tmp_merged_book, monkeyp
     monkeypatch.setattr(only_mentioned, "mentions", spy)
     make_draft(DIR)
     assert seen["kept"] == {C1}
+
+
+def test_page_texts_finds_a_scan_named_for_its_image():
+    # The questions read the pages (over the page, only mentioned): a row's "0047.jpg" must reach "0047.txt".
+    storage.write_text(config.ocr_readable_dir("pt") / f"0047{config.OCR_READABLE_SUFFIX}", "5. Ruth Calloway.\n")
+    assert page_texts("pt", [{"image": "0047.jpg"}, {"image": "0048.jpg"}]) == {"0047.jpg": "5. Ruth Calloway."}

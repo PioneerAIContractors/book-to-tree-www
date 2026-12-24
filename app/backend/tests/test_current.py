@@ -56,3 +56,17 @@ def test_page_lines_of_an_unread_page_is_none(tmp_book):
     storage.write_text(config.ocr_readable_dir("bk") / f"0047{config.OCR_READABLE_SUFFIX}",
                        "5. Ruth Calloway, b 1800.\n\nShe married Henry.\n")
     assert current.page_lines("bk", "0047") == ["5. Ruth Calloway, b 1800.", "She married Henry."]
+
+
+def test_a_scan_finds_its_text_by_page_number(tmp_book):
+    # Real books name a scan by its image ("0047.jpg") and its text by the page ("0047.txt").
+    storage.write_text(config.ocr_readable_dir("bk") / f"0047{config.OCR_READABLE_SUFFIX}", "5. Ruth Calloway.\n")
+    assert current.page_lines("bk", "0047.jpg") == ["5. Ruth Calloway."]
+
+
+def test_a_page_read_in_parts_gives_every_part_in_order(tmp_book):
+    for name, text in (("0050_2", "Second column.\n"), ("0050", "First column.\n")):
+        storage.write_text(config.ocr_readable_dir("bk") / f"{name}{config.OCR_READABLE_SUFFIX}", text)
+    pages = current.readable_pages("bk")
+    assert [p.name for p in pages[50]] == ["0050.txt", "0050_2.txt"]
+    assert current.page_lines("bk", "0050.jpg", pages) == ["First column.", "Second column."]

@@ -79,7 +79,8 @@ def test_a_pair_card_quotes_each_line_with_who_they_are(wb):
     assert [q["label"] for q in item["quotes"]] == ["47", "50"]
     assert item["quotes"][0]["caption"]["line"] == "son of Henry Amos Fenwick and Ada Moss"
     assert item["quotes"][1]["caption"]["line"] == "husband of Ida Marsh, father of Lena and 1 more"
-    assert item["quotes"][0]["marks"] == ["Oscar"]
+    # As the spec's question cards: a child the list names by first name, an own entry by the name printed whole.
+    assert [q["marks"] for q in item["quotes"]] == [["Oscar"], ["Oscar Fenwick"]]
     assert [a["label"] for a in item["answers"]] == ["Yes, same person", "No, two people", "Not sure, skip"]
     assert item["state"] == "open" and [p["first"] for p in item["people"]] == ["Oscar", "Oscar"]
 
@@ -108,7 +109,7 @@ def test_a_person_names_their_family(wb):
     assert [s["name"] for s in p["spouses"]] == ["Ida Marsh"]
     assert {c["id"]: c["printed"] for c in p["children"]} == {ES: True, UN: False}
     assert p["entries"] == 1 and p["leftOut"] is None
-    assert p["quote"]["marks"] == ["Oscar"] and p["quote"]["caption"] is None
+    assert p["quote"]["marks"] == ["Oscar Fenwick"] and p["quote"]["caption"] is None
     assert person(wb, J141)["entries"] == 3
 
 

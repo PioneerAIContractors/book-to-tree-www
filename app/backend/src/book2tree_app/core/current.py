@@ -5,6 +5,8 @@
 * ``_current-rows.json.gz``: the rows the last build was built from (``TreeBuild.rows``).
 * ``_tree-counts.json``: what the book's summary reads, so no summary opens a tree.
 
+And the pages' readable text, found by page number (`readable_pages`).
+
 All of it through the storage facade.
 """
 
@@ -17,6 +19,7 @@ from pathlib import Path
 
 from book_to_tree import config, storage
 from book_to_tree.ocr.render import readable_lines
+from book_to_tree.page_number import page_number
 from book_to_tree.review import overlay
 from book_to_tree.review.tree_build import TreeBuild
 
@@ -98,9 +101,25 @@ def counts(book: str) -> dict | None:
     return storage.read_json(path) if storage.exists(path) else None
 
 
-def page_lines(book: str, scan: str) -> list[str] | None:
+def readable_pages(book: str) -> dict[int, list[Path]]:
+    """``{page number: [readable text file, …]}``, listed once. A row names its scan by the image ("0047.jpg")
+    and the OCR names its text by the page ("0047.txt"), so a scan finds its text by page number. A page read
+    in parts ("0050.txt", "0050_2.txt") keeps every part, by file name, as the console's page workspace does."""
+    out: dict[int, list[Path]] = {}
+    for path in sorted(storage.list_keys(config.ocr_readable_dir(book), suffix=config.OCR_READABLE_SUFFIX),
+                       key=lambda p: p.name):
+        out.setdefault(page_number(path.stem), []).append(path)
+    return out
+
+
+def page_text(book: str, scan: str, pages: Mapping[int, Sequence[Path]] | None = None) -> str | None:
+    """The readable text of the page ``scan`` names, its parts joined, or None when the page was not read.
+    ``pages`` is `readable_pages`' answer, for a caller that reads many pages."""
+    parts = (readable_pages(book) if pages is None else pages).get(page_number(scan))
+    return "\n".join(storage.read_text(p) for p in parts) if parts else None
+
+
+def page_lines(book: str, scan: str, pages: Mapping[int, Sequence[Path]] | None = None) -> list[str] | None:
     """The printed lines of a page's readable text, or None when the page was not read."""
-    path = config.ocr_readable_dir(book) / f"{scan}{config.OCR_READABLE_SUFFIX}"
-    if not storage.exists(path):
-        return None
-    return readable_lines(storage.read_text(path))
+    text = page_text(book, scan, pages)
+    return None if text is None else readable_lines(text)

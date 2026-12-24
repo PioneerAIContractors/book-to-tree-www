@@ -108,7 +108,7 @@ def get_page(scan: str, request: Request, book: CustomerBook = Depends(book_of_s
     if scan not in view.scans:
         raise HTTPException(status_code=404, detail="No such page.")
     i = view.scans.index(scan)
-    return {"scan": scan, "label": page_label(scan), "lines": current.page_lines(book.dir_name, scan),
+    return {"scan": scan, "label": page_label(scan), "lines": current.page_lines(book.dir_name, scan, view.readable),
             "rows": wv.page_rows(view, scan), "prev": _page_ref(view.scans[i - 1] if i else None),
             "next": _page_ref(view.scans[i + 1] if i + 1 < len(view.scans) else None), "build": _build(request, book)}
 
