@@ -15,6 +15,7 @@ import FixDialog from "./FixDialog";
 import NotPartDialog from "./NotPartDialog";
 import Quote from "./Quote";
 import SamePersonAs from "./SamePersonAs";
+import TeamTools from "./TeamTools";
 import TellUs from "./TellUs";
 import { useUndo } from "./UndoConfirm";
 
@@ -45,7 +46,7 @@ function joined(items: JSX.Element[], word: string) {
 }
 
 export default function Person() {
-  const { uid, version, refresh } = useWorkbench();
+  const { uid, version, refresh, team } = useWorkbench();
   const { pid = "" } = useParams();
   const navigate = useNavigate();
   const [person, setPerson] = useState<PersonData | null>(null);
@@ -149,6 +150,8 @@ export default function Person() {
             <button type="button" className="cw-button cw-button-quiet" onClick={() => setOpen("notPart")}>{NOT_PART_BUTTON}</button>
           </div>
           <button type="button" className="cw-link-button" onClick={() => setOpen("tell")}>{TELL_US_BUTTON}</button>
+
+          {team && <TeamTools uid={uid} person={person} onDone={refresh} />}
 
           {person.entries >= 2 && (
             <p className="cw-places-link">

@@ -126,6 +126,23 @@ export const questionTop = (n: number, total: number, about: string) =>
 export const backTo = (first: string) => `\u2039 Back to ${first}`;
 export const pageHead = (label: string) => `Page ${label}`;
 
+// ── our team's tools ──
+export const TEAM_TOOLS = "Team tools";
+export const CHANGE_RELATIVE = "Change a relative";
+export const ADD_RELATIVE = "Add a relative";
+export const CHANGE = "Change\u2026";
+export const REMOVE = "Remove";
+export const FATHER = "Father";
+export const MOTHER = "Mother";
+export const HUSBAND_OR_WIFE = "Husband or wife";
+export const CHILD = "Child";
+export const SOMEONE_IN_TREE = "Someone in the tree";
+export const SOMEONE_NEW = "Someone new";
+export const MAN = "Man";
+export const WOMAN = "Woman";
+export const NOT_KNOWN = "Not known";
+export const whoIs = (first: string, noun: string) => `Who is ${first}'s ${noun}?`;
+
 // ── Undo ──
 export const UNDO = "\u21b6 Undo";
 export const undoThis = (label: string) => `Undo: ${label}`;
