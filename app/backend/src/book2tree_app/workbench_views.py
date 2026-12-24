@@ -33,6 +33,8 @@ from book2tree_app.core.to_check import Item
 from book2tree_app.model import CustomerBook
 
 QUOTE_MAX = 300
+#: Characters kept each side of a fact in its quote: one line, as the spec's Fix a spelling or date shows it.
+FACT_SIDE = 70
 _YEAR = re.compile(r"(?<!\d)(\d{4})(?!\d)")
 FACT_TAGS = (("born", "BIRT"), ("christened", "CHR"), ("died", "DEAT"), ("buried", "BURI"))
 SAME_PERSON_AS = "same_person_as"
@@ -335,6 +337,68 @@ def person_quote(view: View, pid: str, scan: str, caption: dict | None = None) -
     return quote(view, scan, [first_word(view, pid)], caption)
 
 
+def _unique(forms) -> list[str]:
+    return list(dict.fromkeys(f for f in forms if f))
+
+
+def date_forms(date: str) -> list[str]:
+    """How a page may print a tree date, most exact first: as the tree has it, spelled out ("ABT 1920" printed
+    "about 1920"), then its year alone."""
+    return _unique([date.strip(), words.owner_date(date).strip(), *re.findall(r"\b\d{4}\b", date)[-1:]])
+
+
+def place_forms(place: str) -> list[str]:
+    """How a page may print a tree place: whole, then its first part ("Clinton" of "Clinton, Kennebec, Maine")."""
+    return _unique([place.strip(), place.split(",")[0].strip()])
+
+
+def fact_printed(paragraphs: Sequence[str] | None, own: Printed | None, dates: Sequence[str],
+                 places: Sequence[str]) -> tuple[Printed | None, list[str]]:
+    """Where a fact is printed, and what to mark: the first of its date's forms, then of its place's, that the
+    page prints. Each is taken at its first place after the person's own place ``own`` in that paragraph, else
+    its first place on the page; the line is cut around the date, else the place."""
+    at, marks = None, []
+    for forms in (dates, places):
+        for form in forms:
+            found = _printed(paragraphs, form)
+            if found:
+                after = [f for f in found if own and f[0] == own[0] and f[1] >= own[2]]
+                at = at or (after or found)[0]
+                marks.append(form)
+                break
+    return at, marks
+
+
+def line_around(paragraphs: Sequence[str], at: Printed) -> str:
+    """The line of a paragraph around one place: :data:`FACT_SIDE` characters each side, cut at a space."""
+    n, s, e = at
+    para = paragraphs[n]
+    start, end = max(0, s - FACT_SIDE), min(len(para), e + FACT_SIDE)
+    if start and (space := para.find(" ", start, s)) >= 0:
+        start = space + 1
+    if end < len(para) and (space := para.rfind(" ", e, end)) >= 0:
+        end = space
+    return ("…" if start else "") + para[start:end].strip() + ("…" if end < len(para) else "")
+
+
+def fact_quote(view: View, pid: str, e) -> dict | None:
+    """The line a fact is printed on, its date and place marked as printed: what Fix a spelling or date shows
+    under the fact's boxes. None when the page prints neither."""
+    scan = e.image or first_page(view, pid)
+    if not scan or not (e.date or e.place):
+        return None
+    paragraphs = view.paragraphs(scan) or []
+    on_page = [o for o in view.records if o.get("image") == scan]
+    own = next((at for rid in view.entries.get(pid, ())
+                if (r := view.record_by_id.get(rid) or {}).get("image") == scan
+                and (at := own_place(paragraphs, on_page, r)[1]) is not None), None)
+    at, marks = fact_printed(paragraphs, own, date_forms(e.date or ""), place_forms(e.place or ""))
+    if at is None:
+        return None
+    return {"scan": scan, "label": page_label(scan), "text": line_around(paragraphs, at), "marks": marks,
+            "focus": None, "caption": None}
+
+
 def _person_quote(view: View, pid: str, scan: str) -> dict:
     return person_quote(view, pid, scan, {"name": view.names.get(pid, ""), "line": who_line(view, pid)})
 
@@ -409,7 +473,8 @@ def facts(view: View, pid: str) -> list[dict]:
         if e is None and kind != "born":
             continue
         out.append({"kind": kind, "date": words.owner_date(e.date or "") if e else "",
-                    "place": (e.place or "") if e else "", "spouse": "", "page": _page(e.image) if e else None})
+                    "place": (e.place or "") if e else "", "spouse": "", "page": _page(e.image) if e else None,
+                    "quote": fact_quote(view, pid, e) if e else None})
     married = []
     for key in sorted(p.fams):
         fam = view.families.get(key)
@@ -420,7 +485,7 @@ def facts(view: View, pid: str) -> list[dict]:
         scan = (m.image if m else "") or (_pairing_page(view, pid, spouse) if spouse else "")
         married.append({"kind": "married", "date": words.owner_date(m.date or "") if m else "",
                         "place": (m.place or "") if m else "", "spouse": view.names.get(spouse, ""),
-                        "page": _page(scan)})
+                        "page": _page(scan), "quote": None})
     died_at = next((n for n, f in enumerate(out) if f["kind"] in ("died", "buried")), len(out))
     return out[:died_at] + married + out[died_at:]
 

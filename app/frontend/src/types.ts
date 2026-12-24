@@ -86,6 +86,8 @@ export interface Fact {
   place: string;
   spouse: string;
   page: PageRef | null;
+  /** The line the fact is printed on, its date and place marked: what Fix shows under the fact's boxes. */
+  quote?: Quote | null;
 }
 
 export interface Relative {

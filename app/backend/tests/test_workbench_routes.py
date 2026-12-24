@@ -96,10 +96,12 @@ def test_the_mention_card_shows_on_the_anchors_page(wb):
 
 def test_born_is_always_a_fact(wb):
     facts = person(wb, GS)["facts"]
-    assert facts[0] == {"kind": "born", "date": "", "place": "", "spouse": "", "page": None}
+    assert facts[0] == {"kind": "born", "date": "", "place": "", "spouse": "", "page": None, "quote": None}
     died = next(f for f in facts if f["kind"] == "died")
+    quote = died.pop("quote")
     assert died == {"kind": "died", "date": "about 1920", "place": "Ohio", "spouse": "",
                     "page": {"scan": "050", "label": "50"}}
+    assert quote["marks"] == ["about 1920", "Ohio"] and quote["scan"] == "050"
     assert next(f for f in facts if f["kind"] == "married")["spouse"] == "Ida Marsh"
 
 

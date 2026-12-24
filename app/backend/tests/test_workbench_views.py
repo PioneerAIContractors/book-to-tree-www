@@ -131,6 +131,35 @@ def test_married_gives_the_page_that_pairs_them_when_the_book_gives_no_marriage(
     assert married[GS]["date"] == married[GS]["place"] == ""
 
 
+def test_a_fact_quotes_its_line_with_the_date_and_place_as_printed(view):
+    died = next(f for f in wv.facts(view, GS) if f["kind"] == "died")
+    q = died["quote"]
+    # The tree's "ABT 1920" is printed "about 1920".
+    assert q["text"] == "3. Oscar Fenwick died about 1920 in Ohio. He married Ida Marsh. Child: Lena."
+    assert (q["marks"], q["label"], q["focus"]) == (["about 1920", "Ohio"], "50", None)
+    born = next(f for f in wv.facts(view, GS) if f["kind"] == "born")
+    assert born["quote"] is None  # nothing given, nothing to quote
+
+
+def test_a_fact_is_found_after_its_person_on_the_page():
+    page = ["Amos Reed, b. 1800, Clinton. Ida Reed, b. 1825. Tom Reed, b. 1800, Maine."]
+    tom = (0, 48, 56)
+    assert wv.fact_printed(page, tom, ["1800"], ["Maine"]) == ((0, 61, 65), ["1800", "Maine"])
+    assert wv.fact_printed(page, None, ["1800"], []) == ((0, 14, 18), ["1800"])
+    # Printed as its year only, and a place by its first part.
+    assert wv.fact_printed(page, tom, ["24 JUN 1800", "24 June 1800", "1800"], ["Maine, USA", "Maine"]) \
+        == ((0, 61, 65), ["1800", "Maine"])
+    assert wv.fact_printed(page, tom, ["1901"], []) == (None, [])
+
+
+def test_a_long_paragraph_is_cut_to_one_line_around_the_fact():
+    para = "word " * 60 + "was killed about 1920 when a tractor overturned " + "more " * 60
+    hit = wv.fact_printed([para], None, ["about 1920"], [])[0]
+    text = wv.line_around([para], hit)
+    assert "was killed about 1920 when a tractor overturned" in text
+    assert text.startswith("…") and text.endswith("…") and len(text) < 2 * wv.FACT_SIDE + 20
+
+
 def test_a_page_we_could_not_read_quotes_nothing(view):
     assert wv.quote(view, "060", ["Carl"])["text"] == ""
 

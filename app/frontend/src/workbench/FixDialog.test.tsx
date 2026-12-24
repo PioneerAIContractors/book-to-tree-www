@@ -28,6 +28,26 @@ describe("FixDialog", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
+  it("the book's line follows the box being fixed", async () => {
+    const died = { kind: "died", date: "1870", place: "Ohio", spouse: "", page: { scan: "050", label: "50" },
+      quote: { scan: "050", label: "50", text: "He died in 1870 at his home in Ohio.", marks: ["1870", "Ohio"],
+        focus: null, caption: null } };
+    personApi({ G1: { ...OSCAR, facts: [OSCAR.facts[0], OSCAR.facts[1], died] } });
+    const { container } = renderApp(`/books/${UID}/people/G1`);
+    fireEvent.click(await screen.findByRole("button", { name: "Fix a spelling or date" }));
+    const said = () => container.querySelector(".cw-fix-book blockquote")!.textContent;
+    const marked = () => [...container.querySelectorAll(".cw-fix-book mark")].map((m) => m.textContent);
+    expect(said()).toBe("OSCAR FENWICK was born 4 July 1801 in Lancaster.");
+    fireEvent.focus(screen.getByRole("textbox", { name: "Died, where" }));
+    expect(said()).toBe("He died in 1870 at his home in Ohio.");
+    expect(marked()).toEqual(["1870", "Ohio"]);
+    fireEvent.focus(screen.getByRole("textbox", { name: "Born" }));  // no line of its own: the person's
+    expect(said()).toBe("OSCAR FENWICK was born 4 July 1801 in Lancaster.");
+    fireEvent.focus(screen.getByRole("textbox", { name: "Died" }));
+    fireEvent.focus(screen.getByRole("textbox", { name: "Name" }));
+    expect(said()).toBe("OSCAR FENWICK was born 4 July 1801 in Lancaster.");
+  });
+
   it("offers Christened and Buried when the person has them, and Cancel changes nothing", async () => {
     const { change } = personApi({ G1: { ...OSCAR, facts: [...OSCAR.facts,
       { kind: "christened", date: "1801", place: "", spouse: "", page: null },
