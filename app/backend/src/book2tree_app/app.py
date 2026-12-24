@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 from book_to_tree import config
 from fastapi import FastAPI
 
-from book2tree_app.routers import session
+from book2tree_app.routers import books, session
 from book2tree_app.settings import assert_customer_environment, load_settings
 from book2tree_app.store import open_store
 
@@ -36,6 +36,7 @@ def create_app() -> FastAPI:
     """A fresh app; the module's `app` is one of these, and a test can start its own."""
     app = FastAPI(title="book2tree", lifespan=lifespan)
     app.include_router(session.router)
+    app.include_router(books.router)
 
     @app.get("/api/health")
     def health() -> dict:

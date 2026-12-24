@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
-from fastapi import HTTPException, Request
+from fastapi import Depends, HTTPException, Request
 
 from book2tree_app.links import Session, session_for
 from book2tree_app.model import CustomerBook
@@ -38,3 +38,8 @@ def owned_book(session: Session, uid: str) -> CustomerBook:
     if uid != session.book.uid:
         raise HTTPException(status_code=404, detail="No such book.")
     return session.book
+
+
+def book_of_session(uid: str, session: Session = Depends(require_session)) -> CustomerBook:
+    """The book in the path, when it is the session's own (`owned_book`): a route's one book check."""
+    return owned_book(session, uid)
