@@ -8,7 +8,7 @@ import { ApiError } from "@/ApiError";
 import { api } from "../api";
 import {
   addPlaceTo, ALL_DIFFERENT, CANCEL, foundNowhere, foundOnce, LOADING, LOOK_UP_ANYONE, makeEachOwn, NEXT_PERSON,
-  NO_ONE_TOGETHER, noMatch, placesCount, PREV_PERSON, pronouns, putTogetherFrom, SHOW_MORE_PEOPLE, SOMETHING_WRONG,
+  NO_ONE_TOGETHER, placesCount, PREV_PERSON, pronouns, putTogetherFrom, SHOW_MORE_PEOPLE, SOMETHING_WRONG,
   TOGETHER_LIST_HEAD, YES_ALL_DIFFERENT,
 } from "../copy";
 import { inWords } from "../format";
@@ -17,6 +17,7 @@ import AddPlace from "./AddPlace";
 import { useWorkbench } from "./context";
 import Dialog from "./Dialog";
 import MovePlace from "./MovePlace";
+import NoMatch from "./NoMatch";
 import PeopleResults from "./PeopleResults";
 import PlaceCard from "./PlaceCard";
 import { useSearch } from "./useSearch";
@@ -173,7 +174,7 @@ export default function Together() {
             }} />
           </div>
         ) : (
-          <p className="cw-none">{noMatch(found.q)}</p>
+          <NoMatch q={found.q} failed={found.failed} />
         ))}
         {listProblem && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
         {list && !rows.length && <p className="cw-none">{NO_ONE_TOGETHER}</p>}

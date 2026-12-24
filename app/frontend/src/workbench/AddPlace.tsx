@@ -18,6 +18,7 @@ interface Props {
 export default function AddPlace({ uid, person, onDone, onCancel }: Props) {
   const [q, setQ] = useState(person.first);
   const [found, setFound] = useState<Place[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const [picked, setPicked] = useState<Place | null>(null);
   const [problem, setProblem] = useState("");
   const sending = useRef(false);
@@ -27,16 +28,21 @@ export default function AddPlace({ uid, person, onDone, onCancel }: Props) {
   useEffect(() => {
     if (!needle) {
       setFound(null);
+      setFailed(false);
       return undefined;
     }
     let live = true;
     const t = setTimeout(() => {
       api.places(uid, needle, { offset: 0 }).then(
         (r) => {
-          if (live) setFound(r.places.filter((p) => p.person !== person.id));
+          if (!live) return;
+          setFailed(false);
+          setFound(r.places.filter((p) => p.person !== person.id));
         },
         () => {
-          if (live) setFound([]);
+          if (!live) return;
+          setFound(null);
+          setFailed(true);
         },
       );
     }, FIND_WAIT_MS);
@@ -83,6 +89,7 @@ export default function AddPlace({ uid, person, onDone, onCancel }: Props) {
           ))}
         </ul>
       )}
+      {needle && failed && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
       {needle && found && !found.length && <p className="cw-none">{NO_PLACE_MATCHES}</p>}
       <div className="cw-dialog-actions">
         <button type="button" className="cw-button" disabled={!picked} onClick={add}>{moveInto(person.first)}</button>

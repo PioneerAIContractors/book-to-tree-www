@@ -4,17 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import {
-  CARD_BOOK, CARD_BOOK_TEXT, CARD_DOWNLOAD, CARD_DOWNLOAD_TEXT, CLOSER_LOOK, FIND, HOME_FOOT, noMatch, SHOW_MORE,
+  CARD_BOOK, CARD_BOOK_TEXT, CARD_DOWNLOAD, CARD_DOWNLOAD_TEXT, CLOSER_LOOK, FIND, HOME_FOOT, SHOW_MORE,
   SOMETHING_WRONG, TREE_READY, TREE_READY_SUB, WHO_LOOKING,
 } from "../copy";
 import type { PersonRow } from "../types";
 import { useWorkbench } from "./context";
+import NoMatch from "./NoMatch";
 import PeopleResults from "./PeopleResults";
 
 interface Found {
   q: string;
   rows: PersonRow[];
   total: number;
+  /** The search failed: it found no one because it could not ask, which NoMatch says (F6). */
+  failed: boolean;
 }
 
 export default function Home() {
@@ -23,7 +26,7 @@ export default function Home() {
   const [q, setQ] = useState("");
   const [asked, setAsked] = useState<string | null>(null);
   const [found, setFound] = useState<Found | null>(null);
-  const [problem, setProblem] = useState(false);
+  const [moreFailed, setMoreFailed] = useState(false);
   const more = useRef(false);
 
   // The search asked for, read again whenever the tree may have changed.
@@ -33,11 +36,13 @@ export default function Home() {
     api.search(uid, asked, { offset: 0 }).then(
       (r) => {
         if (!live) return;
-        setProblem(false);
-        setFound({ q: asked, rows: r.people, total: r.total });
+        setMoreFailed(false);
+        setFound({ q: asked, rows: r.people, total: r.total, failed: false });
       },
       () => {
-        if (live) setProblem(true);
+        if (!live) return;
+        setMoreFailed(false);
+        setFound({ q: asked, rows: [], total: 0, failed: true });
       },
     );
     return () => {
@@ -55,7 +60,7 @@ export default function Home() {
       },
       () => {
         more.current = false;
-        setProblem(true);
+        setMoreFailed(true);
       },
     );
   };
@@ -77,16 +82,16 @@ export default function Home() {
             }} />
           <button type="button" className="cw-button" onClick={submit}>{FIND}</button>
         </div>
-        {problem && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
         {found && (found.rows.length ? (
           <div className="cw-home-results">
             <PeopleResults rows={found.rows} onPick={(id) => navigate(`/books/${uid}/people/${id}`)} />
             {found.rows.length < found.total && (
               <button type="button" className="cw-button cw-button-quiet" onClick={showMore}>{SHOW_MORE}</button>
             )}
+            {moreFailed && <p className="cw-problem" role="alert">{SOMETHING_WRONG}</p>}
           </div>
         ) : (
-          <p className="cw-none">{noMatch(found.q)}</p>
+          <NoMatch q={found.q} failed={found.failed} />
         ))}
       </section>
 

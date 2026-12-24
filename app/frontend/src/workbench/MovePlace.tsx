@@ -6,10 +6,11 @@ import { ApiError } from "@/ApiError";
 import { api } from "../api";
 import {
   becomesOwn, becomesPartOf, bookSaysOn, CANCEL, keepsTheOther, MOVE_HERE, moveTheOne, NEW_PERSON, newPersonWhen,
-  noMatch, othersStay, SOMETHING_WRONG, YOU_CAN_UNDO,
+  othersStay, SOMETHING_WRONG, YOU_CAN_UNDO,
 } from "../copy";
 import { inWords } from "../format";
 import type { PersonBrief, PersonRow, Place, Quote as QuoteData } from "../types";
+import NoMatch from "./NoMatch";
 import PeopleResults from "./PeopleResults";
 import Quote from "./Quote";
 import { useSearch } from "./useSearch";
@@ -91,7 +92,7 @@ export default function MovePlace({ uid, person, place, others, onDone, onCancel
               <PeopleResults rows={rows} picked={pickedId ?? ""}
                 onPick={(id) => setPicked({ id, name: rows.find((r) => r.id === id)?.name ?? "" })} />
             ) : (
-              <p className="cw-none">{noMatch(found.q)}</p>
+              <NoMatch q={found.q} failed={found.failed} />
             ))}
             {others > 0 && (
               <button type="button" className={`cw-new-person${pickedId === "" ? " cw-picked" : ""}`}

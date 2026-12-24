@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
-import { FIND_PLACEHOLDER, noMatch } from "../copy";
-import type { PersonRow } from "../types";
+import { FIND_PLACEHOLDER, noMatch, SOMETHING_WRONG } from "../copy";
 import { useWorkbench } from "./context";
 import { useKeys } from "./keys";
 import PeopleResults from "./PeopleResults";
+import type { Found } from "./useSearch";
 
 export const FIND_WAIT_MS = 300;
 
@@ -15,7 +15,7 @@ export default function FindBox() {
   const { uid } = useWorkbench();
   const navigate = useNavigate();
   const [q, setQ] = useState("");
-  const [found, setFound] = useState<{ q: string; rows: PersonRow[] } | null>(null);
+  const [found, setFound] = useState<Found | null>(null);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLInputElement>(null);
 
@@ -32,11 +32,13 @@ export default function FindBox() {
       api.search(uid, needle, { offset: 0 }).then(
         (r) => {
           if (!live) return;
-          setFound({ q: needle, rows: r.people });
+          setFound({ q: needle, rows: r.people, failed: false });
           setOpen(true);
         },
         () => {
-          if (live) setFound(null);
+          if (!live) return;
+          setFound({ q: needle, rows: [], failed: true });
+          setOpen(true);
         },
       );
     }, FIND_WAIT_MS);
@@ -69,7 +71,9 @@ export default function FindBox() {
       />
       {open && found && (
         <div className="cw-find-list">
-          {found.rows.length ? (
+          {found.failed ? (
+            <p className="cw-find-none cw-problem" role="alert">{SOMETHING_WRONG}</p>
+          ) : found.rows.length ? (
             <PeopleResults rows={found.rows} onPick={pick} />
           ) : (
             <p className="cw-find-none">{noMatch(found.q)}</p>

@@ -57,4 +57,12 @@ describe("FindBox", () => {
     fireEvent.change(box, { target: { value: "Zebulon" } });
     expect(await screen.findByText("No one in your book matches \u201cZebulon\u201d.")).toBeInTheDocument();
   });
+
+  it("a failed search says so, never that no one matches", async () => {
+    vi.spyOn(api, "search").mockRejectedValue(new Error("network"));
+    renderApp(`/books/${UID}`);
+    fireEvent.change(await screen.findByPlaceholderText("Find a person\u2026"), { target: { value: "Oscar" } });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+    expect(screen.queryByText(/No one in your book matches/)).not.toBeInTheDocument();
+  });
 });

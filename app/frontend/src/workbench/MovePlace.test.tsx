@@ -97,4 +97,12 @@ describe("MovePlace", () => {
     fireEvent.click(within(screen.getByRole("group")).getByRole("button", { name: "Cancel" }));
     expect(onCancel).toHaveBeenCalled();
   });
+
+  it("a failed search says so, never that no one matches", async () => {
+    const { search } = togetherApi();
+    search.mockRejectedValue(new Error("network"));
+    open();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+    expect(screen.queryByText(/No one in your book matches/)).not.toBeInTheDocument();
+  });
 });

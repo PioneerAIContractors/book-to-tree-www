@@ -30,4 +30,13 @@ describe("SamePersonAs", () => {
     await waitFor(() => expect(where()).toBe(`/books/${UID}/people/G1/same-as/G2`));
     expect(change).not.toHaveBeenCalled();
   });
+
+  it("a failed search says so, never that no one matches", async () => {
+    personApi();
+    vi.spyOn(api, "search").mockRejectedValue(new Error("network"));
+    renderApp(`/books/${UID}/people/G1`);
+    fireEvent.click(await screen.findByRole("button", { name: "Same person as\u2026" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+    expect(screen.queryByText(/No one in your book matches/)).not.toBeInTheDocument();
+  });
 });

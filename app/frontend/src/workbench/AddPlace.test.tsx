@@ -55,4 +55,12 @@ describe("AddPlace", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(onCancel).toHaveBeenCalled();
   });
+
+  it("a failed search says so, never that no place matches", async () => {
+    const { places } = togetherApi();
+    places.mockRejectedValue(new Error("network"));
+    open();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+    expect(screen.queryByText("No place in your book matches that.")).not.toBeInTheDocument();
+  });
 });

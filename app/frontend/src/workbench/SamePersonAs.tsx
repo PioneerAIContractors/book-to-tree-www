@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
-import { CANCEL, noMatch, PICK_ONE, SHOW_BOTH, whoElse } from "../copy";
+import { CANCEL, PICK_ONE, SHOW_BOTH, whoElse } from "../copy";
 import type { Person, PersonRow } from "../types";
 import Dialog from "./Dialog";
 import { FIND_WAIT_MS } from "./FindBox";
+import NoMatch from "./NoMatch";
 import PeopleResults from "./PeopleResults";
 
 interface Props {
@@ -19,6 +20,7 @@ export default function SamePersonAs({ uid, person, onClose }: Props) {
   const navigate = useNavigate();
   const [q, setQ] = useState(person.first);
   const [rows, setRows] = useState<PersonRow[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const [picked, setPicked] = useState("");
   const title = whoElse(person.first);
 
@@ -27,10 +29,14 @@ export default function SamePersonAs({ uid, person, onClose }: Props) {
     const t = setTimeout(() => {
       api.search(uid, q.trim(), { offset: 0 }).then(
         (r) => {
-          if (live) setRows(r.people.filter((x) => x.id !== person.id));
+          if (!live) return;
+          setFailed(false);
+          setRows(r.people.filter((x) => x.id !== person.id));
         },
         () => {
-          if (live) setRows([]);
+          if (!live) return;
+          setRows(null);
+          setFailed(true);
         },
       );
     }, FIND_WAIT_MS);
@@ -45,10 +51,11 @@ export default function SamePersonAs({ uid, person, onClose }: Props) {
       <input type="search" className="cw-input cw-wide-input" aria-label={title} value={q}
         onChange={(e) => setQ(e.target.value)} />
       <div className="cw-pick-list">
+        {failed && <NoMatch q={q.trim()} failed />}
         {rows && (rows.length ? (
           <PeopleResults rows={rows} onPick={setPicked} exclude={person.id} picked={picked} />
         ) : (
-          <p className="cw-none">{noMatch(q.trim())}</p>
+          <NoMatch q={q.trim()} failed={false} />
         ))}
       </div>
       <p className="cw-hint">{PICK_ONE}</p>

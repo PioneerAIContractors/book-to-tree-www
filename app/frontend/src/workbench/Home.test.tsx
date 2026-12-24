@@ -65,6 +65,18 @@ describe("Home", () => {
     expectOwnerWords(container);
   });
 
+  it("a failed search says so, never that no one matches", async () => {
+    const search = vi.spyOn(api, "search").mockResolvedValue({ total: 0, people: [], build: BUILT });
+    const { container } = renderApp(`/books/${UID}`);
+    await find("Zebulon");
+    expect(await screen.findByText("No one in your book matches \u201cZebulon\u201d.")).toBeInTheDocument();
+    search.mockRejectedValue(new Error("offline"));
+    await find("Oscar");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+    expect(container.textContent).not.toContain("No one in your book matches");
+    expectOwnerWords(container);
+  });
+
   it("shows 50 at a time, with Show more while there are more", async () => {
     const many: PersonRow[] = Array.from({ length: 50 }, (_, i) => (
       { id: `P${i}`, name: `Person ${i}`, line: `page ${i + 1}`, page: String(i + 1), group: `person ${i}` }));

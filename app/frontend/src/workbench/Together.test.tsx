@@ -134,4 +134,15 @@ describe("Together", () => {
     expect(screen.getByRole("group", { name: "Add a place to Jasper" })).toBeInTheDocument();
     expect(await screen.findByText("page 820")).toBeInTheDocument();
   });
+
+  it("a failed look-up says so, never that no one matches", async () => {
+    const { search } = togetherApi();
+    search.mockRejectedValue(new Error("network"));
+    renderApp(`/books/${UID}/together/JASPER`);
+    await screen.findByText(JASPER_SAYS);
+    fireEvent.change(screen.getByRole("searchbox", { name: "Look up anyone in the book\u2026" }),
+      { target: { value: "Emma" } });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+    expect(screen.queryByText(/No one in your book matches/)).not.toBeInTheDocument();
+  });
 });

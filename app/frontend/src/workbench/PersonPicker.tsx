@@ -1,6 +1,6 @@
 /* Pick one person from the tree: a search, the people under it, one click. */
 import { useState } from "react";
-import { noMatch } from "../copy";
+import NoMatch from "./NoMatch";
 import PeopleResults from "./PeopleResults";
 import { useSearch } from "./useSearch";
 
@@ -25,7 +25,7 @@ export default function PersonPicker({ uid, title, onPick, exclude }: Props) {
       {found && (rows.length ? (
         <div className="cw-pick-list"><PeopleResults rows={rows} onPick={onPick} /></div>
       ) : (
-        <p className="cw-none">{noMatch(found.q)}</p>
+        <NoMatch q={found.q} failed={found.failed} />
       ))}
     </div>
   );
