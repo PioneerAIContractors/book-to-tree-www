@@ -8,6 +8,15 @@ describe("Quote", () => {
     expect(markRanges(text, ["Jose"]).map(([s, e]) => text.slice(s, e))).toEqual(["Jos\u00e9", "JOSE"]);
   });
 
+  it("does not mark a name where it names a county or a township", () => {
+    const text = "He died at Lebanon, Warren Co., Ohio. In 1824 Warren removed to CLINTON COUNTY with Clinton Pell.";
+    const marked = (marks: string[]) => markRanges(text, marks).map(([s]) => text.slice(s, s + 14));
+    expect(marked(["Warren"])).toEqual(["Warren removed"]);
+    expect(marked(["Clinton"])).toEqual(["Clinton Pell."]);
+    // When the county is the only place the name is printed, it is marked, as the server quotes it.
+    expect(markRanges("At Warren Co., Ohio.", ["Warren"])).toEqual([[3, 9]]);
+  });
+
   it("merges marks that touch, and shows the caption", () => {
     const { container } = render(<Quote quote={{ scan: "047", label: "47", text: "Oscar Fenwick was born.",
       marks: ["Oscar", "Oscar Fenwick"], caption: { name: "Oscar Fenwick", line: "child of Abraham Fenwick" } }} />);

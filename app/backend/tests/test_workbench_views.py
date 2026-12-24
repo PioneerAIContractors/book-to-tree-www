@@ -62,6 +62,25 @@ def test_two_entries_with_one_name_on_a_page_each_quote_their_own_line():
         == (0, 51, 60)
 
 
+WARREN_PAGE = ["Pennsylvania, and died 1820 at Lebanon, Warren Co., Ohio. He married Grace Dowd. "
+               "In 1824 Warren removed with his family to CLINTON COUNTY, and Clinton Pell went with them."]
+
+
+def test_a_name_that_is_also_a_county_quotes_the_man_not_the_county():
+    warren = {"id": "w", "name": "Warren"}
+    mark, at = wv.own_place(WARREN_PAGE, [{"id": "g", "name": "Grace Dowd"}, warren], warren)
+    assert mark == "Warren" and WARREN_PAGE[0][at[1]:at[1] + 15] == "Warren removed "
+    # "Clinton County", printed in capitals, is a county too; "Clinton Pell" is the man.
+    clinton = {"id": "c", "name": "Clinton"}
+    assert WARREN_PAGE[0][wv.own_place(WARREN_PAGE, [clinton], clinton)[1][1]:][:12] == "Clinton Pell"
+    long = ["He died at Lebanon, Warren Co., Ohio. " + "He farmed. " * 40 + "In 1824 Warren removed west."]
+    q = wv.quote_of_text("011", "11", long, ["Warren"], None)
+    assert "Warren removed" in q["text"] and "Warren Co." not in q["text"]
+    # Only a county of the name on the page: it is still quoted, as before.
+    page = ["He died at Lebanon, Warren Co., Ohio."]
+    assert wv.own_place(page, [warren], warren)[1] == (0, 20, 26)
+
+
 def test_a_child_listed_by_first_name_quotes_the_list_not_a_longer_name(view):
     # Page 244 prints "Jasper" in his father's whole name first, then in the list of children.
     page = ["4. Jasper Otis Hollis married Nora Belle Quist. Children: Jasper, Jasper Reed."]

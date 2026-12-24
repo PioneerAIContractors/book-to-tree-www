@@ -248,11 +248,23 @@ def _printed(paragraphs: Sequence[str] | None, mark: str) -> list[Printed]:
     return [(i, m.start(), m.end()) for i, p in enumerate(paragraphs or ()) for m in pattern.finditer(p)]
 
 
+#: What follows a name that names a place, not a person: "Lebanon, Warren Co., Ohio", "CLINTON COUNTY", "Union
+#: Twp." Many counties and townships carry a man's name, and a book prints them often.
+_PLACE_AFTER = re.compile(r"\s*(?:co|county|twp|township)\b", re.IGNORECASE)
+
+
+def _as_a_name(paragraphs: Sequence[str] | None, printed: Sequence[Printed]) -> list[Printed]:
+    """The places in ``printed`` where a person's name is printed as theirs, not as a county's or a township's;
+    every place when each is one (the screens mark the same, `Quote.tsx`)."""
+    kept = [p for p in printed if paragraphs and not _PLACE_AFTER.match(paragraphs[p[0]], p[2])]
+    return kept or list(printed)
+
+
 def quote_of_text(scan: str, label: str, paragraphs: Sequence[str] | None, marks: Sequence[str],
                   caption: dict | None, at: Printed | None = None) -> dict:
     """The paragraph holding the first mark, or one entry's own place ``at``, cut to :data:`QUOTE_MAX` characters
     around it. With ``at``, ``focus`` is where it falls in the text: the one place the screens mark."""
-    first = at or next(iter(_printed(paragraphs, marks[0] if marks else "")), None)
+    first = at or next(iter(_as_a_name(paragraphs, _printed(paragraphs, marks[0] if marks else ""))), None)
     text, focus = "", None
     if first is not None and paragraphs:
         n, s, e = first
@@ -301,7 +313,8 @@ def own_place(paragraphs: Sequence[str] | None, on_page: Sequence[Mapping[str, s
     """An entry's mark (:func:`record_mark`) and its own place on its page, among the entries ``on_page`` in the
     page's order. The nth entry printing a name quotes the nth place the page prints it (two Amos Reeds, father
     and son), past every place that is only part of another entry's longer name ("Jasper" in "Jasper Otis
-    Hollis", where a child listed as "Children: Jasper" is not). An entry past the places printed takes the last."""
+    Hollis", where a child listed as "Children: Jasper" is not) or names a county ("Warren Co."). An entry past
+    the places printed takes the last."""
     mark = record_mark(paragraphs, r)
     same, longer = [], set()
     for other in on_page:
@@ -311,7 +324,7 @@ def own_place(paragraphs: Sequence[str] | None, on_page: Sequence[Mapping[str, s
         elif len(other_mark) > len(mark):
             longer.add(other_mark)
     taken = [t for m in longer for t in _printed(paragraphs, m)]
-    printed = _printed(paragraphs, mark)
+    printed = _as_a_name(paragraphs, _printed(paragraphs, mark))
     free = [p for p in printed if not any(t[0] == p[0] and t[1] <= p[1] and p[2] <= t[2] for t in taken)] or printed
     if not free:
         return mark, None
