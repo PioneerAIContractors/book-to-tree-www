@@ -389,6 +389,18 @@ def _page(scan: str) -> dict | None:
     return {"scan": scan, "label": page_label(scan)} if scan else None
 
 
+def _pairing_page(view: View, pid: str, spouse: str) -> str:
+    """The first page, earliest first, with an entry of one of the two naming the other as spouse: where the book
+    pairs them when it gives no marriage of its own."""
+    for a, b in ((pid, spouse), (spouse, pid)):
+        for rid in view.entries.get(a, ()):
+            r = view.record_by_id.get(rid) or {}
+            if any(view.person_of_record.get(x, x) == b
+                   for n in history.SPOUSE_SLOTS if (x := r.get(f"spouse_{n}_id"))):
+                return r.get("image", "")
+    return ""
+
+
 def facts(view: View, pid: str) -> list[dict]:
     p = view.people[pid]
     out = []
@@ -405,9 +417,10 @@ def facts(view: View, pid: str) -> list[dict]:
             continue
         spouse = next((x for x in (fam.husband_id, fam.wife_id) if x and x != pid), "")
         m = fam.marriage
+        scan = (m.image if m else "") or (_pairing_page(view, pid, spouse) if spouse else "")
         married.append({"kind": "married", "date": words.owner_date(m.date or "") if m else "",
                         "place": (m.place or "") if m else "", "spouse": view.names.get(spouse, ""),
-                        "page": _page(m.image) if m else None})
+                        "page": _page(scan)})
     died_at = next((n for n, f in enumerate(out) if f["kind"] in ("died", "buried")), len(out))
     return out[:died_at] + married + out[died_at:]
 

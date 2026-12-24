@@ -7,7 +7,7 @@ import pytest
 from book_to_tree import config, storage
 
 from book2tree_app import workbench_views as wv
-from tests.wb_fixture import C1, C2, ES, GL, GS, HO, HY, J141, J244, UN, make_workbench_book
+from tests.wb_fixture import C1, C2, ES, FL, G1, GL, GS, HO, HY, J141, J244, UN, make_workbench_book
 
 DIR = "wb"
 
@@ -121,6 +121,14 @@ def test_a_place_marks_its_name_as_printed(view):
     # A child the page lists by first name only ("Children: Ada, Tom") is marked by that name.
     assert wv.record_mark(["Children: Ada, Tom."], {"name": "Tom Reed"}) == "Tom"
     assert wv.place_json(view, GS)["quote"]["marks"] == ["Oscar Fenwick"]
+
+
+def test_married_gives_the_page_that_pairs_them_when_the_book_gives_no_marriage(view):
+    # Neither page prints a marriage date or place, but each entry names the spouse: that page is the source.
+    married = {pid: next(f for f in wv.facts(view, pid) if f["kind"] == "married") for pid in (GS, FL, G1)}
+    assert married[GS]["page"] == married[FL]["page"] == {"scan": "050", "label": "50"}
+    assert married[G1]["page"] == {"scan": "047", "label": "47"}
+    assert married[GS]["date"] == married[GS]["place"] == ""
 
 
 def test_a_page_we_could_not_read_quotes_nothing(view):
