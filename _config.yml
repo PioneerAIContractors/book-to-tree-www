@@ -1,5 +1,7 @@
 # GitHub Pages runs this repo through Jekyll. Keep internal notes off the public site.
 exclude:
+  # The workbench plan, kept for the people building the site, not published on it.
+  - docs/
   - BRIEF.md
   - README.md
   - DESIGN.md
