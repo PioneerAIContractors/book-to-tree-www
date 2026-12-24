@@ -39,7 +39,7 @@ describe("Open", () => {
     expect(open).toHaveBeenCalledTimes(1);
     expect(open).toHaveBeenCalledWith("abc");
     expect(setOpen).toHaveBeenCalledWith({ uid: UID, title: TITLE, team: false });
-    expect(where()).toBe(`/books/${UID}`);
+    await waitFor(() => expect(where()).toBe(`/books/${UID}`));
   });
 
   it("drops the key from the address at once, before the server answers", async () => {

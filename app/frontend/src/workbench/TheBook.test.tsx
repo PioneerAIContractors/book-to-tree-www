@@ -45,7 +45,7 @@ describe("The book", () => {
     expect(screen.getByRole("button", { name: "\u2039 Previous page" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Next page \u203a" }));
     expect(await screen.findByText("OSCAR FENWICK, born 1801, page 34.")).toBeInTheDocument();
-    expect(where()).toBe(`/books/${UID}/book/034`);
+    await waitFor(() => expect(where()).toBe(`/books/${UID}/book/034`));
     fireEvent.click(screen.getByRole("button", { name: "Next page \u203a" }));
     expect(await screen.findByText("OSCAR FENWICK, born 1801, page 35.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Next page \u203a" })).toBeDisabled();
@@ -60,11 +60,11 @@ describe("The book", () => {
     fireEvent.change(box, { target: { value: "34" } });
     fireEvent.keyDown(box, { key: "Enter" });
     expect(await screen.findByText("OSCAR FENWICK, born 1801, page 34.")).toBeInTheDocument();
-    expect(where()).toBe(`/books/${UID}/book/034`);
+    await waitFor(() => expect(where()).toBe(`/books/${UID}/book/034`));
     fireEvent.change(box, { target: { value: "999" } });
     fireEvent.keyDown(box, { key: "Enter" });
     expect(await screen.findByText("There is no page 999 in this book.")).toBeInTheDocument();
-    expect(where()).toBe(`/books/${UID}/book/034`);
+    await waitFor(() => expect(where()).toBe(`/books/${UID}/book/034`));
     expectOwnerWords(container);
   });
 
@@ -80,14 +80,14 @@ describe("The book", () => {
     renderApp(`/books/${UID}/book/033`);
     await screen.findByText("OSCAR FENWICK, born 1801, page 33.");
     fireEvent.click(screen.getAllByRole("button", { name: "Open \u203a" })[1]);
-    expect(where()).toBe(`/books/${UID}/people/G2`);
+    await waitFor(() => expect(where()).toBe(`/books/${UID}/people/G2`));
   });
 
   it("the name opens the person too", async () => {
     renderApp(`/books/${UID}/book/033`);
     await screen.findByText("OSCAR FENWICK, born 1801, page 33.");
     fireEvent.click(screen.getAllByRole("button", { name: "Oscar Fenwick" })[0]);
-    expect(where()).toBe(`/books/${UID}/people/G1`);
+    await waitFor(() => expect(where()).toBe(`/books/${UID}/people/G1`));
   });
 
   it("the picture link opens the full page in a new tab", async () => {

@@ -13,7 +13,7 @@ export const CHANGE: Change = {
 export const WORKBENCH: Workbench = { undo: CHANGE, build: BUILT };
 
 export const ROWS: PersonRow[] = [
-  { id: "G1", name: "Oscar Fenwick", line: "1801 – 1870 · child of Abraham Fenwick", page: "47", group: "oscar feninger" },
-  { id: "G2", name: "Oscar Fenwick", line: "born 1840 · child of Oscar Fenwick", page: "50", group: "oscar feninger" },
+  { id: "G1", name: "Oscar Fenwick", line: "1801 – 1870 · child of Abraham Fenwick", page: "47", group: "oscar fenwick" },
+  { id: "G2", name: "Oscar Fenwick", line: "born 1840 · child of Oscar Fenwick", page: "50", group: "oscar fenwick" },
   { id: "GL", name: "Oscar Thornbury", line: "born 1850 · married to Eliza Kemp", page: "244", group: "oscar thornbury" },
 ];

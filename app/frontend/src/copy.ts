@@ -51,6 +51,75 @@ export const CLICK_A_NAME = "Click a name to open the person.";
 export const OPEN_PERSON = "Open \u203a";
 export const NO_ONE_ON_PAGE = "We found no one on this page.";
 
+// ── a person ──
+export const questionsBanner = (n: number, banner: string) =>
+  `${n} quick ${n === 1 ? "question" : "questions"} about this family \u00b7 ${banner}`;
+export const ANSWER_THEM = "Answer them";
+export const FACT_LABEL: Record<string, string> = {
+  born: "Born", christened: "Christened", married: "Married", died: "Died", buried: "Buried",
+};
+export const NOT_GIVEN = "not given in the book";
+export const PARENTS = "Parents";
+export const NOT_KNOWN_YET = "Not known yet";
+export const spouseLabel = (sex: string) => ({ F: "Wife", M: "Husband" })[sex.trim().toUpperCase()] ?? "Married to";
+export const childLabel = (...sexes: string[]) => {
+  const all = new Set(sexes.map((s) => s.trim().toUpperCase()));
+  const one = all.size === 1 ? [...all][0] : "";
+  if (sexes.length === 1) return ({ F: "Daughter", M: "Son" })[one] ?? "Child";
+  return ({ F: "Daughters", M: "Sons" })[one] ?? "Children";
+};
+export const RELATION_NOUN: Record<string, Record<string, string>> = {
+  parent: { M: "father", F: "mother", "": "parent" },
+  spouse: { M: "husband", F: "wife", "": "husband or wife" },
+  child: { M: "son", F: "daughter", "": "child" },
+};
+export const noNamePrinted = (noun: string) => `a ${noun}, no name printed`;
+export const WORKED_OUT = "worked out, not printed";
+export const AND = "and";
+export const FIX_BUTTON = "Fix a spelling or date";
+export const SAME_BUTTON = "Same person as\u2026";
+export const NOT_PART_BUTTON = "Not part of the family";
+export const TELL_US_BUTTON = "Something else wrong? Tell us";
+export const fromPage = (label: string) => `From page ${label} of the book`;
+export const SEE_WHOLE_PAGE = "See the whole page \u203a";
+export const leftOutLine = (first: string) => `${first} is left out of your tree.`;
+export const putBack = (him: string) => `Put ${him} back`;
+export const seePlaces = (n: string, first: string) => `See the ${n} places we put ${first} together from \u203a`;
+
+// ── Fix a spelling or date ──
+export const fixTitle = (first: string) => `Fix ${first}'s details`;
+export const NAME = "Name";
+export const WHERE = "Where";
+export const whereOf = (label: string) => `${label}, where`;
+export const THE_BOOK_SAYS = "The book says:";
+export const SAVE = "Save";
+export const CANCEL = "Cancel";
+export const CLOSE = "Close";
+
+// ── Same person as… ──
+export const whoElse = (first: string) => `Who else is ${first}?`;
+export const PICK_ONE = "Pick one and we show you both pages side by side, so you can be sure.";
+export const SHOW_BOTH = "Show me both";
+
+// ── Not part of the family ──
+export const leaveTitle = (name: string) => `Leave ${name} out of your tree?`;
+export const onlyMentions = (label: string, him: string, He: string, stays: string) =>
+  `${label ? `Page ${label}` : "The book"} only mentions ${him}. ${He} ${stays} in the book, but not in your tree `
+  + "or your download. You can undo it.";
+export const leaveOut = (him: string) => `Leave ${him} out`;
+export const keepThem = (him: string) => `Keep ${him}`;
+
+// ── Tell us ──
+export const TELL_US_TITLE = "Tell us what's wrong";
+export const YOUR_MESSAGE = "Your message";
+export const tellUsWith = (name: string, label: string) =>
+  `We'll send ${[name, label ? `page ${label}` : ""].filter(Boolean).join(" and ")} with your message. `
+  + "Our team fixes it and emails you, and the fix shows in your changes.";
+export const TELL_US_PLAIN = "We'll send your message to our team. Our team fixes it and emails you, and the fix shows "
+  + "in your changes.";
+export const SEND = "Send to our team";
+export const SENT = "Sent. Our team will email you when it's fixed.";
+
 // ── Undo ──
 export const UNDO = "\u21b6 Undo";
 export const undoThis = (label: string) => `Undo: ${label}`;

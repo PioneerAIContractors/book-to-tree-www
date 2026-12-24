@@ -54,7 +54,7 @@ describe("Home", () => {
     renderApp(`/books/${UID}`);
     await find("Oscar");
     fireEvent.click(await screen.findByText("born 1850 \u00b7 married to Eliza Kemp"));
-    expect(where()).toBe(`/books/${UID}/people/GL`);
+    await waitFor(() => expect(where()).toBe(`/books/${UID}/people/GL`));
   });
 
   it("says so when no one matches", async () => {

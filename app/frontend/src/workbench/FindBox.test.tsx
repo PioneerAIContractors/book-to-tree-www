@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
 import { BUILT, ROWS, UID, WORKBENCH } from "../test/fixtures";
@@ -34,7 +34,7 @@ describe("FindBox", () => {
     expect(screen.getByText("born 1840 \u00b7 child of Oscar Fenwick")).toBeInTheDocument();
     expectOwnerWords(container);
     fireEvent.click(screen.getByText("born 1840 \u00b7 child of Oscar Fenwick"));
-    expect(where()).toBe(`/books/${UID}/people/G2`);
+    await waitFor(() => expect(where()).toBe(`/books/${UID}/people/G2`));
     expect(screen.queryByText("2 people called Oscar Fenwick")).not.toBeInTheDocument();
   });
 

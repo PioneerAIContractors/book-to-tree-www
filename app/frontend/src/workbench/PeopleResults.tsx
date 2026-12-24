@@ -7,6 +7,8 @@ interface Props {
   rows: PersonRow[];
   onPick(id: string): void;
   exclude?: string;
+  /** The one row picked, when the list is a choice (Same person as…, Move…). */
+  picked?: string;
 }
 
 export function groupRows(rows: PersonRow[]): PersonRow[][] {
@@ -19,7 +21,7 @@ export function groupRows(rows: PersonRow[]): PersonRow[][] {
   return groups;
 }
 
-export default function PeopleResults({ rows, onPick, exclude }: Props) {
+export default function PeopleResults({ rows, onPick, exclude, picked }: Props) {
   const groups = groupRows(exclude ? rows.filter((r) => r.id !== exclude) : rows);
   return (
     <ul className="cw-people">
@@ -29,7 +31,8 @@ export default function PeopleResults({ rows, onPick, exclude }: Props) {
           <ul>
             {g.map((r) => (
               <li key={r.id}>
-                <button type="button" className="cw-person-row" onClick={() => onPick(r.id)}>
+                <button type="button" className={`cw-person-row${picked === r.id ? " cw-picked" : ""}`}
+                  aria-pressed={picked === undefined ? undefined : picked === r.id} onClick={() => onPick(r.id)}>
                   <span className="cw-person-text">
                     <span className="cw-person-name">{r.name}</span>
                     <span className="cw-person-line">{r.line}</span>

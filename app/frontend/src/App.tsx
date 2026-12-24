@@ -10,6 +10,7 @@ import WorkbenchLayout from "./workbench/WorkbenchLayout";
 const Open = lazy(() => import("./screens/Open"));
 const Home = lazy(() => import("./workbench/Home"));
 const TheBook = lazy(() => import("./workbench/TheBook"));
+const Person = lazy(() => import("./workbench/Person"));
 
 function BookGate() {
   const { state } = useCustomerSession();
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/books/:uid" element={<BookGate />}>
           <Route index element={<Home />} />
           <Route path="book/:scan?" element={<TheBook />} />
+          <Route path="people/:pid" element={<Person />} />
           <Route path="*" element={null} />
         </Route>
         <Route path="*" element={<FrontDoor />} />

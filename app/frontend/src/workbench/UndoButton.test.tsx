@@ -50,7 +50,7 @@ describe("UndoButton", () => {
     renderApp(`/books/${UID}`);
     fireEvent.click(await screen.findByRole("button", { name: "\u21b6 Undo" }));
     fireEvent.click(await screen.findByRole("menuitem", { name: "See all my changes" }));
-    expect(where()).toBe(`/books/${UID}/changes`);
+    await waitFor(() => expect(where()).toBe(`/books/${UID}/changes`));
   });
 
   it("asks first when later changes depend on it, and undoes them all only when told", async () => {
