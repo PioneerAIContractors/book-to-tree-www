@@ -16,3 +16,20 @@ def make_book(**over) -> CustomerBook:
                 link_hash="owner-hash", team_link_hash="team-hash", created_at=datetime.fromisoformat(NOW_ISO))
     base.update(over)
     return CustomerBook(**base)
+
+
+#: The header every write must carry (D8).
+H = {"X-Book2tree": "1"}
+
+
+def open_with(client, store, *, author: str = "owner", **book) -> CustomerBook:
+    """Adds a book with fresh links and opens it with the owner's key, or the team's; returns the book."""
+    from book2tree_app.links import new_link
+
+    owner_key, oh = new_link()
+    team_key, th = new_link()
+    b = make_book(link_hash=oh, team_link_hash=th, **book)
+    store.add_book(b)
+    r = client.post("/api/open", json={"key": owner_key if author == "owner" else team_key}, headers=H)
+    assert r.status_code == 200, r.text
+    return b

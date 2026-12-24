@@ -52,3 +52,20 @@ def store():
     from book2tree_app.store_memory import MemoryCustomerStore
 
     return MemoryCustomerStore()
+
+
+@pytest.fixture
+def client(monkeypatch, settings):
+    """A fresh workbench app on the memory store, with no console database visible."""
+    from fastapi.testclient import TestClient
+
+    from book2tree_app.app import create_app
+
+    monkeypatch.setattr(config, "database_url", lambda: None)
+    with TestClient(create_app()) as c:
+        yield c
+
+
+@pytest.fixture
+def app_store(client):
+    return client.app.state.store
