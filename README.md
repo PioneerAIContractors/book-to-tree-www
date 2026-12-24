@@ -16,6 +16,12 @@ says and why.
   dot-folders, and `_config.yml` excludes `BRIEF.md`, `README.md`, `DESIGN.md` and `CLAUDE.md`.
   Add any new internal file to that list.
 
+## The workbench
+
+`app/` holds the book2tree workbench, the app where a book's owner checks and fixes their family tree, served on
+its own at `app.book2tree.com`. Pages publishes none of it (`_config.yml` excludes `app/`). `app/README.md` is its
+doc: how it runs on the pinned pipeline, how to run it locally, and how it is deployed.
+
 ## The sample
 
 `sample/` holds a real book processed end to end: the *Lineage Book of the National Society of
