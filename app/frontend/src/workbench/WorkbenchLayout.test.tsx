@@ -28,7 +28,8 @@ describe("WorkbenchLayout", () => {
     expect(mark.textContent).toBe("book2tree");
     expect(mark.querySelector("span")!.textContent).toBe("2");
     expect(screen.getByPlaceholderText("Find a person…")).toBeInTheDocument();
-    expect(screen.getByText("Please open this on a computer. It needs a wider window.")).toBeInTheDocument();
+    // Every screen works on a phone or a tablet too: nothing asks for a computer.
+    expect(container.textContent).not.toMatch(/open this on a computer/);
     expectOwnerWords(container);
   });
 

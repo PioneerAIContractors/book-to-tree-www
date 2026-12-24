@@ -14,7 +14,6 @@ export const TEAM_STRIP = "Team view. What you change here shows to the owner as
 export const UPDATING = "Updating your tree\u2026";
 export const NOT_UPDATED = "We could not update your tree. Your last changes are listed in";
 export const MY_CHANGES = "My changes";
-export const NARROW = "Please open this on a computer. It needs a wider window.";
 export const SOMETHING_WRONG = "Something went wrong. Please try again.";
 export const LOADING = "Loading\u2026";
 
@@ -50,7 +49,7 @@ export const noSuchPage = (x: string) => `There is no page ${x} in this book.`;
 export const UNREAD_PAGE = "We could not read this page.";
 export const SEE_PICTURE = "See the picture of this page";
 export const PEOPLE_ON_PAGE = "People on this page";
-export const CLICK_A_NAME = "Click a name to open the person.";
+export const CHOOSE_A_NAME = "Choose a name to open the person.";
 export const OPEN_PERSON = "Open \u203a";
 export const NO_ONE_ON_PAGE = "We found no one on this page.";
 

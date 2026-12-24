@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
 import {
-  CLICK_A_NAME, LOADING, NEXT_PAGE, NO_ONE_ON_PAGE, noSuchPage, OPEN_PERSON, PAGE, PEOPLE_ON_PAGE, PREV_PAGE,
+  CHOOSE_A_NAME, LOADING, NEXT_PAGE, NO_ONE_ON_PAGE, noSuchPage, OPEN_PERSON, PAGE, PEOPLE_ON_PAGE, PREV_PAGE,
   SEE_PICTURE, SOMETHING_WRONG, UNREAD_PAGE,
 } from "../copy";
 import type { PageRef, PageView } from "../types";
@@ -104,7 +104,7 @@ export default function TheBook() {
 
       <section className="cw-book-right">
         <h2>{PEOPLE_ON_PAGE}</h2>
-        <p className="cw-mute">{CLICK_A_NAME}</p>
+        <p className="cw-mute">{CHOOSE_A_NAME}</p>
         {view.rows.length ? (
           <ul className="cw-on-page">
             {view.rows.map((r) => (

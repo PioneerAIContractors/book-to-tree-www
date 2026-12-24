@@ -33,7 +33,7 @@ describe("The book", () => {
     expect(await screen.findByText("OSCAR FENWICK, born 1801, page 33.")).toBeInTheDocument();
     expect(page).toHaveBeenCalledWith(UID, "033");
     expect(screen.getByText("People on this page")).toBeInTheDocument();
-    expect(screen.getByText("Click a name to open the person.")).toBeInTheDocument();
+    expect(screen.getByText("Choose a name to open the person.")).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: "Open \u203a" })).toHaveLength(2);
     expect(screen.getByRole("textbox", { name: "Page" })).toHaveValue("33");
     expectOwnerWords(container);

@@ -20,6 +20,7 @@ import MovePlace from "./MovePlace";
 import NoMatch from "./NoMatch";
 import PeopleResults from "./PeopleResults";
 import PlaceCard from "./PlaceCard";
+import { TABLET, useMedia } from "./useMedia";
 import { useSearch } from "./useSearch";
 
 interface Row {
@@ -30,10 +31,11 @@ interface Row {
 
 const rowsOf = (t: TogetherPage): Row[] => t.people.map((p) => ({ id: p.id, name: p.name, places: p.places.length }));
 
-/** The places two to a row, as the cards sit on the screen. */
-function pairs(places: Place[]): Place[][] {
+/** The places in rows as the cards sit on the screen: two to a row, one on a tablet or a phone, so a Move… panel
+    opens right under its own card. */
+function cardRows(places: Place[], perRow: number): Place[][] {
   const out: Place[][] = [];
-  for (let i = 0; i < places.length; i += 2) out.push(places.slice(i, i + 2));
+  for (let i = 0; i < places.length; i += perRow) out.push(places.slice(i, i + perRow));
   return out;
 }
 
@@ -54,6 +56,7 @@ export default function Together() {
   const fetching = useRef(false);
   const sending = useRef(false);
   const found = useSearch(uid, q);
+  const oneToARow = useMedia(TABLET);
   // The list scrolls in its own box, so Previous and Next stay in sight; a line says when people are hidden below.
   const box = useRef<HTMLUListElement>(null);
   const [below, setBelow] = useState(false);
@@ -229,7 +232,7 @@ export default function Together() {
               <p className="cw-why">
                 {n >= 2 ? putTogetherFrom(him, inWords(n)) : n === 1 ? foundOnce(first, him) : foundNowhere(first, him)}
               </p>
-              {pairs(shown.places).map((row) => (
+              {cardRows(shown.places, oneToARow ? 1 : 2).map((row) => (
                 <Fragment key={row[0].entry}>
                   <div className="cw-place-row">
                     {row.map((p) => (

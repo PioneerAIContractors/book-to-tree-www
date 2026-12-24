@@ -145,6 +145,21 @@ describe("Together", () => {
       .not.toBeInTheDocument());
   });
 
+  it("on a tablet or a phone the cards are one to a row, so Move… opens right under its own card", async () => {
+    const narrow = (query: string) => ({ matches: query.includes("max-width"), media: query, onchange: null,
+      addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {},
+      dispatchEvent: () => false });
+    vi.stubGlobal("matchMedia", vi.fn(narrow));
+    togetherApi();
+    renderApp(`/books/${UID}/together/JASPER`);
+    await screen.findByText(JASPER_SAYS);
+    fireEvent.click(within(cardOf("141")).getByRole("button", { name: "Move\u2026" }));
+    const panel = screen.getByRole("group", { name: "Move the Jasper on page 141 to\u2026" });
+    expect(panel.previousElementSibling?.contains(cardOf("141"))).toBe(true);
+    expect(panel.previousElementSibling?.contains(cardOf("244"))).toBe(false);
+    vi.unstubAllGlobals();
+  });
+
   it("+ Add a place opens the place search for Jasper", async () => {
     togetherApi();
     renderApp(`/books/${UID}/together/JASPER`);

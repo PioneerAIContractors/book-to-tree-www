@@ -1,8 +1,8 @@
 /* The frame every screen shares: the wordmark, three tabs (D27), Find a person and Undo on the right, our team's
-   strip, and the line that says the tree is updating or could not be. Below 1024 px the screens give way to one
-   sentence (the media query in workbench.css; the sentence is always in the page). */
+   strip, and the line that says the tree is updating or could not be. On a phone the bar takes two rows: the
+   wordmark and Undo, then the tabs and Find a person (workbench.css). */
 import { Link, Outlet, useLocation, useParams } from "react-router-dom";
-import { MY_CHANGES, NARROW, NOT_UPDATED, TAB_BOOK, TAB_DOWNLOAD, TAB_TREE, TEAM_STRIP, UPDATING } from "../copy";
+import { MY_CHANGES, NOT_UPDATED, TAB_BOOK, TAB_DOWNLOAD, TAB_TREE, TEAM_STRIP, UPDATING } from "../copy";
 import Wordmark from "../Wordmark";
 import { useCustomerSession } from "../session";
 import { WorkbenchContext } from "./context";
@@ -27,7 +27,6 @@ export default function WorkbenchLayout() {
 
   return (
     <WorkbenchContext.Provider value={{ uid, title, team, workbench, version, refresh }}>
-      <p className="cw-narrow">{NARROW}</p>
       <div className="cw-app">
         <header className="cw-bar">
           <span className="cw-wordmark"><Wordmark /></span>
