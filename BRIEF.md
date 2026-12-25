@@ -47,6 +47,19 @@ Internal working notes. `_config.yml` keeps this file off the published site.
   three directions plus the first draft on a design-shotgun board (rated 5/5). Its phone layout
   was then simplified, because the first version was too busy to read on a phone.
 
+## Changed 2026-12-23 and 2026-12-24 (supersedes the lines above where they differ)
+
+- **Price:** $19 a book plus 10¢ a page, plus sales tax where it applies. Full refund within 30 days of paying.
+- **Payment:** Stripe takes the payment. Once Stripe grants Managed Payments, the terms add that Stripe is the merchant of record and that card statements read LINK.COM* BOOK2TREE.
+- **No person checks a book before its owner sees it** (2026-12-24). The pages never say our team checks the results.
+- **Kept:** the book and its results for 30 days after paying, then deleted.
+- **Terms:** governed by Utah law.
+- **The promise:** ready to review online within two business days; then download.
+- **Privacy:** no longer "only you": our staff and the service providers listed in terms.html see the book.
+- **Launch:** January 2027. The page names no day.
+- **Uploads:** up to 2 GB.
+- **Terms:** terms.html (terms, refunds, privacy), linked from the footer and the FAQ.
+
 ## Facts the page may rely on (checked against book-to-tree, 2026-10-06)
 
 - **Input:** a scanned PDF, meaning each page is an embedded image. A born-digital PDF with
