@@ -1,0 +1,30 @@
+# The book2tree workbench's API, on the app box (app/README.md, "Ops"). Bound to localhost: app/deploy/Caddyfile
+# serves the page and passes /api/* to it.
+# Install:  sudo cp app/deploy/book2tree-app.service /etc/systemd/system/
+#           sudo systemctl daemon-reload && sudo systemctl enable --now book2tree-app
+#
+# Its settings come from app/backend/.env, which the app reads itself (D4); this unit sets none of its own.
+# It never runs the dev server: that opens every local book with no review asked.
+[Unit]
+Description=book2tree workbench API
+After=network-online.target
+Wants=network-online.target
+# An out-of-memory loop spends systemd's default 5 restarts in 10 s in under a second, and the unit then stays
+# down; these give it room to come back.
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/book2tree-app/app/backend
+ExecStart=/home/ubuntu/book2tree-app/app/py -m uvicorn book2tree_app.app:app --host 127.0.0.1 --port 8100
+Restart=on-failure
+RestartSec=5
+# Its tree builds run one at a time as its own child processes (D21), so this limit covers them too: the 4 GB box
+# is sized for this unit and Caddy alone. A build that is killed keeps the previous tree, and the book's next
+# change builds again.
+MemoryMax=3G
+
+[Install]
+WantedBy=multi-user.target

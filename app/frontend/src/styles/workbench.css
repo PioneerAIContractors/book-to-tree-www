@@ -1,0 +1,643 @@
+/* The workbench. The public site's look, copied from book-to-tree-www/assets/site.css (warm cream, sage and
+   terracotta, Fraunces headings and Nunito Sans text, one light theme), laid out as the spec's screens draw it
+   (book2tree-workbench-design.html, its mock-ups' own CSS). Terracotta means "you can click this"; a green button
+   is the answer we expect; sage is decoration and labels. A name in a quote is marked with --highlight.
+
+   Contrast of the main pairs: --ink on cream 13.8:1, --soft on cream 8.5:1, --faint on card 5.7:1, --terra-dark
+   on card 7.5:1, white on --terra 5.9:1, white on --sage-ink 7.0:1, the tip's text on --amber-wash 8.8:1. */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../../../assets/fonts/fraunces-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../../../assets/fonts/fraunces-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Nunito Sans is one variable file per range: 400 and 700 both come from it. */
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../../../../assets/fonts/nunito-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../../../../assets/fonts/nunito-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --cream: #faf5ea;
+  --cream-2: #f4eddf;
+  --card: #fffdf8;
+  --sage-wash: #eef2e6;
+  --sage-pale: #e1e9d6;
+  --sage: #8fa984;
+  --sage-ink: #46603f;
+  --terra: #a5482a;
+  --terra-dark: #8c3b21;
+  --terra-wash: #f8ebe2;
+  --highlight: #d3e3a6;
+  --ink: #2b2620;
+  --soft: #4e463c;
+  --rule: #e6ddcc;
+  /* The spec's own, beside the site's: quiet words, and the banner and the tip. */
+  --faint: #6f6457;
+  --amber-wash: #fbf1d9;
+  --amber-ink: #8a5a12;
+  --paper: #fbf8f0;
+  --desk: #ece4d3;
+  --shadow: 0 1px 2px rgba(59, 45, 30, 0.06), 0 14px 34px -12px rgba(59, 45, 30, 0.22);
+  --lift: 0 10px 26px -14px rgba(40, 30, 20, 0.35);
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --page: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream-2); color: var(--ink); font: 17px/1.6 var(--sans); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }
+h1 { font-size: 30px; }
+h2 { font-size: 24px; }
+h3 { font-size: 19px; }
+p { margin: 0 0 14px; }
+a { color: var(--terra-dark); }
+button, input, textarea { font: inherit; }
+/* The spec's search boxes have no clear button of the browser's own. */
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+/* ── buttons (the spec's .btn: go is terracotta, yes is green, quiet is plain) ──
+   Hover colours only where there is a mouse: a phone keeps :hover after a tap, so a button would look pressed. */
+.cw-button {
+  display: inline-block;
+  border: 2px solid var(--terra);
+  border-radius: 14px;
+  padding: 9px 18px;
+  background: var(--terra);
+  color: #fff;
+  font: 700 16px/1.3 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (hover: hover) { .cw-button:hover { background: var(--terra-dark); border-color: var(--terra-dark); color: #fff; } }
+.cw-button-yes { background: var(--sage-ink); border-color: var(--sage-ink); }
+@media (hover: hover) { .cw-button-yes:hover { background: #3a5034; border-color: #3a5034; } }
+.cw-button-quiet { background: var(--card); border-color: var(--rule); color: var(--ink); }
+@media (hover: hover) { .cw-button-quiet:hover { background: var(--terra-wash); border-color: var(--terra); color: var(--ink); } }
+.cw-button:disabled, .cw-button:disabled:hover {
+  background: var(--card); border-color: var(--rule); color: var(--faint); opacity: 0.7; cursor: default;
+}
+.cw-big { font-size: 19px; padding: 13px 28px; border-radius: 16px; }
+.cw-sm { font-size: 14px; padding: 5px 13px; border-radius: 11px; }
+/* A link that does something here: the spec's .lk. */
+.cw-link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--terra-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cw-lk { color: var(--terra-dark); font-weight: 700; text-underline-offset: 3px; }
+
+/* ── a page with one sentence ── */
+.cw-notice { max-width: 640px; margin: 18vh auto 0; padding: 0 24px; text-align: center; font-size: 19px; }
+.cw-notice .cw-wordmark { font-size: 30px; margin-bottom: 1em; }
+
+/* ── the frame ── */
+.cw-wordmark { font: 600 25px var(--serif); color: var(--ink); white-space: nowrap; }
+.cw-wordmark span { color: var(--terra); }
+.cw-app { display: flex; flex-direction: column; min-height: 100vh; }
+.cw-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 22px;
+  background: var(--card);
+  border-bottom: 1px solid var(--rule);
+}
+/* The bar, our team's strip and the updating line stay at the top of the window together. */
+.cw-top { position: sticky; top: 0; z-index: 5; }
+.cw-tabs { display: flex; gap: 6px; }
+.cw-tab {
+  color: var(--soft);
+  text-decoration: none;
+  padding: 7px 17px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+}
+@media (hover: hover) { .cw-tab:hover { color: var(--ink); background: var(--cream-2); } }
+.cw-tab[aria-current="page"] { color: #fff; background: var(--ink); }
+.cw-bar-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.cw-bar .cw-undo > .cw-button { font-size: 15px; color: var(--soft); border-width: 1.5px; border-radius: 12px; padding: 7px 14px; }
+.cw-team-strip { margin: 0; padding: 6px 22px; background: var(--sage-wash); color: var(--sage-ink); font-weight: 700; }
+.cw-status { margin: 0; padding: 6px 22px; background: var(--cream-2); color: var(--soft); }
+.cw-status-bad { background: var(--terra-wash); color: var(--terra-dark); }
+/* The screens sit in one window, as the spec draws them: full width up to 1280 px, framed beyond it. */
+.cw-main { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 1280px; margin: 0 auto; background: var(--card); }
+.cw-main > * { flex: 1; }
+.cw-main > .cw-problem, .cw-main > .cw-wait { flex: 0; padding: 26px 28px; }
+@media (min-width: 1281px) { .cw-main { border-inline: 1px solid var(--rule); } }
+.cw-problem { color: var(--terra-dark); margin: 6px 0 0; }
+.cw-mute { color: var(--faint); font-size: 14.5px; }
+.cw-why { font-size: 17px; color: var(--soft); margin: 0 0 18px; }
+
+/* ── a page from the book, and its page number ── */
+.cw-pg {
+  display: inline-block;
+  font: 700 13px var(--sans);
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: #3b4a1c;
+  white-space: nowrap;
+  text-decoration: none;
+}
+@media (hover: hover) { a.cw-pg:hover { background: #c3d68f; color: #3b4a1c; } }
+.cw-quote { margin: 0 0 10px; }
+.cw-quote blockquote {
+  margin: 0;
+  background: var(--paper);
+  box-shadow: 0 2px 10px rgba(59, 45, 30, 0.16);
+  border-radius: 3px;
+  padding: 14px 18px;
+  font: 16px/1.6 var(--page);
+  color: #2c2822;
+}
+.cw-quote mark { background: var(--highlight); color: inherit; border-radius: 3px; padding: 0 0.15em; }
+.cw-quote figcaption { margin-top: 10px; font-size: 16px; }
+.cw-quote figcaption strong { display: block; font-size: 18px; }
+
+/* ── Find a person ── */
+.cw-find { position: relative; }
+.cw-find-box {
+  width: 260px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+}
+.cw-find-box::placeholder { color: var(--faint); }
+.cw-find-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 480px;
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+}
+.cw-find-none { margin: 0; padding: 10px 12px; color: var(--soft); }
+
+/* ── a list of people (the spec's search results) ── */
+.cw-people, .cw-people ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cw-people-head { margin: 6px 12px 2px; color: var(--faint); font-size: 14.5px; }
+.cw-person-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+  color: var(--ink);
+}
+@media (hover: hover) { .cw-person-row:hover { background: var(--terra-wash); } }
+.cw-person-row.cw-picked { background: var(--terra-wash); border-color: var(--terra); }
+.cw-person-text { display: flex; flex-direction: column; }
+.cw-person-name { font-weight: 700; font-size: 17px; }
+.cw-person-line { color: var(--soft); font-size: 14.5px; }
+
+/* ── Undo ── */
+.cw-undo { position: relative; }
+.cw-undo-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 320px;
+  max-width: 460px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+}
+.cw-undo-menu button {
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+@media (hover: hover) { .cw-undo-menu button:hover:not(:disabled) { background: var(--terra-wash); } }
+.cw-undo-menu button:disabled { color: var(--faint); cursor: default; }
+.cw-undo .cw-problem { position: absolute; right: 0; top: calc(100% + 6px); width: 320px; }
+
+/* ── a question asked first ── */
+.cw-confirm {
+  position: fixed;
+  left: 50%;
+  top: 22vh;
+  transform: translateX(-50%);
+  width: 520px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 22px 24px;
+  z-index: 20;
+}
+.cw-confirm-head { font-weight: 700; }
+.cw-confirm ul { margin: 0 0 1em; padding-left: 1.2em; color: var(--soft); }
+.cw-confirm-actions { display: flex; gap: 10px; }
+
+/* ── My tree (screen 2) ── */
+.cw-home { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; text-align: center; padding: 34px 28px 40px; }
+.cw-home-title { margin: 0 0 4px; }
+.cw-home .cw-why { margin-bottom: 24px; }
+.cw-look { width: 660px; max-width: 100%; text-align: left; }
+.cw-home-ask { display: block; font: 600 25px var(--serif); margin-bottom: 10px; }
+.cw-sbox { display: flex; gap: 10px; align-items: center; border: 2px solid var(--terra); border-radius: 16px; padding: 6px 6px 6px 18px; background: #fff; }
+.cw-sbox:focus-within { box-shadow: 0 0 0 3px var(--terra-wash); }
+.cw-sbox input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 19px; color: var(--ink); padding: 4px 0; }
+.cw-results { margin-top: 8px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); padding: 8px; }
+.cw-results > .cw-button { margin: 8px 12px 4px; }
+.cw-results .cw-none, .cw-results .cw-problem { margin: 6px 12px; }
+.cw-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 660px; max-width: 100%; margin: 26px 0 18px; text-align: left; }
+.cw-card { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1.5px solid var(--rule); border-radius: 16px; text-decoration: none; color: var(--ink); background: var(--card); }
+@media (hover: hover) { .cw-card:hover { border-color: var(--terra); background: var(--terra-wash); color: var(--ink); } }
+.cw-card-title { font-weight: 700; font-size: 18px; }
+.cw-card-text { color: var(--soft); font-size: 15px; }
+.cw-home-foot p { margin: 0 0 8px; }
+
+/* ── The book (screen 6) ── */
+.cw-book { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.cw-book-left { background: var(--desk); padding: 22px 24px 40px; }
+.cw-book-right { padding: 22px 24px 40px; }
+.cw-book-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-bottom: 14px; }
+.cw-book-top > :first-child { justify-self: start; }
+.cw-book-top > :nth-child(3) { justify-self: end; }
+.cw-book-top .cw-problem { grid-column: 1 / -1; }
+.cw-book-page { display: flex; align-items: center; gap: 8px; }
+.cw-book-page-label { font-weight: 700; font-size: 17px; }
+.cw-page-box { width: 4.5em; text-align: center; font-weight: 700; padding: 1px 8px; border: 1.5px solid #cbbd9f; border-radius: 9px; background: #fff; color: var(--ink); }
+.cw-printed {
+  background: var(--paper);
+  box-shadow: 0 2px 10px rgba(59, 45, 30, 0.16);
+  border-radius: 3px;
+  padding: 20px 26px 24px;
+  margin-bottom: 12px;
+  font: 15px/1.55 var(--page);
+  color: #2c2822;
+}
+.cw-printed p { margin: 0 0 5px; }
+.cw-book-left > a { font-size: 15px; }
+.cw-on-page { list-style: none; margin: 12px 0 10px; padding: 0; display: grid; gap: 6px; }
+.cw-on-page li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  font-size: 15.5px;
+}
+.cw-on-page .cw-person-name { text-align: left; font-size: 15.5px; }
+.cw-on-page .cw-person-line { font-size: 13.5px; }
+.cw-open { font-size: 14.5px; text-decoration: none; white-space: nowrap; }
+
+/* ── a person (screen 3) ── */
+.cw-banner { display: flex; align-items: center; gap: 14px; background: var(--amber-wash); border-bottom: 1px solid #ecd9a8; padding: 10px 24px; color: #4a3608; }
+.cw-banner p { margin: 0; }
+.cw-banner .cw-button { margin-left: auto; }
+.cw-qi { width: 30px; height: 30px; border-radius: 50%; background: var(--amber-ink); color: #fff; font: 700 17px/30px var(--sans); text-align: center; flex: none; }
+.cw-person { display: flex; flex-direction: column; }
+.cw-person-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.cw-person-main { padding: 22px 24px 40px; }
+.cw-person-main h1 { margin: 0; }
+.cw-person-book { border-left: 1px solid var(--rule); background: var(--cream); padding: 22px 24px 40px; }
+.cw-person-book .cw-quote blockquote { font-size: 15.5px; }
+.cw-life { color: var(--faint); font-size: 14.5px; margin: 2px 0 0; }
+.cw-facts { border-collapse: collapse; width: 100%; margin: 14px 0 18px; font-size: 16px; }
+.cw-facts th { text-align: left; font-weight: 400; color: var(--faint); width: 6em; padding: 8px 10px 8px 0; vertical-align: baseline; }
+.cw-facts td { padding: 8px 0; vertical-align: baseline; }
+.cw-facts td:last-child { text-align: right; padding-left: 10px; }
+.cw-facts tr { border-bottom: 1px solid var(--rule); }
+.cw-not-given { color: var(--faint); }
+/* The spec's family: one box a relation. */
+.cw-family { border-collapse: separate; border-spacing: 0 6px; width: 100%; margin: 2px 0 12px; font-size: 16px; }
+.cw-family th, .cw-family td { background: var(--card); border-block: 1px solid var(--rule); padding: 8px 12px; vertical-align: baseline; }
+.cw-family th { text-align: left; font-weight: 400; color: var(--faint); width: 6.5em; border-left: 1px solid var(--rule); border-radius: 12px 0 0 12px; }
+.cw-family td { border-right: 1px solid var(--rule); border-radius: 0 12px 12px 0; }
+.cw-family a { font-weight: 700; text-underline-offset: 3px; }
+.cw-family .cw-not-known { font-style: italic; color: var(--faint); }
+.cw-unnamed { color: var(--faint); font-style: italic; }
+.cw-worked { color: var(--faint); font-size: 14.5px; }
+.cw-three { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 0; }
+.cw-three .cw-button { font-size: 15px; padding: 8px 14px; }
+.cw-tell { margin: 14px 0 0; font-size: 16px; color: var(--soft); }
+.cw-places-link { margin-top: 18px; }
+.cw-left-out { padding: 12px 16px; margin: 12px 0; background: var(--terra-wash); border-radius: 12px; }
+
+/* ── dialogs (screen 4) ── */
+.cw-dialog-back { position: fixed; inset: 0; background: rgba(43, 38, 32, 0.35); z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 10vh; }
+.cw-dialog { width: 540px; max-height: 80vh; overflow: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; box-shadow: var(--shadow); padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 10px; }
+.cw-dialog-wide { width: 640px; }
+.cw-dialog:focus { outline: none; }
+.cw-dialog > * { margin: 0; }
+.cw-dialog .cw-from { font: 700 12.5px var(--sans); color: var(--terra); text-transform: uppercase; letter-spacing: 0.04em; }
+.cw-dialog h2 { font-size: 22px; line-height: 1.2; }
+.cw-dialog p { color: var(--soft); font-size: 15.5px; line-height: 1.5; }
+.cw-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+/* A row whose send is on its way: its buttons dim after a moment, so a quick save does not flicker. */
+[aria-busy="true"] > .cw-button { opacity: 0.55; cursor: progress; transition: opacity 0.15s 0.25s; }
+.cw-input { width: 100%; border: 1.5px solid var(--rule); border-radius: 10px; padding: 7px 11px; background: #fff; color: var(--ink); font-size: 16px; }
+.cw-input:focus { border-color: var(--terra); outline: 0; box-shadow: 0 0 0 3px var(--terra-wash); }
+.cw-form { display: flex; flex-direction: column; gap: 10px; }
+.cw-field { display: flex; flex-direction: column; gap: 3px; flex: 1 1 0; }
+.cw-field > span { font-weight: 700; color: var(--faint); font-size: 13.5px; }
+.cw-field-pair { display: flex; gap: 10px; }
+.cw-form > .cw-field { flex: none; }
+.cw-wide-input { width: 100%; }
+.cw-pick-list { max-height: 40vh; overflow: auto; }
+.cw-dialog .cw-person-row { border-color: var(--rule); }
+.cw-dialog .cw-person-row.cw-picked { border-color: var(--terra); }
+.cw-message { resize: vertical; min-height: 110px; line-height: 1.45; }
+
+/* ── the quick questions (screen 5) ── */
+.cw-walk { padding: 26px 28px 40px; }
+.cw-walk-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; font-weight: 700; color: var(--soft); }
+.cw-question h1 { margin-bottom: 6px; }
+.cw-question-pages { display: grid; gap: 18px; margin-bottom: 20px; }
+.cw-question-pages.cw-two { grid-template-columns: 1fr 1fr; }
+.cw-question-pages:not(.cw-two) { max-width: 820px; }
+.cw-page-head { font: 700 15px var(--sans); color: var(--faint); margin: 0 0 8px; }
+.cw-answers { display: flex; gap: 10px; flex-wrap: wrap; }
+.cw-effect { margin: 14px 0 0; font-size: 15px; color: var(--soft); }
+
+/* ── our team's tools ── */
+.cw-team-tools { margin-top: 24px; padding: 16px 18px; background: var(--sage-wash); border-radius: 14px; }
+.cw-rel-list { list-style: none; margin: 0; padding: 0; }
+.cw-rel-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.cw-rel-label { width: 8em; color: var(--sage-ink); font-weight: 700; }
+.cw-rel-name { flex: 1; }
+.cw-radios { display: flex; gap: 18px; flex-wrap: wrap; }
+.cw-radios label { display: flex; align-items: center; gap: 6px; }
+.cw-picker { margin: 10px 0; }
+
+/* ── My changes ── */
+.cw-changes { padding: 26px 28px 40px; }
+.cw-change-list { list-style: none; margin: 18px 0; padding: 0; }
+.cw-change-list li { display: flex; align-items: baseline; gap: 18px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.cw-change-time { width: 13em; flex: none; color: var(--faint); font-size: 15px; }
+.cw-change-text { flex: 1; display: flex; flex-direction: column; }
+.cw-change-note { color: var(--faint); font-size: 15px; }
+.cw-bad { color: var(--terra-dark); font-weight: 700; }
+.cw-undone .cw-change-label { color: var(--faint); text-decoration: line-through; }
+.cw-foot { color: var(--faint); margin-top: 24px; font-size: 15px; }
+.cw-none { color: var(--soft); }
+.cw-wait { color: var(--soft); }
+
+/* ── messages to our team (D31): under My changes, and our team's list ── */
+.cw-changes h2 { font-size: 20px; margin: 26px 0 4px; }
+.cw-your-messages { margin-top: 34px; }
+.cw-messages { list-style: none; margin: 12px 0; padding: 0; }
+.cw-message { padding: 14px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+.cw-message > p { margin: 0; }
+.cw-message-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--faint); font-size: 15px; }
+.cw-message-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 17px; }
+.cw-message-answer { background: var(--sage-wash); color: var(--sage-ink); border-radius: 10px; padding: 8px 12px; white-space: pre-wrap; }
+.cw-message > .cw-button { align-self: flex-start; }
+.cw-answer { display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
+.cw-answer label { font-weight: 700; font-size: 15px; color: var(--soft); }
+.cw-answer textarea { resize: vertical; }
+.cw-team-strip a { color: inherit; margin-left: 4px; }
+
+/* ── Download (screen 7) ── */
+.cw-download { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 26px; align-items: start; padding: 26px 28px 40px; }
+.cw-download-under { margin-top: 10px; }
+.cw-tip { margin-top: 18px; background: var(--amber-wash); border-radius: 16px; padding: 14px 16px; font-size: 16px; color: #5b3d08; }
+.cw-good-to-know { border: 1.5px solid var(--rule); border-radius: 18px; padding: 18px 20px; background: var(--cream); font-size: 16px; }
+.cw-good-to-know h2 { font-size: 22px; margin-bottom: 8px; }
+.cw-good-to-know p { color: var(--soft); margin-bottom: 10px; }
+.cw-good-to-know ul { margin: 0 0 12px; padding-left: 20px; }
+.cw-good-to-know li { margin-bottom: 5px; }
+.cw-good-to-know p:last-child { margin: 0; }
+
+/* ── How we put people together (screen 8) ── */
+.cw-together { display: grid; grid-template-columns: 268px minmax(0, 1fr); }
+.cw-together-list { background: var(--cream); border-right: 1px solid var(--rule); padding: 22px 24px 40px; display: grid; gap: 7px; align-content: start; }
+.cw-together-list > * { margin: 0; }
+.cw-together-list h2 { font: 700 15px/1.4 var(--sans); color: var(--soft); }
+.cw-together-list .cw-input { font-size: 14.5px; padding: 6px 10px; border-radius: 9px; }
+.cw-together-people { list-style: none; padding: 0 2px 0 0; display: grid; gap: 7px; align-content: start; max-height: min(62vh, 560px); overflow-y: auto; overscroll-behavior: contain; }
+.cw-more-below { margin: 2px 0 6px; font-size: 14px; }
+.cw-together-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%;
+  text-align: left; border: 1.5px solid var(--rule); border-radius: 12px; padding: 8px 11px; background: var(--card);
+  color: var(--ink); font-size: 15px; cursor: pointer;
+}
+@media (hover: hover) { .cw-together-row:hover { border-color: var(--terra); } }
+.cw-together-row[aria-current="true"] { border-color: var(--terra); background: var(--terra-wash); font-weight: 700; }
+.cw-together-row .cw-person-name { font-weight: inherit; font-size: 15px; }
+.cw-together-row .cw-person-line { color: var(--faint); font: 700 13px var(--sans); white-space: nowrap; }
+.cw-together-walk { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.cw-together-person { padding: 22px 24px 40px; }
+.cw-together-person h1 { font-size: 26px; }
+.cw-together-person > .cw-why { margin-bottom: 12px; }
+.cw-place-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.cw-place { border: 1.5px solid var(--rule); border-radius: 14px; padding: 11px 12px; display: grid; gap: 8px; align-content: start; background: var(--card); }
+.cw-place.cw-moving { border-color: var(--terra); box-shadow: 0 0 0 3px var(--terra-wash); }
+.cw-place-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cw-place .cw-quote { margin: 0; }
+.cw-place .cw-quote blockquote, .cw-move .cw-quote blockquote { font-size: 14px; line-height: 1.5; padding: 9px 11px; }
+.cw-place-caption { color: var(--soft); font-size: 13.5px; margin: 0; }
+.cw-place-own { color: var(--sage-ink); font-size: 13.5px; margin: 0; }
+.cw-move, .cw-add-place { margin-top: 12px; background: var(--card); border: 1.5px solid var(--terra); border-radius: 16px; padding: 14px 16px; box-shadow: var(--lift); }
+.cw-move h3, .cw-add-place h3 { margin: 0 0 8px; }
+.cw-move-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.cw-move .cw-pick-list { margin-top: 8px; display: grid; gap: 5px; }
+.cw-move .cw-person-row { border-color: var(--rule); font-size: 13.5px; padding: 7px 10px; border-radius: 10px; }
+.cw-move .cw-person-row.cw-picked { border-color: var(--terra); }
+.cw-move .cw-person-name { font-size: 14.5px; }
+.cw-move .cw-person-line { font-size: 13.5px; }
+.cw-new-person { display: block; width: 100%; text-align: left; border: 1.5px solid var(--rule); border-radius: 10px; padding: 7px 10px; background: var(--card); color: var(--ink); cursor: pointer; }
+.cw-new-person.cw-picked { border-color: var(--terra); background: var(--terra-wash); }
+@media (hover: hover) { .cw-new-person:hover { border-color: var(--terra); background: var(--terra-wash); } }
+.cw-says-head { margin: 0 0 6px; font-size: 14px; color: var(--soft); }
+.cw-move .cw-effect, .cw-move p { font-size: 14px; line-height: 1.45; }
+.cw-together-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.cw-place-results { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; max-height: 420px; overflow-y: auto; }
+.cw-place-result { display: grid; grid-template-columns: auto auto 1fr; gap: 6px 10px; align-items: start; background: var(--card); border: 1.5px solid var(--rule); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+.cw-place-result.cw-picked { border-color: var(--terra); background: var(--terra-wash); }
+.cw-place-result .cw-quote { grid-column: 1 / -1; margin: 0; }
+.cw-place-now { grid-column: 1 / -1; color: var(--soft); font-size: 14px; }
+
+/* ── smaller screens: a tablet narrows the panels, a phone stacks them (24 December, the owner's call) ──
+   Owners get their link by email and many open it first on a phone. Below 720 px every two-panel screen is one
+   column, read top to bottom in the order the desktop reads left to right; a dialog fills the screen. */
+@media (pointer: coarse) {
+  /* A finger, not a mouse: every button at least 40 px tall. */
+  .cw-button, .cw-tab, .cw-person-row, .cw-together-row, .cw-new-person { min-height: 40px; }
+  .cw-sm { padding-block: 8px; }
+  /* A tap shows itself while the finger is down, in place of a hover colour. */
+  a, button { -webkit-tap-highlight-color: transparent; }
+  .cw-button:active, .cw-tab:active, .cw-card:active, .cw-person-row:active, .cw-together-row:active,
+  .cw-new-person:active, .cw-place-result:active { filter: brightness(0.93); }
+}
+
+@media (max-width: 1023px) {
+  .cw-bar { gap: 12px; padding: 10px 16px; }
+  .cw-wordmark { font-size: 22px; }
+  .cw-tab { padding: 7px 12px; }
+  .cw-bar-right { gap: 10px; }
+  .cw-find-box { width: 190px; }
+  .cw-together { grid-template-columns: 230px minmax(0, 1fr); }
+  .cw-together-list, .cw-together-person { padding-inline: 18px; }
+  .cw-place-row, .cw-move-cols { grid-template-columns: minmax(0, 1fr); }
+  .cw-download { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 719px) {
+  body { font-size: 16px; }
+  h1 { font-size: 26px; }
+  .cw-why { font-size: 16px; }
+
+  /* The bar in two rows, scrolling with the page: the wordmark and Undo, then the tabs, then Find a person. */
+  .cw-top { position: static; }
+  .cw-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "mark undo" "tabs tabs" "find find";
+    gap: 10px;
+    padding: 10px 14px 12px;
+  }
+  .cw-bar-right { display: contents; }
+  .cw-wordmark { grid-area: mark; align-self: center; }
+  .cw-undo { grid-area: undo; }
+  .cw-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .cw-tab { text-align: center; padding: 8px 4px; }
+  .cw-find { grid-area: find; }
+  .cw-find-box { width: 100%; font-size: 16px; padding: 9px 14px; }
+  .cw-find-list { left: 0; right: 0; width: auto; max-height: 65vh; }
+  .cw-undo-menu { position: fixed; left: 12px; right: 12px; top: 64px; min-width: 0; max-width: none; z-index: 25; }
+  .cw-undo .cw-problem { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+  .cw-team-strip { padding-inline: 14px; }
+  /* Our team's relatives: the label and the name on one line, Change… and Remove under the name. */
+  .cw-rel-row { flex-wrap: wrap; row-gap: 6px; }
+  .cw-rel-label { width: 6.5em; }
+  .cw-rel-name { flex: 1 1 calc(100% - 6.5em - 10px); min-width: 0; }
+  .cw-rel-name + .cw-button { margin-left: calc(6.5em + 10px); }
+  /* The bar scrolls away on a phone, so the updating line floats at the foot of the screen, where a thumb is. */
+  .cw-status {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 20;
+    padding: 11px 16px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(43, 38, 32, 0.18);
+    border: 1px solid var(--rule);
+  }
+
+  /* My tree */
+  .cw-home { padding: 24px 16px 32px; }
+  .cw-home-ask { font-size: 22px; }
+  .cw-sbox { padding-left: 14px; }
+  .cw-sbox input { font-size: 17px; }
+  .cw-cards { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+
+  /* A person: the banner's button under its words; the page from the book under the person. */
+  .cw-banner { flex-wrap: wrap; padding: 10px 14px; gap: 8px 12px; }
+  .cw-banner p { flex: 1 1 calc(100% - 46px); }
+  .cw-banner .cw-button { margin-left: 42px; }
+  .cw-person-grid { grid-template-columns: minmax(0, 1fr); }
+  .cw-person-main { padding: 18px 16px 24px; }
+  .cw-person-book { border-left: 0; border-top: 1px solid var(--rule); padding: 18px 16px 32px; }
+  .cw-facts th, .cw-family th { width: 5.6em; }
+  .cw-three .cw-button { flex: 1 1 auto; }
+
+  /* Dialogs fill the screen, their buttons always in reach at the bottom. */
+  .cw-dialog-back { padding-top: 0; align-items: stretch; }
+  .cw-dialog, .cw-dialog-wide { width: 100%; max-height: none; height: 100%; border-radius: 0; border: 0; padding: 18px 16px 20px; }
+  .cw-dialog > .cw-dialog-actions { margin-top: auto; padding-top: 10px; }
+  .cw-dialog > .cw-dialog-actions .cw-button { flex: 1 1 0; }
+  /* A date is short, a place is long: the place box takes the wider share. */
+  .cw-field-pair > .cw-field:first-child { flex: 2 1 0; }
+  .cw-field-pair > .cw-field:last-child { flex: 3 1 0; }
+  .cw-confirm { left: 12px; right: 12px; transform: none; width: auto; top: 16vh; padding: 18px; }
+
+  /* The quick questions: one page under the other, the answers as wide buttons. */
+  .cw-walk { padding: 18px 16px 32px; }
+  .cw-walk-top { flex-wrap: wrap; margin-bottom: 14px; }
+  .cw-question-pages.cw-two { grid-template-columns: minmax(0, 1fr); }
+  .cw-answers { flex-direction: column; }
+  .cw-answers .cw-button { width: 100%; }
+
+  /* The book: the page, then the people on it. */
+  .cw-book { grid-template-columns: minmax(0, 1fr); }
+  .cw-book-left { padding: 14px 12px 20px; }
+  .cw-book-right { padding: 18px 16px 32px; }
+  /* Previous and Next on one row, the page box under them. */
+  .cw-book-top { grid-template-columns: 1fr 1fr; grid-template-areas: "prev next" "page page"; gap: 8px; }
+  .cw-book-top > :first-child { grid-area: prev; }
+  .cw-book-top > :nth-child(2) { grid-area: page; justify-self: center; }
+  .cw-book-top > :nth-child(3) { grid-area: next; }
+  .cw-book-page-label { font-size: 15px; }
+  .cw-printed { padding: 16px 16px 18px; }
+
+  /* My changes: the time over the change. */
+  .cw-changes { padding: 18px 16px 32px; }
+  .cw-change-list li { flex-wrap: wrap; gap: 4px 12px; }
+  .cw-change-time { width: 100%; }
+
+  /* Download */
+  .cw-download { padding: 18px 16px 32px; gap: 18px; }
+
+  /* How we put people together: the list above the person, kept short. */
+  .cw-together { grid-template-columns: minmax(0, 1fr); }
+  .cw-together-list { border-right: 0; border-bottom: 1px solid var(--rule); padding: 16px; }
+  .cw-together-list .cw-input { font-size: 16px; }
+  .cw-together-people { max-height: 34vh; }
+  .cw-together-person { padding: 18px 16px 32px; }
+  .cw-together-actions { flex-direction: column; align-items: flex-start; }
+}

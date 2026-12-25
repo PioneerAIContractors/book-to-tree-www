@@ -39,7 +39,11 @@ Internal working notes. `_config.yml` keeps this file off the published site.
   Volume III). Its GEDCOM dates were standardized by hand on 2026-10-12, ahead of the export
   doing it itself (book-to-tree#1181).
 - **Hosting:** GitHub Pages from `PioneerAIContractors/book-to-tree-www`, at book2tree.com
-  (registered at GoDaddy). The repo is public. Static HTML/CSS, no build step.
+  (registered at GoDaddy). The repo is public. Static HTML/CSS, no build step. The workbench app
+  in `app/` is not served by Pages: it runs on its own box at `app.book2tree.com`.
+- **The workbench:** where an owner reads the family tree our team reviewed, fixes it and
+  downloads it. Its code is in `app/`, and `app/README.md` is its doc. Nothing on this page links
+  to it yet.
 - **Name:** book2tree, matching the domain. In the wordmark the "2" is a terracotta copperplate
   script (Pinyon Script), the hand of old family registers.
 - **Design:** direction C, "Family Tree": warm cream with sage and terracotta, Fraunces headings,

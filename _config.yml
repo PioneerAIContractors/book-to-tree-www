@@ -1,6 +1,11 @@
 # GitHub Pages runs this repo through Jekyll. Keep internal notes off the public site.
 exclude:
+  # The workbench plan, kept for the people building the site, not published on it.
+  - docs/
   - BRIEF.md
   - README.md
   - DESIGN.md
   - CLAUDE.md
+  # The workbench app and its local plan: the app is served from app.book2tree.com, never from this site.
+  - app/
+  - book2tree-workbench-plan/

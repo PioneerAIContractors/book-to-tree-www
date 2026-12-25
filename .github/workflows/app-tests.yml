@@ -1,0 +1,91 @@
+# The workbench app's tests (app/README.md, "CI"). The coming-soon page is published by GitHub Pages and has no
+# build here.
+name: app tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "assets/site.css"
+      - "assets/fonts/**"
+      - "_config.yml"
+      - ".gitignore"
+      - ".github/workflows/app-tests.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - "assets/site.css"
+      - "assets/fonts/**"
+      - "_config.yml"
+      - ".gitignore"
+      - ".github/workflows/app-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    # The pipeline is a private repo, read with a deploy key held as this repo's secret. A fork's pull request
+    # gets no secrets, so the job runs only for a push or a pull request from this repo.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      # Throwaway credentials for the job's own container, not a secret: with it, test_store_pg_live.py runs
+      # rather than skips.
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: b2t_test
+          POSTGRES_PASSWORD: b2t_test
+          POSTGRES_DB: b2t_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U b2t_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the pinned pipeline commit
+        id: pin
+        run: echo "commit=$(tr -d '[:space:]' < app/PIPELINE_COMMIT)" >> "$GITHUB_OUTPUT"
+      - name: Check out the pipeline at that commit
+        uses: actions/checkout@v4
+        with:
+          repository: PioneerAIContractors/book-to-tree
+          ref: ${{ steps.pin.outputs.commit }}
+          path: app/pipeline
+          ssh-key: ${{ secrets.PIPELINE_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - name: Install the pipeline's environment and the app
+        run: app/scripts/get_pipeline.sh
+      - name: Tests
+        env:
+          CUSTOMER_TEST_DATABASE_URL: postgresql://b2t_test:b2t_test@localhost:5432/b2t_test
+        run: app/py -m pytest app/backend/tests -q
+      - name: Ruff
+        run: app/py -m ruff check app/backend
+      - name: The pipeline is untouched
+        run: test -z "$(git -C app/pipeline status --porcelain)"
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/frontend/package-lock.json
+      - run: npm ci
+      - run: npx vitest run
+      - run: npm run build
+      - run: npm run lint
