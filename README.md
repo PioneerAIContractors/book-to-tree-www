@@ -1,7 +1,7 @@
 # book-to-tree-www
 
 The coming-soon page for book2tree (https://book2tree.com), served by GitHub Pages. `BRIEF.md` says what the page
-says and why.
+says and why. `terms.html` holds the terms, refund policy and privacy terms; the price is in both pages.
 
 - **Preview locally:** `python3 -m http.server 8000`, then open http://localhost:8000. Opening
   `index.html` as a file shows everything except the sample excerpts, which are loaded from

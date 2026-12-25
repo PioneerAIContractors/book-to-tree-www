@@ -98,6 +98,7 @@ a:hover { color: var(--terra-dark); }
 
 /* ---------- hero ---------- */
 .hero { text-align: center; padding-top: 40px; }
+
 .hero h1 { max-width: 14.5em; margin: 0 auto 22px; }
 /* "family tree" sits on a highlighter swash, like the family marked on the page below */
 .hl { position: relative; z-index: 0; white-space: nowrap; }
@@ -149,6 +150,19 @@ a:hover { color: var(--terra-dark); }
 /* The hidden summary cell is each row's last child, so the Died column needs the
    last-column padding rule spelled out or the table's columns shift. */
 #sample-rows td:nth-child(4) { padding-right: 0; }
+
+/* ---------- price ---------- */
+.price { padding: 30px; text-align: center; }
+.price-main { font-size: 1.2rem; margin: 0 0 18px; }
+.price-examples { list-style: none; margin: 0 auto 18px; padding: 0; max-width: 15em; }
+.price-examples li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.price-note { margin: 0; color: var(--soft); }
+
+/* ---------- terms page ---------- */
+.legal-page { padding-top: 40px; padding-bottom: 56px; }
+.legal-page h1 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+.legal-page h2 { font-size: 1.5rem; margin: 40px 0 12px; }
+.legal-page .updated { color: var(--soft); }
 
 /* ---------- sections ---------- */
 .section { padding-top: 104px; }
