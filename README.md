@@ -1,6 +1,6 @@
 # book-to-tree-www
 
-The coming-soon page for book2tree (https://book2tree.com), served by GitHub Pages. `BRIEF.md` says what the page
+The home page of book2tree (https://book2tree.com), served by GitHub Pages. `BRIEF.md` says what the page
 says and why. `terms.html` holds the terms, refund policy and privacy terms; the price is in both pages.
 
 - **Preview locally:** `python3 -m http.server 8000`, then open http://localhost:8000. Opening
@@ -8,8 +8,9 @@ says and why. `terms.html` holds the terms, refund policy and privacy terms; the
   `sample/`.
 - **Publish:** GitHub Pages deploys `main` / `(root)` on every push. The `CNAME` file holds the
   custom domain, book2tree.com; keep it, or Pages drops the domain.
-- **Sign-ups:** the three "Notify me" links go to the Google Form at
-  https://forms.gle/DX1Hvcd5wsC8ZeZDA; responses land in its linked Google Sheet.
+- **Uploads:** both "Upload your book" buttons go to the app, https://app.book2tree.com/upload, and "Sign in" goes to
+  https://app.book2tree.com. Until the site opened, "Notify me" links went to the Google Form at
+  https://forms.gle/DX1Hvcd5wsC8ZeZDA; its responses are in its linked Google Sheet.
 - **Fonts are self-hosted** (`assets/fonts.css`, `assets/fonts/` with their OFL licenses), so
   a visit sends nothing to Google. `_src/vendor_fonts.py` re-downloads them if they change.
 - **Internal notes stay off the site.** Pages builds with Jekyll, which skips `_src/` and

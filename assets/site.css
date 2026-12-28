@@ -1,4 +1,4 @@
-/* book2tree coming-soon page, direction C ("Family Tree"): warm cream, sage and terracotta,
+/* book2tree home page, direction C ("Family Tree"): warm cream, sage and terracotta,
    Fraunces headings and Nunito Sans text. Large type and strong contrast for older eyes.
 
    WCAG contrast of the main pairs (computed):
@@ -90,6 +90,9 @@ a:hover { color: var(--terra-dark); }
 .brand { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 14px; min-width: 0; }
 .by { margin: 0; font-size: 0.9rem; color: var(--soft); white-space: nowrap; }
 .by a { font-weight: 700; display: inline-block; padding: 12px 2px; margin: -12px -2px; }
+/* the way back in, for someone who has uploaded a book */
+.sign-in { display: inline-block; padding: 12px 4px; margin: -12px -4px; font-weight: 700; white-space: nowrap; }
+/* the pill on the link-preview image (_src/make_social_card.py) */
 .soon {
   font-size: 0.85rem; font-weight: 700; letter-spacing: 0.03em;
   color: var(--sage-ink); background: var(--sage-pale);
@@ -122,7 +125,7 @@ a:hover { color: var(--terra-dark); }
 .button:hover { background: var(--terra-dark); color: #fffbf5; }
 .button:active { transform: translateY(1px); }
 .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 999px; }
-/* the quieter button, for anything that isn't the sign-up */
+/* the quieter button, for anything that isn't the upload */
 .button-line { background: transparent; color: var(--terra); box-shadow: inset 0 0 0 2px var(--terra); }
 .button-line:hover { background: var(--terra); color: #fffbf5; }
 
@@ -356,7 +359,6 @@ tbody tr:last-child td { border-bottom: 0; }
   .site-header { padding-top: 12px; }
   .wordmark { font-size: 1.35rem; }
   .mark { width: 32px; height: 32px; }
-  .soon { font-size: 0.8rem; padding: 5px 12px; }
   .hero { padding-top: 24px; }
   .lede { font-size: 1.05rem; }
   .button { display: flex; width: 100%; padding-left: 20px; padding-right: 20px; }

@@ -64,6 +64,12 @@ Internal working notes. `_config.yml` keeps this file off the published site.
 - **Uploads:** up to 2 GB.
 - **Terms:** terms.html (terms, refunds, privacy), linked from the footer and the FAQ.
 
+## Changed for the opening (supersedes the lines above where they differ)
+
+- **Call to action:** "Upload your book", twice, to https://app.book2tree.com/upload. The "Notify me" links and every
+  "Opens January" are gone. The header has "Sign in", for someone coming back to their tree.
+- **Link-preview image:** its pill shows the price in place of the opening date.
+
 ## Facts the page may rely on (checked against book-to-tree, 2026-10-06)
 
 - **Input:** a scanned PDF, meaning each page is an embedded image. A born-digital PDF with
