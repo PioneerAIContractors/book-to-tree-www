@@ -40,9 +40,9 @@ Internal working notes. `_config.yml` keeps this file off the published site.
   doing it itself (book-to-tree#1181).
 - **Hosting:** GitHub Pages from `PioneerAIContractors/book-to-tree-www`, at book2tree.com
   (registered at GoDaddy). The repo is public. Static HTML/CSS, no build step. The workbench app
-  in `app/` is not served by Pages: it runs on its own box at `app.book2tree.com`.
+  is not in this repo: it runs on its own box at `app.book2tree.com`.
 - **The workbench:** where an owner reads the family tree our team reviewed, fixes it and
-  downloads it. Its code is in `app/`, and `app/README.md` is its doc. Nothing on this page links
+  downloads it. Its code is in the private repo `book-to-tree-app`. Nothing on this page links
   to it yet.
 - **Name:** book2tree, matching the domain. In the wordmark the "2" is a terracotta copperplate
   script (Pinyon Script), the hand of old family registers.
