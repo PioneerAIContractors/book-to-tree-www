@@ -1,0 +1,1176 @@
+﻿image,id,level,relationship,child_number,name,inferred_surname,inferred_from_id,father_id,mother_id,sex,birth_date,birth_place,christening_date,christening_place,death_date,death_place,death_age,burial_date,burial_place,marriage_1_date,marriage_1_place,marriage_1_officiator,spouse_1_id,marriage_2_date,marriage_2_place,marriage_2_officiator,spouse_2_id,marriage_3_date,marriage_3_place,marriage_3_officiator,spouse_3_id,baptized_date,endowed_date,sealed_to_parents_date,sealed_to_spouse_date,notes
+5,005-1-GEN,,,,NATHAN DANE DODGE,,,,,M,,,,,,,,,,,,,005-2-GEN,,,,,,,,,,,,,
+5,005-2-GEN,,wife,,SARAH (SHEPHERD) DODGE,,,,,F,,,,,,,,,,,,,005-1-GEN,,,,,,,,,,,,,
+5,005-3-GEN,,,,MARY A. (DODGE) PARSONS,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Author of notes in book.
+6,006-1-GEN,,,,Nathan Dane Dodge,,,,,M,,,,,,,,,,,,,006-2-GEN,,,,,,,,,,,,,"Subject of the genealogy book. Paternal grandmother Hannah (Whittredge) Dodge, maternal grandmother Hannah (Ellingwood) Dane."
+6,006-2-GEN,,,,Sarah (Shepherd) Dodge,,,,,F,,,,,,,,,,,,,006-1-GEN,,,,,,,,,,,,,Wife of Nathan Dane Dodge.
+6,006-3-GEN,,,,Hannah (Whittredge) Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Paternal grandmother of Nathan Dane Dodge.
+6,006-4-GEN,,,,Hannah (Ellingwood) Dane,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Maternal grandmother of Nathan Dane Dodge.
+7,007-1-GEN,,,,J. T. Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of Dodge Family; acknowledged in introduction.
+7,007-2-GEN,,,,W. F. Abbot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Worcester; acknowledged in introduction.
+7,007-3-GEN,,,,A. A. Galloupe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Beverly; acknowledged in introduction.
+7,007-4-GEN,,,,Geo. Fr. Dow,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Topsfield; acknowledged in introduction.
+7,007-5-GEN,,,,Geo. B. Blodgette,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Rowley; acknowledged in introduction.
+7,007-6-GEN,,,,Miss Laura A. Marston,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Deerfield, N. H.; acknowledged in introduction."
+7,007-7-GEN,,,,Miss Mary Arvedson,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Of Salem; acknowledged in introduction.
+7,007-8-GEN,,,,Hon. R. S. Rantoul,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Acknowledged in introduction.
+7,007-9-GEN,,,,Ezra D. Hines,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Assistant Registrar of Probate; acknowledged in introduction.
+7,007-10-GEN,,,,NATHAN DANE DODGE,,,,,M,"Dec. 11, 1808","Linebrook Parish, Ipswich, Massachusetts",,,,,,,,,,,,,,,,,,,,,,,,Subject of sketch in Part I.
+7,007-11-GEN,,,,Pingree,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Former owner of farm.
+7,007-12-GEN,,,,Dr. Calef,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Person from whom Nathan Dane Dodge's parents bought the farm.
+8,008-1-GEN,,husband,,Nathan Dane Dodge,,,,,M,,,,,"June 6, 1890",,,,Newburyport,"May 30, 1829",,Rev. Daniel Fitz,008-3-GEN,,,,,,,,,,,,,Funeral address by Rev. Wm. P. Alcott. Golden wedding celebrated in 1879. Father of eleven children.
+8,008-2-GEN,,,,Rev. Daniel Fitz,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Afterwards Dr. Fitz. Officiated marriage of Nathan Dane Dodge and Sarah Shepherd.
+8,008-3-GEN,,wife,,Sarah Shepherd,,,008-4-GEN,008-5-GEN,F,,"Deerfield, N. H.",,,,,,,,"May 30, 1829",,Rev. Daniel Fitz,008-1-GEN,,,,,,,,,,,,,Daughter of John and Catharine (Howe) Shepherd.
+8,008-4-GEN,,,,John Shepherd,,,,,M,,,,,,,,,,,,,008-5-GEN,,,,,,,,,,,,,
+8,008-5-GEN,,,,Catharine Howe,,,,,F,,,,,,,,,,,,,008-4-GEN,,,,,,,,,,,,,
+8,008-6-GEN,,,,Rev. Wm. P. Alcott,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Pastor who spoke at Nathan Dane Dodge's funeral.
+8,008-7-GEN,,,,Joseph T. Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author of Dodge Family, 1629-1894."
+8,008-8-GEN,,,,William,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother of Richard¹.
+8,008-9-GEN,,,,John Dodge,,,,,M,,,,,,,,,,,,,008-10-GEN,,,,,,,,,,,,,"Lived in Somersetshire, England."
+8,008-10-GEN,,wife,,Margaret Dodge,,,,,F,,,,,,,,,,,,,008-9-GEN,,,,,,,,,,,,,Wife of John Dodge.
+8,008-11-GEN,,,1,Richard Dodge,,,008-9-GEN,008-10-GEN,M,about 1602,,,,"15 June, 1671",,,,,,,,008-15-GEN,,,,,,,,,,,,,"Emigrated in 1638; lived in North Beverly, Mass. Direct ancestor."
+8,008-12-GEN,,,2,William Dodge,,,008-9-GEN,008-10-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Emigrated to America.
+8,008-13-GEN,,,3,Michael Dodge,,,008-9-GEN,008-10-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+8,008-14-GEN,,,4,Mary Dodge,,,008-9-GEN,008-10-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+8,008-15-GEN,,wife,,Edith Dodge,,,,,F,about 1603,,,,"27 June, 1678",,,,,,,,008-11-GEN,,,,,,,,,,,,,Wife of Richard Dodge¹.
+8,008-16-GEN,,,,John Dodge,,,008-11-GEN,008-15-GEN,M,,,"Dec. 29, 1631",England,"Oct. 11, 1711",,,,,,,,008-17-GEN,,,,,,,,,,,,,Title Lieutenant; deputy to General Court; selectman. Lived in Wenham.
+8,008-17-GEN,,wife,,Sarah Dodge,,,,,F,,,,,"Feb. 8, 1705-6",,,,,,,,008-16-GEN,,,,,,,,,,,,,Wife of John².
+8,008-18-GEN,,,,Andrew Dodge,,,008-16-GEN,008-17-GEN,M,"Oct. 29, 1676",,,,"Feb. 17, 1747-8",,,,,,,,008-19-GEN,1704,,,008-20-GEN,"14 Jan., 1735-6",,,008-23-GEN,,,,,Youngest son of John².
+8,008-19-GEN,,1st wife,,Hannah Fisk,,,,,F,,,,,,,,,,,,,008-18-GEN,,,,,,,,,,,,,
+8,008-20-GEN,,2nd wife,,Sarah Andrews,,,008-21-GEN,008-22-GEN,F,,,,,"June 6, 1734",,60th year,,,1704,,,008-18-GEN,,,,,,,,,,,,,Daughter of Daniel and Sarah (Porter) Andrews or Andros.
+8,008-21-GEN,,,,Daniel Andrews,,,,,M,,,,,,,,,,,,,008-22-GEN,,,,,,,,,,,,,Also recorded as Andros.
+8,008-22-GEN,,,,Sarah Porter,,,,,F,,,,,,,,,,,,,008-21-GEN,,,,,,,,,,,,,
+8,008-23-GEN,,3rd wife,,Ellinor Edwards,,,,,F,,,,,,,,,,"14 Jan., 1735-6",,,008-18-GEN,,,,,,,,,,,,,
+8,008-24-GEN,,,4,Thomas Dodge,,,008-18-GEN,008-20-GEN,M,"Feb. 12, 1707-8",North Beverly,,,"Aug. 29, 1754",Hamlet Parish,,,,"April 2, 1731",,,008-25-GEN,,,,,,,,,,,,,"Third son, fourth child of Andrew³ and Sarah (Andrews) Dodge."
+8,008-25-GEN,,wife,,Elizabeth Dodge,,,008-26-GEN,008-27-GEN,F,,,,,,,,,,"April 2, 1731",,,008-24-GEN,,,,,,,,,,,,,Daughter of Jonathan³ and Jerusha Rayment.
+8,008-26-GEN,,,,Jonathan,,,,,M,,,,,,,,,,,,,008-27-GEN,,,,,,,,,,,,,
+8,008-27-GEN,,,,Jerusha Rayment,,,,,F,,,,,,,,,,,,,008-26-GEN,,,,,,,,,,,,,Born Woodbury.
+8,008-28-GEN,,,1,Luke Dodge,,,008-24-GEN,008-25-GEN,M,"Aug., 1738",,,,"March 15, 1827",,,,,"Dec. 6, 1760",,Rev. J. Champney,008-30-GEN,,,,,,,,,,,,,"Eldest son of Thomas. Athletic, fine wrestler, strong and active at ninety."
+8,008-29-GEN,,,,Rev. J. Champney,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Officiated marriage of Luke Dodge and Hannah Whittredge.
+8,008-30-GEN,,wife,,Hannah Whittredge,,,,,F,,,,,,,,,,"Dec. 6, 1760",,Rev. J. Champney,008-28-GEN,,,,,,,,,,,,,
+8,008-31-GEN,,,1,Thomas Dodge,,,008-28-GEN,008-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Eldest child of Luke. Served as a soldier in the Revolution and in the Navy in the 1812 war.
+9,009-1-GEN,,,,Andrew Dodge,,,,,M,,,"Oct. 6, 1771",Hamlet Parish (now Hamilton),"Sept. 22, 1838","Linebrook Parish, Ipswich",,,,"May 25, 1797",Ipswich,Rev. Dr. Dana,009-2-GEN,,,,,,,,,,,,,"Published intention of marriage Oct. 15, 1796. Son of Luke, Thomas, Andrew, John, Richard."
+9,009-2-GEN,,,,Elizabeth Dane,,,,009-15-GEN,F,,,,,,,,,,"May 25, 1797",Ipswich,Rev. Dr. Dana,009-1-GEN,,,,,,,,,,,,,
+9,009-3-GEN,,,,Rev. Dr. Dana,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Performed marriage ceremony for Andrew Dodge and Elizabeth Dane.
+9,009-4-GEN,,,1,Samuel Dane Dodge,,,009-1-GEN,009-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,009-5-GEN,,,2,Eliza Dodge,,,009-1-GEN,009-2-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,009-6-GEN,,,3,Luke Dodge,,,009-1-GEN,009-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,009-7-GEN,,,4,Hervey Dodge,,,009-1-GEN,009-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,009-8-GEN,,,5,Nathan Dane Dodge,,,009-1-GEN,009-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the ancestry section.
+9,009-9-GEN,,,6,Livermore Dodge,,,009-1-GEN,009-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,009-10-GEN,,,,Elizabeth Dodge,,,009-32-GEN,,F,,,,,,,,,,,,,009-33-GEN,,,,,,,,,,,,,Great grandmother of Nathan Dane Dodge.
+9,009-11-GEN,,,,Hannah (Whittredge) Dodge,,,009-13-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Grandmother of Nathan Dane Dodge.
+9,009-12-GEN,,,,Sarah Dodge,,,009-24-GEN,,F,,,,,,,,,,,,,009-30-GEN,,,,,,,,,,,,,Grandmother of Hannah (Whittredge) Dodge.
+9,009-13-GEN,,,,Livermore Whittredge,,,,009-14-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Great-grandfather of Nathan D. Dodge, father of Hannah (Whittredge) Dodge."
+9,009-14-GEN,,,,Sarah Herrick,,,009-20-GEN,009-21-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Zachariah and Mary (Dodge) Herrick.
+9,009-15-GEN,,,,Hannah (Ellingwood) Dane,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mother of Elizabeth Dane (Nathan D. Dodge’s mother).
+9,009-16-GEN,,,,Wm. Ellingwood,,,,,M,,,,,,,,,,,,,009-17-GEN,,,,,,,,,,,,,
+9,009-17-GEN,,,,Abigail (Woodbury) Ellingwood,,,009-18-GEN,009-19-GEN,F,,,,,,,,,,,,,009-16-GEN,,,,,,,,,,,,,
+9,009-18-GEN,,,,Ebenezer Woodbury,,,,,M,,,,,,,,,,,,,009-19-GEN,,,,,,,,,,,,,
+9,009-19-GEN,,,,Hannah (Dodge) Woodbury,,,009-24-GEN,,F,,,,,,,,,,,,,009-18-GEN,,,,,,,,,,,,,Daughter of Captain John Dodge.
+9,009-20-GEN,,,,Zachariah Herrick,,,,,M,,,,,,,,,,,,,009-21-GEN,,,,,,,,,,,,,
+9,009-21-GEN,,,,Mary (Dodge) Herrick,,,009-22-GEN,,F,,,,,,,,,,,,,009-20-GEN,,,,,,,,,,,,,Daughter of Richard Dodge.
+9,009-22-GEN,,,,Richard Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Emigrant ancestor.
+9,009-23-GEN,,,,William Dodge,,,,,M,about 1604,,,,between 1685 and 1692,,,,,,,,,,,,,,,,,,,,,"Came to Salem in 1629; Selectman 1668, 1674, 1676, 1679; deputy at General Court 1682."
+9,009-24-GEN,,,,John Dodge,,,009-23-GEN,,M,1636,,,,1723,,,,,"April 10, 1659",,,009-28-GEN,,,,,,,,,,,,,Capt. John Dodge. Lived in Beverly; served against Narragansetts 1675; deputy to General Court 1693–96 and 1702.
+9,009-25-GEN,,,,William Dodge,,,009-23-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Capt. William Dodge.
+9,009-26-GEN,,,,Hannah Dodge,,,009-23-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,009-27-GEN,,,,Josiah Dodge,,,009-23-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Killed in the Narragansett war; may have been son of William Dodge.
+9,009-28-GEN,,,,Sarah Proctor,,,009-29-GEN,,F,,,,,,,,,,"April 10, 1659",,,009-24-GEN,,,,,,,,,,,,,Daughter of John Proctor.
+9,009-29-GEN,,,,John Proctor,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,009-30-GEN,,,,Moses Gage,,,,,M,,,,,,,,,,,,,009-12-GEN,,,,,,,,,,,,,
+9,009-31-GEN,,,,John Gilbert,,,,,M,,,,,,,,,,,,,009-34-GEN,,,,,,,,,,,,,
+9,009-32-GEN,,,,Jonathan Dodge,,,009-24-GEN,009-28-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Elizabeth who married Thomas Dodge.
+9,009-33-GEN,,,,Thomas Dodge,,,,,M,,,,,,,,,,,,,009-10-GEN,,,,,,,,,,,,,Of the line of Richard Dodge.
+9,009-34-GEN,,,,Martha Dodge,,,009-24-GEN,009-28-GEN,F,,,,,,,,,,,,,009-31-GEN,,,,,,,,,,,,,
+9,009-35-GEN,,,,Jerusha Woodbury,,,009-36-GEN,009-37-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Nathan D. Dodge’s great-great-grandmother on the Dodge side.
+9,009-36-GEN,,,,Peter Woodbury,,,,,M,,,,,,,,,,,,,009-37-GEN,,,,,,,,,,,,,
+9,009-37-GEN,,,,Sarah (Dodge) Woodbury,,,009-22-GEN,,F,,,,,,,,,,,,,009-36-GEN,,,,,,,,,,,,,Daughter of Richard Dodge.
+9,009-38-GEN,,,,John Dane,,,,,M,,,,,,,,"Sept. 14, 1658",Roxbury,"July 2, 1648",,,009-39-GEN,,,,,,,,,,,,,"Of Berkhamstead and Bishops Stortford, Eng.; of Ipswich and Roxbury, Mass. Commoner in 1641."
+9,009-39-GEN,,,,Annis Chandler,,,,,F,,,,,,,,,,"July 2, 1648",,,009-38-GEN,,,,009-40-GEN,,,,,,,,,Widow of Wm. Chandler of Roxbury.
+9,009-40-GEN,,,,Wm. Chandler,,,,,M,,,,,,,,,,,,,009-39-GEN,,,,,,,,,,,,,Of Roxbury.
+9,009-41-GEN,,,,Francis Dane,,,009-38-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Commoner in 1641.
+9,009-42-GEN,,,,Elizabeth Dane,,,009-38-GEN,,F,,,,,,,,,,,,,009-43-GEN,,,,,,,,,,,,,"Daughter of John Dane, senior."
+9,009-43-GEN,,,,James How,,,,,M,,,,,,,,,,,,,009-42-GEN,,,,,,,,,,,,,"James How, senior."
+9,009-44-GEN,,,,John Dane,,,009-38-GEN,,M,1612–13,Berkhamstead,,,"Sept. 29, 1684",Ipswich,,,,,,,009-45-GEN,,,,009-46-GEN,,,,,,,,,"John Dane, chirugeon. Author of 'A Declaration of the Remarkable Providences in the Course of my Life'. Selectman at Ipswich 1664–69; tithing-man 1677; freeman 1682."
+9,009-45-GEN,,1st wife,,Eleanor Dane,,,,,F,,,,,,,,,,,,,009-44-GEN,,,,,,,,,,,,,First wife of John Dane.
+9,009-46-GEN,,2nd wife,,Alice Dane,,,,,F,,,,,,,,,,,,,009-44-GEN,,,,,,,,,,,,,Second wife of John Dane.
+9,009-47-GEN,,,,Major Denison,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Received compensation subscription from John Dane, 1648."
+10,010-1-GEN,,,,NATHAN DANE DODGE,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the title: ANCESTRY OF NATHAN DANE DODGE.
+10,010-2-GEN,,,,Francis,,,,,M,,,,,"17 Feb., 1696-7",,,,,,,,,,,,,,,,,,,,,"According to Farmer, second minister of Andover; came over with Rev. Nathaniel Rogers in 1636; ordained about 1643."
+10,010-3-GEN,,,,Farmer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Cited author: 'according to Farmer'
+10,010-4-GEN,,,,Rev. Nathaniel Rogers,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came over in 1636.
+10,010-5-GEN,,,,John Dane,,,,,M,,,,,about Sept. 1684,,,,,,,,,,,,,,,,,,,,,"Chirugion / Doct. Dean. Will dated May 31, proved Sept. 30, 1684. Came to Roxbury, then Ipswich with his father."
+10,010-6-GEN,,,,"Dan’l Hovey, sen’r",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Land bought of him by John Dane.
+10,010-7-GEN,,,,Philemon Dane,,,010-5-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of John Dane, Chirugion. Given books and manuscripts."
+10,010-8-GEN,,,,John Brewer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Witness to will of John Dane.
+10,010-9-GEN,,,,Nehemiah Jewett,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Witness to will of John Dane.
+10,010-10-GEN,,,,Mr. Richard Hubbard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,John Dane bought farm from him.
+10,010-11-GEN,,,,John Dane,,,010-5-GEN,,M,about 1643-44,,,,"Dec. or Jan., 1707-08",,,,,"Dec. 27, 1671",,,010-12-GEN,,,,,,,,,,,,,"Son of John², John¹. Juror in the witchcraft cases."
+10,010-12-GEN,,,,Abigail Warner,,,010-13-GEN,010-14-GEN,F,,,,,,,,,,"Dec. 27, 1671",,,010-11-GEN,,,,,,,,,,,,,Daughter of Daniel Warner and Elizabeth Denne.
+10,010-13-GEN,,,,Daniel Warner,,,010-15-GEN,,M,about 1618,,,,"Sept. 9, 1688",,,,,,,,010-14-GEN,,,,,,,,,,,,,Selectman 1662. Son of Wm. Warner.
+10,010-14-GEN,,,,Elizabeth Denne,,,,,F,,,,,"Nov. 1, 1659",,,,,,,,010-13-GEN,,,,,,,,,,,,,Mother of Abigail Warner.
+10,010-15-GEN,,,,Wm. Warner,,,,,M,,,,,before 1648,,,,,,,,,,,,,,,,,,,,,Emigrated 1637.
+10,010-16-GEN,,,,Daniel Dane,,,010-11-GEN,010-12-GEN,M,,,,,"Jan. 22, 1730",,,,,"March 16, 1714",,,010-17-GEN,,,,010-18-GEN,,,,,,,,,"Daniel⁴ (John,³ John,² John¹). Late of Ipswich."
+10,010-17-GEN,,1st wife,,Lydia Day,,,,,F,,,,,,,,,,"March 16, 1714",,,010-16-GEN,,,,,,,,,,,,,"Published March 16, 1714 to Daniel."
+10,010-18-GEN,,2nd wife,,Mary Annable,,,010-19-GEN,010-20-GEN,F,,,,,,,,,,,,,010-16-GEN,,,,,,,,,,,,,"Daughter of Robert and Susanna Annable. Appointed guardian to John, Mary, Lydia, Nathan."
+10,010-19-GEN,,,,Robert Annable,,,,,M,,,,,,,,,,,,,010-20-GEN,,,,,,,,,,,,,Father of Mary Annable.
+10,010-20-GEN,,,,Susanna Annable,,,,,F,,,,,,,,,,,,,010-19-GEN,,,,,,,,,,,,,Mother of Mary Annable.
+10,010-21-GEN,,,,John Dane,,,010-16-GEN,010-18-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Aged twelve years at guardianship appointment.
+10,010-22-GEN,,,,Mary Dane,,,010-16-GEN,010-18-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Aged ten at guardianship appointment.
+10,010-23-GEN,,,,Lydia Dane,,,010-16-GEN,010-18-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Aged six at guardianship appointment.
+10,010-24-GEN,,,,Nathan Dane,,,010-16-GEN,010-18-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Aged four at guardianship appointment.
+10,010-25-GEN,,,,John Dane,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Probably John⁴, brother of Daniel⁴; appointed guardian to Daniel, aged fifteen."
+10,010-26-GEN,,,,Daniel Dane,,,010-16-GEN,010-18-GEN,M,"April 29, 1716",,,,"Oct. 14, 1768",,,,,"Jan. 5, 1739",,,010-27-GEN,,,,,,,,,,,,,"Daniel⁵ (Daniel,⁴ John,³ John,² John¹). Aged fifteen at guardianship appointment."
+10,010-27-GEN,,,,Abigail Burnham,,,,,F,,,,,,,,,,"Jan. 5, 1739",,,010-26-GEN,,,,,,,,,,,,,"Published Jan. 5, 1739 to Daniel⁵. 'the grandmother, who brought up the little orphan girl'"
+10,010-28-GEN,,,,Samuel Dane,,,010-26-GEN,010-27-GEN,M,"Feb. 23, 1745",,,,"May 30, 1777",,,,,"Nov. 26, 1771",,,010-29-GEN,,,,,,,,,,,,,"Samuel⁶ (Daniel,⁵ Daniel,⁴ John,³ John,² John¹). Joiner. Member of Capt. Larkin Thorndike's company."
+10,010-29-GEN,,,,Hannah Ellingwood,,,,,F,,,,,,,,,,"Nov. 26, 1771",,,010-28-GEN,,,,,,,,,,,,,
+10,010-30-GEN,,,,Hon. Nathan Dane,,,010-26-GEN,010-27-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother of Samuel⁶.
+10,010-31-GEN,,,,Edwin Hale Abbot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Descendant of Molly, sister of Samuel and Nathan Dane (in 1896)."
+10,010-32-GEN,,,,Molly Dane,,,010-26-GEN,010-27-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Sister of Samuel and Nathan Dane.
+10,010-33-GEN,,,,Capt. Larkin Thorndike,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Captain of company belonging to Lexington Alarm Roll.
+10,010-34-GEN,,,,Elizabeth Dane,,,010-28-GEN,010-29-GEN,F,"Sept. 22, 1772",,,,"Dec. 22, 1861",,,,,"May 25, 1797",,,010-35-GEN,,,,,,,,,,,,,"Elizabeth⁷ (Samuel,⁶ Daniel,⁵ Daniel,⁴ John,³ John,² John¹). Referred to also as Grandmother Dodge."
+10,010-35-GEN,,,,Andrew Dodge,,,,,M,,,,,,,,,,"May 25, 1797",,,010-34-GEN,,,,,,,,,,,,,
+11,011-1-GEN,,,,Uncle Nathan,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in story told by grandmother: 'she declared 'Uncle Nathan' had no faith in ghosts!'
+11,011-2-GEN,,,,Mrs. Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter-in-law who cared for the grandmother in her last years.
+11,011-3-GEN,,,,Elizabeth Dane Dodge,,,,011-2-GEN,F,,,,,,,,,,,,,011-4-GEN,,,,,,,,,,,,,Granddaughter named for her grandmother Abigail Dane; married Andrew J. Phillips.
+11,011-4-GEN,,,,Andrew J. Phillips,,,,,M,,,,,,,,,,,,,011-3-GEN,,,,,,,,,,,,,Husband of Elizabeth Dane Dodge.
+11,011-5-GEN,,,,Fanny (Ellingwood) Larcom,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Dearly beloved cousin of Abigail Dane.
+11,011-6-GEN,,,,Abigail Burnham,,,,,F,"August 31, 1717","Essex, Massachusetts",,,,,eighty-nine years and three months,,old Parish burying ground,,,,011-7-GEN,,,,,,,,,,,,,"Subject of sketch titled ABIGAIL DANE. Born Aug 31, 1717 in Essex, Mass. Married Daniel Dane of Ipswich. Mother of twelve children."
+11,011-7-GEN,,,,Daniel Dane,,,,,M,,,,,,,fifty-two,,old Parish burying ground,,,,011-6-GEN,,,,,,,,,,,,,"Very respectable young farmer of Ipswich, Massachusetts. Town tax collector. Died at age 52, leaving twelve children."
+11,011-8-GEN,,,,Daniel Dane,,,011-7-GEN,011-6-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Eldest son of Daniel Dane and Abigail Burnham. Moved to New Boston, New Hampshire."
+11,011-9-GEN,,,,Samuel Dane,,,011-7-GEN,011-6-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Daniel Dane and Abigail Burnham. Apprenticed to the trade of 'joiner'.
+11,011-10-GEN,,,,John Dane,,,011-7-GEN,011-6-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Daniel Dane and Abigail Burnham. Apprenticed to the trade of 'joiner'.
+11,011-11-GEN,,,,Nathan Dane,,,011-7-GEN,011-6-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of Daniel Dane and Abigail Burnham. Selected at age 16 to stay on farm, but insisted on going to college at 21."
+12,012-1-GEN,,,,Nathan Dane Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the section title 'ANCESTRY OF NATHAN DANE DODGE'. Paternal grandson of Hannah (Whittredge) Dodge.
+12,012-2-GEN,,,,Nathan Dane,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Referred to by Daniel Webster in speech against Hayne (1830); author of 'A Digest of American Law' and 'Ordinance of 1787'. Brother of Molly (Dane) Ellingwood.
+12,012-3-GEN,,,,Daniel Webster,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned as giving a speech against Hayne in congress in 1830.
+12,012-4-GEN,,,,Hayne,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Opponent in Daniel Webster's speech in congress (1830).
+12,012-5-GEN,,,,Molly (Dane) Ellingwood,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Grandmother of Mrs. Fanny Larcom Abbot; favorite sister of Nathan Dane, four years younger than him."
+12,012-6-GEN,,,,Mrs. Fanny Larcom Abbot,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Author of recollections written in 1877; granddaughter of Molly (Dane) Ellingwood.
+12,012-7-GEN,,,,Hannah (Whittredge) Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Paternal grandmother of Nathan Dane Dodge.
+12,012-8-GEN,,,,Savage,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of Genealogical Dictionary cited on page.
+12,012-9-GEN,,,,WILLIAM WHITRED,,,,,M,abt 1599,"Beninden, Co. Kent, England",,,,,,,,,,,012-10-GEN,,,,012-11-GEN,,,,,,,,,"In Ipswich, 1637; came in the 'Elizabeth', 1635 aged 36. Received land for service in the Pequod war. Reported to have had a third wife."
+12,012-10-GEN,,,,Elizabeth Whitred,,,,,F,abt 1605,,,,,,,,,,,,012-9-GEN,,,,,,,,,,,,,First wife of William Whitred; age 30 in 1635.
+12,012-11-GEN,,,,Frances WHITRED,,,,,F,,,,,"April, 1658",,,,,,,,012-9-GEN,,,,,,,,,,,,,Second wife of William Whitred; died April 1658.
+12,012-12-GEN,,,,Thomas Whitred,,,012-9-GEN,012-10-GEN,M,1625,,,,,,,,,,,,012-13-GEN,,,,,,,,,,,,,"Lieutenant; supposed to have been in Port Royal Expedition, 1654; law suit 1668. Age 10 in 1635."
+12,012-13-GEN,,,,Florence Norman,,,,,F,,,,,,,,,,,,,012-12-GEN,,,,,,,,,,,,,Wife of Lt. Thomas Whitred/Whittredge. Died suddenly following prophecy from a fortune teller.
+12,012-14-GEN,,,,Rev. Mr. Adams,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Wrote account of Mrs. Thomas Whittredge's death from hearsay in Mass. Historical Collections.
+12,012-15-GEN,,,,Mr. Hubbard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Consulted by Mrs. Thomas Whittredge; gave her scriptures to consider.
+12,012-16-GEN,,,,Thomas Whittredge,,,012-12-GEN,012-13-GEN,M,probably in 1657,,,,"March 17, 1717",,about 60 years,,,before 1683,,,012-17-GEN,probably in 1702,,,012-18-GEN,,,,,,,,,Lieutenant. Youth of 12 or 13 who advised his mother against fortune teller. Moved to Beverly before 1683.
+12,012-17-GEN,,,,Charity Livermore,,,,,F,,,,,,,,,,before 1683,,,012-16-GEN,,,,,,,,,,,,,First wife of Lt. Thomas Whittredge.
+12,012-18-GEN,,,,Sarah Herrick,,,012-20-GEN,,F,,,,,,,,,,,,,012-19-GEN,probably in 1702,,,012-16-GEN,,,,,,,,,Daughter of Zacharie Herrick; widow of Sergt. Samuel Morgan.
+12,012-19-GEN,,,,Sergt. Samuel Morgan,,,,,M,,,,,,,,,,,,,012-18-GEN,,,,,,,,,,,,,First husband of Sarah Herrick.
+12,012-20-GEN,,,,Zacharie Herrick,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Sarah Herrick.
+12,012-21-GEN,,,,Livermore Whittredge,,,012-16-GEN,,M,"Oct. 30, 1703",,,,,,,,,"April 12, 1725",,,012-22-GEN,,,,,,,,,,,,,Member of committee of correspondence and safety formed at Beverly in 1778.
+12,012-22-GEN,,,,Mary Gage,,,,,F,,,,,,,,,,"April 12, 1725",,,012-21-GEN,,,,,,,,,,,,,Wife of Livermore Whittredge.
+13,013-1-GEN,,,,Hannah Livermore,,,013-2-GEN,,F,"Oct. 22, 1742",,,,"Nov. 29, 1806",,,,,"Dec. 6, 1760",,,013-6-GEN,,,,,,,,,,,,,"Hannah⁵ (Livermore,⁴ Thomas,³ Thomas,² William¹)"
+13,013-2-GEN,,,,Livermore,,,013-3-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Hannah Livermore; Livermore⁴
+13,013-3-GEN,,,,Thomas Livermore,,,013-4-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Thomas³ Livermore
+13,013-4-GEN,,,,Thomas Livermore,,,013-5-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Thomas² Livermore
+13,013-5-GEN,,,,William Livermore,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,William¹ Livermore
+13,013-6-GEN,,,,Luke Dodge,,,,,M,,,,,,,,,,"Dec. 6, 1760",,,013-1-GEN,,,,,,,,,,,,,
+13,013-7-GEN,,,,A. A. Galloupe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Beverly
+13,013-8-GEN,,,,Aroline F. Whittredge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Lynn. Descendant of Livermore Whittredge, through John, John, Joseph and J. Lucius Whittredge."
+13,013-9-GEN,,,,Livermore Whittredge,,,,,M,,,,,,,,,,,,,013-25-GEN,,,,,,,,,,,,,Ancestor of Aroline F. Whittredge; also husband of Mary Gage and father of Hannah (Whittredge) Dodge.
+13,013-10-GEN,,,,John Whittredge,,,013-9-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,013-11-GEN,,,,John Whittredge,,,013-10-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,013-12-GEN,,,,Joseph Whittredge,,,013-11-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,013-13-GEN,,,,J. Lucius Whittredge,,,013-12-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,013-14-GEN,,,,Nathan Dane Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the ancestry account
+13,013-15-GEN,,,,Norris L. Gage,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of Gage Family
+13,013-16-GEN,,,,John Gage,,,,,M,,,,,1633,,,,,,,,013-17-GEN,,,,,,,,,,,,,Made baronet
+13,013-17-GEN,,,,Penelope Gage,,,,,F,,,,,,,,,,,,,013-18-GEN,,,,013-16-GEN,,,,,,,,,Widow of Sir George Trenchard
+13,013-18-GEN,,,,Sir George Trenchard,,,,,M,,,,,,,,,,,,,013-17-GEN,,,,,,,,,,,,,
+13,013-19-GEN,,,,John Gage,,,013-16-GEN,,M,,,,,,,,,,"Nov. 7, 1653",,,013-21-GEN,,,,,,,,,,,,,"John¹ Gage of Stoneham, Suffolk. Second son of Sir John Gage. Came to America with John Winthrop, Jr. in 1630. One of thirteen sent to forage Ipswich in 1633."
+13,013-20-GEN,,,,"John Winthrop, Jr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,013-21-GEN,,,,Sarah Gage,,,,,F,,,,,,,,,,,,,013-22-GEN,"Nov. 7, 1653",,,013-19-GEN,,,,,,,,,Widow of Robert Keyes
+13,013-22-GEN,,,,Robert Keyes,,,,,M,,,,,,,,,,,,,013-21-GEN,,,,,,,,,,,,,
+13,013-23-GEN,,,,Moses Gage,,,,,M,about 1668,,,,1748,,eighty,,,,,,013-24-GEN,,,,,,,,,,,,,Seaman of Beverly/Ipswich
+13,013-24-GEN,,,,Sarah Dodge,,,013-28-GEN,,F,,,,,1747,,seventy-seven,,,,,,013-23-GEN,,,,,,,,,,,,,"Sarah³ (Capt. John,² William¹ Dodge). Married before 1692."
+13,013-25-GEN,,,,MARY GAGE,,,013-23-GEN,013-24-GEN,F,"Aug. 15, 1705",,,,,,,,,,,,013-9-GEN,,,,,,,,,,,,,Youngest child of Moses Gage and Sarah Dodge
+13,013-26-GEN,,,,William Perkins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestor of Mrs. Dodge; one of thirteen at Agawam (Ipswich) 1633
+13,013-27-GEN,,,,John Gage,,,013-23-GEN,013-24-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Judge of Probate; son of Moses Gage
+13,013-28-GEN,,,,Capt. John Dodge,,,013-29-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Capt. John² Dodge
+13,013-29-GEN,,,,William Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,William¹ Dodge
+13,013-30-GEN,,,,Hannah Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Hannah (Whittredge) Dodge, paternal grandmother of Nathan D. Dodge; daughter of Livermore Whittredge and Mary Gage."
+13,013-31-GEN,,,,Thomas Whittredge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Married Nathan D. Dodge's great-great-grandmother (a Herrick).
+13,013-32-GEN,,,,Sir William Herrick,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Beau Manor, Leicester"
+13,013-33-GEN,,,,Henry Herrick,,,013-32-GEN,,M,1604,"Leicester, Eng.",,,,,,,,,,,013-34-GEN,,,,,,,,,,,,,"Henerie Hireck—Hericke—Herrick, fifth son of Sir William Herrick. Will dated Nov. 24, 1670, probated March 24, 1671."
+13,013-34-GEN,,,,Editha Laskin,,,013-35-GEN,013-36-GEN,F,1614,,,,,,,,,,,,013-33-GEN,,,,,,,,,,,,,Daughter of Mr. Hugh Laskin of Salem
+13,013-35-GEN,,,,Hugh Laskin,,,,,M,,,,,,,,,,,,,013-36-GEN,,,,,,,,,,,,,"Mr. Hugh Laskin of Salem. Inventory dated March 21, 1658–9."
+13,013-36-GEN,,,,Atis Laskin,,,,,F,,,,,"28th, fifth month, 1658",,,,,,,,013-35-GEN,,,,,,,,,,,,,Wife of Mr. Laskin
+13,013-37-GEN,,,,Zachariah Herrick,,,013-33-GEN,013-34-GEN,M,,,"Dec. 25, 1636",,"May 20, 1695",,,,,1653,,,013-38-GEN,,,,,,,,,,,,,Zacharie² or Zachariah (Henry¹)
+13,013-38-GEN,,,,Mary Dodge,,,013-39-GEN,,F,about 1632,,,,"Aug. 18, 1710",,,,,1653,,,013-37-GEN,,,,,,,,,,,,,Daughter of Richard¹ Dodge
+13,013-39-GEN,,,,Richard Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Richard¹ Dodge
+14,014-1-GEN,,,,Zachariah,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Born 1630-31 per Mr. Galloupe. Member of Capt. John Gardner's Co. at Swamp Fight Dec. 19, 1675. Father purchased Alford's grant in Beverly before 1658."
+14,014-2-GEN,,,,Mr. Galloupe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Cited for information about Zachariah and Ellingwood slaves.
+14,014-3-GEN,,,,Capt. John Gardner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Captain of company at Swamp Fight Dec. 19, 1675."
+14,014-4-GEN,,,,Sarah Morgan,,,014-1-GEN,,F,"Oct., 1662",,,,,,,,,"Dec. 22, 1692",,,014-5-GEN,,,,014-6-GEN,,,,,,,,,Daughter of Zacharie (Zachariah). Mother of Livermore W.
+14,014-5-GEN,,,,Samuel Morgan,,,,,M,,,,,,,,,,"Dec. 22, 1692",,,014-4-GEN,,,,,,,,,,,,,First husband of Sarah.
+14,014-6-GEN,,,,Thomas Whittridge,,,,,M,,,,,,,,,,,,,014-4-GEN,,,,,,,,,,,,,Second husband of Sarah.
+14,014-7-GEN,,,,Livermore W. Whittridge,,,014-6-GEN,014-4-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Sarah and Thomas Whittridge; great-grandfather of Nathan D. Dodge.
+14,014-8-GEN,,,,Nathan D. Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the genealogy section. Great-grandson of Livermore W.
+14,014-9-GEN,,,,Mr. Wm. F. Abbot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Contributor of information on Ralph Ellingwood.
+14,014-10-GEN,,,,Ralph Ellingwood,,,,,M,1610,,,,,,,,,"March 14, 1655",,,014-11-GEN,,,,,,,,,,,,,Emigrated 1637 or 1638. Synonymous with Elwood.
+14,014-11-GEN,,,,Ellen Lyn,,,,,F,,,,,,,,,,"March 14, 1655",,,014-10-GEN,,,,,,,,,,,,,Wife of Ralph Ellingwood.
+14,014-12-GEN,,,,Benjamin Ellingwood,,,014-10-GEN,014-11-GEN,M,"April 1, 1668",,,,"March 28, 1731",,,,,about 1688,,,014-13-GEN,,,,,,,,,,,,,Son of Ralph Ellingwood.
+14,014-13-GEN,,,,Mary Ellingwood,,,,,F,,,,,,,,,,about 1688,,,014-12-GEN,,,,,,,,,,,,,Wife of Benjamin Ellingwood.
+14,014-14-GEN,,,,William Ellingwood,,,014-12-GEN,014-13-GEN,M,"Nov. 1, 1691",,,,,,,"Dec. 27, 1773",,"Feb. 14, 1712",,,014-15-GEN,,,,,,,,,,,,,Son of Benjamin and Mary Ellingwood.
+14,014-15-GEN,,,,Abigail Woodbury,,,,,F,,,,,,,,,,"Feb. 14, 1712",,,014-14-GEN,,,,,,,,,,,,,Wife of William Ellingwood.
+14,014-16-GEN,,,,Ebenezer Ellingwood,,,014-14-GEN,014-15-GEN,M,"July 13, 1719",,,,before 1778,,,,,"May 24, 1744",,,014-17-GEN,,,,,,,,,,,,,Son of William and Abigail (Woodbury) Ellingwood. Innholder.
+14,014-17-GEN,,,,Elizabeth Corning,,,,,F,,,,,,,,,,"May 24, 1744",,,014-16-GEN,,,,,,,,,,,,,Wife of Ebenezer Ellingwood.
+14,014-18-GEN,,,,Jethro,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Slave seemingly owned by Mr. Ellingwood or Mr. Larcom.
+14,014-19-GEN,,,,Juno,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Slave seemingly owned by Mr. Ellingwood or Mr. Larcom. Mother of Cloe.
+14,014-20-GEN,,,,Mr. Larcom,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned as possible owner of slaves Jethro or Juno.
+14,014-21-GEN,,,,Cloe,,,,014-19-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Jethro and/or Juno.
+14,014-22-GEN,,,,Hannah Ellingwood,,,014-16-GEN,014-17-GEN,F,"May 20, 1749",,,,"May, 1777",,28,,,,,,014-23-GEN,,,,,,,,,,,,,Daughter of Ebenezer and Elizabeth (Corning) Ellingwood. Died in one week with her husband.
+14,014-23-GEN,,,,Samuel Dane,,,,,M,,,,,"May, 1777",,,,,,,,014-22-GEN,,,,,,,,,,,,,Husband of Hannah Ellingwood. Died in one week with his wife.
+14,014-24-GEN,,,,Ensign Samuel Corning,,,,,M,,,,,"before March 11, 1695",,,,,,,,014-25-GEN,,,,,,,,,,,,,In Beverly in 1638. Large landholder.
+14,014-25-GEN,,,,Elizabeth Corning,,,,,F,,,,,,,,,,,,,014-24-GEN,,,,,,,,,,,,,Wife of Ensign Samuel Corning. Died a widow.
+14,014-26-GEN,,,,Samuel Corning,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Supervisor from N. H. who put in sewer in Cabot street through ancestor's cellar (written in 1895).
+14,014-27-GEN,,,,Augustus A. Galloupe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Beverly, Mass. Author of letter excerpted in text."
+14,014-28-GEN,,,,Samuel Corning,,,014-24-GEN,014-25-GEN,M,1641,,,,"May 11, 1714",,,,,before 1670,,,014-29-GEN,,,,,,,,,,,,,Son of Ensign Samuel Corning.
+14,014-29-GEN,,,,Hannah Batchelder,,,014-30-GEN,,F,,,"June 22, 1644",Salem,"Feb. 17, 1718",,,,,before 1670,,,014-28-GEN,,,,,,,,,,,,,Wife of Samuel Corning. Daughter of Joseph Batchelder.
+14,014-30-GEN,,,,Joseph Batchelder,,,,,M,,,,,1647,,,,,,,,,,,,,,,,,,,,,One of first settlers of Wenham and first representative to General Court in 1644.
+14,014-31-GEN,,,,Wellington Pool,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Wenham. Source of information on baptism of Hannah Batchelder.
+15,015-1-GEN,,,,Nathan Dane Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Also referenced as Nathan D. Dodge. Subject of the ancestry section.
+15,015-2-GEN,,,,Zachariah,,,015-4-GEN,,M,1680-31,,,,,,,,,,,,,,,,,,,,,,,,,"Member of Capt. John Gardner's Co. at 'Swamp Fight' Dec. 19, 1675. Name variant: Zacharie."
+15,015-3-GEN,,,,Capt. John Gardner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+15,015-4-GEN,,,,Henry,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Zachariah. Purchased Alford's grant of land in Beverly before 1653.
+15,015-5-GEN,,,,Sarah Whittredge,,,015-2-GEN,,F,"Oct., 1662",,,,,,,,,"Dec. 22, 1692",,,015-6-GEN,,,,015-7-GEN,,,,,,,,,"Daughter of Zachariah, granddaughter of Henry."
+15,015-6-GEN,,,,Samuel Morgan,,,,,M,,,,,,,,,,"Dec. 22, 1692",,,015-5-GEN,,,,,,,,,,,,,First husband of Sarah.
+15,015-7-GEN,,,,Thomas Whittredge,,,,,M,,,,,,,,,,,,,015-5-GEN,,,,,,,,,,,,,Second husband of Sarah.
+15,015-8-GEN,,,,Livermore W. Whittredge,,,015-7-GEN,015-5-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Thomas Whittredge and Sarah. Great-grandfather of Nathan D. Dodge.
+15,015-9-GEN,,,,Wm. F. Abbot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Provided genealogical information to author.
+15,015-10-GEN,,,,Ralph Ellingwood,,,,,M,1610,,,,,,,,,"March 14, 1655",,,015-11-GEN,,,,,,,,,,,,,Emigrated 1637 or 1638. Name synonymous with Elwoon.
+15,015-11-GEN,,,,Ellen Lyn,,,,,F,,,,,,,,,,"March 14, 1655",,,015-10-GEN,,,,,,,,,,,,,
+15,015-12-GEN,,,,Benjamin Ellingwood,,,015-10-GEN,015-11-GEN,M,"April 1, 1668",,,,"March 28, 1731",,,,,about 1688,,,015-13-GEN,,,,,,,,,,,,,
+15,015-13-GEN,,,,Mary Ellingwood,,,,,F,,,,,,,,,,about 1688,,,015-12-GEN,,,,,,,,,,,,,
+15,015-14-GEN,,,,William Ellingwood,,,015-12-GEN,015-13-GEN,M,"Nov. 1, 1691",,,,,,,"Dec. 27, 1778",,"Feb. 14, 1712",,,015-15-GEN,,,,,,,,,,,,,
+15,015-15-GEN,,,,Abigail Woodbury,,,,,F,,,,,,,,,,"Feb. 14, 1712",,,015-14-GEN,,,,,,,,,,,,,
+15,015-16-GEN,,,,Ebenezer Ellingwood,,,015-14-GEN,015-15-GEN,M,"July 18, 1719",,,,before 1778,,,,,"May 24, 1744",,,015-17-GEN,,,,,,,,,,,,,Innholder. Owned slaves Jethro and Juno with Mr. Larcom.
+15,015-17-GEN,,,,Elizabeth Corning,,,,,F,,,,,,,,,,"May 24, 1744",,,015-16-GEN,,,,,,,,,,,,,Maternal great grandmother of N. D. Dodge.
+15,015-18-GEN,,,,Augustus A. Galloupe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Beverly, Mass. Also referenced as Mr. Galloupe."
+15,015-19-GEN,,,,Jethro,,,,,M,,,,,,,,,,,,,015-20-GEN,,,,,,,,,,,,,Slave owned by Ebenezer Ellingwood and Mr. Larcom.
+15,015-20-GEN,,,,Juno,,,,,F,,,,,,,,,,,,,015-19-GEN,,,,,,,,,,,,,Slave owned by Ebenezer Ellingwood and Mr. Larcom.
+15,015-21-GEN,,,,Mr. Larcom,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+15,015-22-GEN,,,,Cloe,,,015-19-GEN,015-20-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of slaves Jethro and Juno.
+15,015-23-GEN,,,,Hannah Ellingwood,,,015-16-GEN,015-17-GEN,F,"May 20, 1749",,,,"May, 1777",,28,,,,,,015-24-GEN,,,,,,,,,,,,,Died in one week with her husband.
+15,015-24-GEN,,,,Samuel Dane,,,,,M,,,,,,,,,,,,,015-23-GEN,,,,,,,,,,,,,
+15,015-25-GEN,,,,Grandmother Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Likely named for Elizabeth (Corning) Ellingwood.
+15,015-26-GEN,,,,Ensign Samuel Corning,,,,,M,,,,,"before March 11, 1695",,,,,,,,015-27-GEN,,,,,,,,,,,,,In Beverly in 1638. Built a house near first church of Beverly burned in 1680.
+15,015-27-GEN,,,,Elizabeth Corning,,,,,F,,,,,,,,,,,,,015-26-GEN,,,,,,,,,,,,,Died a widow.
+15,015-28-GEN,,,,Samuel Corning,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of N. H., supervisor of Cabot street sewer in 1895."
+15,015-29-GEN,,,,Samuel Corning,,,015-26-GEN,015-27-GEN,M,1641,,,,"May 11, 1714",,,,,before 1670,,,015-30-GEN,,,,,,,,,,,,,
+15,015-30-GEN,,,,Hannah Batchelder,,,015-31-GEN,,F,,,"June 22, 1644",first church in Salem,"Feb. 17, 1718",,,,,before 1670,,,015-29-GEN,,,,,,,,,,,,,Of Wenham.
+15,015-31-GEN,,,,Joseph Batchelder,,,,,M,,,,,1647,,,,,,,,,,,,,,,,,,,,,"Also referred to as Brother Joseph. One of the first settlers of Wenham, and first representative to General Court from that town in 1644."
+15,015-32-GEN,,,,Wellington Pool,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Wenham.
+16,016-1-GEN,,,,Mark Batchelder,,,016-2-GEN,,M,,,,,1675,Narragansett fort,,,,,,,,,,,,,,,,,,,,"Killed at the Narragansett fort, 1675. Son of Joseph."
+16,016-2-GEN,,,,Joseph Batchelder,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Mark Batchelder.
+16,016-3-GEN,,,,"Samuel Corning, Jr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,In the expedition to Canada in 1690.
+16,016-4-GEN,,,,John,,,,,M,,,"May 9, 1675",,"Feb. 28, 1734",,,,,about 1698,,,016-5-GEN,,,,,,,,,,,,,"Son of Samuel, grandson of Samuel."
+16,016-5-GEN,,,,Elizabeth,,,,,F,,,,,,,,,,about 1698,,,016-4-GEN,,,,,,,,,,,,,Living in 1753.
+16,016-6-GEN,,,,Ezra,,,016-4-GEN,016-5-GEN,M,"March 22, 1704",,,,,,,,,"May 24, 1726",,,016-7-GEN,,,,,,,,,,,,,"Son of John, Samuel, Samuel."
+16,016-7-GEN,,,,Lois Woodbury,,,016-8-GEN,016-9-GEN,F,"May 1, 1705",,,,,,,,,"May 24, 1726",,,016-6-GEN,,,,,,,,,,,,,Daughter of William and Joanna C. (Wheeler) Woodbury.
+16,016-8-GEN,,,,William Woodbury,,,,,M,,,,,,,,,,,,,016-9-GEN,,,,,,,,,,,,,Father of Lois Woodbury.
+16,016-9-GEN,,,,Joanna C. (Wheeler) Woodbury,,,,,F,,,,,,,,,,,,,016-8-GEN,,,,,,,,,,,,,Mother of Lois Woodbury.
+16,016-10-GEN,,,,Elizabeth Ellingwood,,,016-6-GEN,016-7-GEN,F,"Feb. 28, 1726",,,,,,,,,"May 24, 1744",,,016-11-GEN,,,,,,,,,,,,,"Daughter of Ezra, John, Samuel, Samuel."
+16,016-11-GEN,,,,Ebenezer Ellingwood,,,,,M,,,,,,,,,,"May 24, 1744",,,016-10-GEN,,,,,,,,,,,,,"Married Elizabeth May 24, 1744."
+16,016-12-GEN,,,,Hon. Robert S. Rantoul,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of essay cited.
+16,016-13-GEN,,,,Richard Polwhele,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of Hist. of Devonshire.
+16,016-14-GEN,,,,Sir Ralph de Wodeburg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Nottingham; fought in Welsh wars 1355-7.
+16,016-15-GEN,,,,Edward Plantagenet,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,King/ruler mentioned in context of Welsh wars 1355-7.
+16,016-16-GEN,,,,John de Wodebur,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Appears in Roll of Archers on Foot.
+16,016-17-GEN,,,,Frederic A. Ober,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author in Essex County History.
+16,016-18-GEN,,,,John Woodbury,,,,,M,,Somersetshire,,,1641,Bass River,about sixty,,,,,,016-22-GEN,,,,,,,,,,,,,Emigrated 1624 from Somersetshire to Cape Ann. First envoy/minister to England 1626. Made freeman 1631. Original member of first church in Salem. Died 1641 aged about 60.
+16,016-19-GEN,,,,Endicott,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Historical figure mentioned in connection with Salem/Beverly.
+16,016-20-GEN,,,,Roger Conant,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Naumkeag in 1626; one of the Old Planters.
+16,016-21-GEN,,,,Humphrey Woodbury,,,016-18-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of John Woodbury; returned from England in spring 1628.
+16,016-22-GEN,,,,Agnes Woodbury,,,,,F,,,,,,,,,,,,,016-18-GEN,,,,,,,,,,,,,Wife of John Woodbury; original member of first church in Salem.
+16,016-23-GEN,,,,John Pickering,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Contracted in 1638 for enlargement of meeting house.
+16,016-24-GEN,,,,Hathorne,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signed contract in 1638.
+16,016-25-GEN,,,,Leech,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signed contract in 1638.
+16,016-26-GEN,,,,Capn Trask,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Granted land in 1633.
+16,016-27-GEN,,,,Peter Palfrey,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Granted land in 1633; one of the Old Planters.
+16,016-28-GEN,,,,John Balch,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Granted land in 1633; surveyed land; one of the Old Planters.
+16,016-29-GEN,,,,Peter Woodbury,,,016-18-GEN,,M,,,"Sept., 1640",,"July 5, 1704",,,,,"July, 1667",,,016-30-GEN,,,,,,,,,,,,,"Son of John Woodbury. Freeman April 29, 1668; representative 1689 and 1691; deacon at Beverly. Second marriage in July 1667 to Sarah Dodge."
+16,016-30-GEN,,,,Sarah Dodge,,,016-31-GEN,,F,1644,,,,"Sept. 11, 1726",,,,,"July, 1667",,,016-29-GEN,,,,,,,,,,,,,Daughter of Richard Dodge.
+16,016-31-GEN,,,,Richard Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Sarah Dodge.
+17,017-1-GEN,,,,N. D. Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Full name Nathan Dane Dodge.
+17,017-2-GEN,,,,Jerusha Woodbury,,,017-4-GEN,,F,,,"Feb. 8, 1680",,probably after 1757,,,,,"March 28, 1698",,,017-3-GEN,"May 15, 1705",,,017-5-GEN,,,,,,,,,Great-great-grandmother of N. D. Dodge on her father's side.
+17,017-3-GEN,,,,George Rayment,,,,,M,,,,,,,,,,"March 28, 1698",,,017-2-GEN,,,,,,,,,,,,,
+17,017-4-GEN,,,,Dea. Peter Woodbury,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Father of Jerusha, Josiah, and Martha."
+17,017-5-GEN,,,,Jonathan Dodge,,,,,M,,,,,,,,,,"May 15, 1705",,,017-2-GEN,,,,,,,,,,,,,
+17,017-6-GEN,,,,Hon. Levi Woodbury,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Governor of N. H.; U. S. Senator; Secretary of Navy; of Treasury; justice of Supreme Court of U. S. Descended through Josiah Woodbury.
+17,017-7-GEN,,,,Josiah Woodbury,,,017-4-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Next younger brother of Jerusha Woodbury.
+17,017-8-GEN,,,,Martha Woodbury,,,017-4-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Jerusha's next older sister.
+17,017-9-GEN,,,,Rev. O. B. Frothingham,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Descended from Martha Woodbury.
+17,017-10-GEN,,,,Bishop Phillips Brooks,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Descended from Martha Woodbury; allied through Phillips line with Mrs. N. D. Dodge.
+17,017-11-GEN,,,,Mrs. N. D. Dodge,,,,,F,,,,,,,,,,,,,017-1-GEN,,,,,,,,,,,,,
+17,017-12-GEN,,,,Abigail Woodberry Woodbury,,,017-18-GEN,017-19-GEN,F,"July 1, 1692",,,,,,,,,"February 14, 1712",,,017-13-GEN,,,,,,,,,,,,,Great-great-grandmother of N. D. Dodge on the Ellingwood side.
+17,017-13-GEN,,,,Wm. Ellingwood,,,,,M,,,,,,,,,,"February 14, 1712",,,017-12-GEN,,,,,,,,,,,,,
+17,017-14-GEN,,,,John Woodbury,,,,,M,,,,,,,,,,,,,017-17-GEN,,,,,,,,,,,,,"John³ or John, jr."
+17,017-15-GEN,,,,John Woodbury,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,John¹
+17,017-16-GEN,,,,William Woodbury,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"William¹, brother of John¹."
+17,017-17-GEN,,,,Elizabeth Woodbury,,,,,F,,,,,,,,,,,,,017-14-GEN,,,,,,,,,,,,,Wife of John Woodbury³.
+17,017-18-GEN,,,,Ebenezer Woodbury,,,017-14-GEN,,M,,,"July 2, 1671",,"April, 1757",,,,,"May 15, 1690",,,017-19-GEN,,,,,,,,,,,,,
+17,017-19-GEN,,,,Hannah Dodge,,,017-20-GEN,017-21-GEN,F,,,,,,,,,,"May 15, 1690",,,017-18-GEN,,,,,,,,,,,,,
+17,017-20-GEN,,,,Capt. John Dodge,,,,,M,,,,,,,,,,,,,017-21-GEN,,,,,,,,,,,,,
+17,017-21-GEN,,,,Sarah Procter,,,,,F,,,,,,,,,,,,,017-20-GEN,,,,,,,,,,,,,
+17,017-22-GEN,,,,William Woodbury,,,,,M,,,,,,,,,,,,,017-23-GEN,,,,,,,,,,,,,Emigrated 1628; pilot of expedition for capture of St. Johns and Port Royal in 1654.
+17,017-23-GEN,,,,Elizabeth Patch,,,,,F,,,,,,,,,,,,,017-22-GEN,,,,,,,,,,,,,
+17,017-24-GEN,,,,William Woodbury,,,017-22-GEN,017-23-GEN,M,,,,,,,,,,,,,017-25-GEN,,,,,,,,,,,,,William²
+17,017-25-GEN,,,,Judith Woodbury,,,,,F,,,,,,,,,,,,,017-24-GEN,,,,,,,,,,,,,
+17,017-26-GEN,,,,William Woodbury,,,017-24-GEN,017-25-GEN,M,,,,,,,,,,"Sept. 29, 1689",,,017-28-GEN,,,,,,,,,,,,,William³
+17,017-27-GEN,,,,Lois Woodbury,,,017-26-GEN,017-28-GEN,F,"May 1, 1705",,,,,,,,,"May 24, 1726",,,017-29-GEN,,,,,,,,,,,,,Lois⁴
+17,017-28-GEN,,,,Joanna C. Wheeler,,,017-31-GEN,017-32-GEN,F,"Dec. 21, 1671",,,,1748,,,,,"Sept. 29, 1689",,,017-26-GEN,,,,,,,,,,,,,Died widow.
+17,017-29-GEN,,,,Ezra Corning,,,,,M,,,,,,,,,,"May 24, 1726",,,017-27-GEN,,,,,,,,,,,,,
+17,017-30-GEN,,,,George Wheeler,,,,,M,,,,,between 1685 and 1687,,,,,,,,017-33-GEN,,,,,,,,,,,,,"George¹. Concord, Mass., 1638. Selectman 1660."
+17,017-31-GEN,,,,John Wheeler,,,017-30-GEN,017-33-GEN,M,"March 19, 1642-3",,,,,,,,,"March 25, 1663-4",,,017-32-GEN,,,,,,,,,,,,,John²
+17,017-32-GEN,,,,Sarah Larkin,,,017-34-GEN,017-35-GEN,F,,,,,,,,,,"March 25, 1663-4",,,017-31-GEN,,,,,,,,,,,,,
+17,017-33-GEN,,,,Katharine Wheeler,,,,,F,,,,,"2 Jan., 1684-5",,,,,,,,017-30-GEN,,,,,,,,,,,,,Wife of George Wheeler.
+17,017-34-GEN,,,,Edward Larkin,,,,,M,,,,,1651,,,,,,,,017-35-GEN,,,,,,,,,,,,,Edward¹. Wheel-maker of Charlestown.
+17,017-35-GEN,,,,Joanna Larkin,,,,,F,,,,,,,,,,,,,017-34-GEN,,,,,,,,,,,,,Wife of Edward Larkin.
+18,018-1-GEN,,,,Sarah Wheeler,,,018-2-GEN,,F,12 (1) 1647,,4 (7) 1647,,,,,,,1668,,,018-3-GEN,,,,,,,,,,,,,"'Sarah⁵ (Edward¹), born 12 (1) baptized 4 (7) 1647; married John Wheeler 1668.'"
+18,018-2-GEN,,,,Edward,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Sarah.
+18,018-3-GEN,,,,John Wheeler,,,,,M,,,,,,,,,,1668,,,018-1-GEN,,,,,,,,,,,,,Married Sarah in 1668.
+18,018-4-GEN,,,,Robert Day,,,,,M,about 1605,"Stansted Abbey, Co. Herts, Eng.",,,1683,,,,,,,,,,,,,,,,,,,,,"Aged thirty in 1635; emigrated in the 'Hopewell' Apr. 3, 1635; Commoner at Ipswich 1641; selectman 1663, 1669; will dated Aug. 11, and probated Sept. 25, 1683."
+18,018-5-GEN,,,,John Day,,,018-4-GEN,,M,,,,,"Sept. 26, 1689",,,,,"April 20, 1664",,,018-6-GEN,,,,,,,,,,,,,Son of Robert Day. Mentioned as 'John dey' in Captain Appleton's Co. from Ipswich in Indian war.
+18,018-6-GEN,,,,Sarah Pengry,,,018-8-GEN,018-9-GEN,F,,,,,"between March 25, 1690 and Oct. 11, 1692",,,,,"April 20, 1664",,,018-5-GEN,,,,,,,,,,,,,Daughter of Moses Pengry.
+18,018-7-GEN,,,,Captain Appleton,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Captain of company in Indian war.
+18,018-8-GEN,,,,Moses Pengry,,,,,M,about 1610,,,,"Jan. 2, 1695-6",,86,,,,,,018-9-GEN,,,,018-10-GEN,,,,,,,,,Commoner 1641; deacon 1679; salt-maker 1651. Died aged 86 years.
+18,018-9-GEN,,,,Abigail Clement,,,018-24-GEN,,F,,,,,,,,,,,,,018-8-GEN,,,,,,,,,,,,,Daughter of Robert Clement.
+18,018-10-GEN,,,,Lydia Pengry,,,,,F,,,,,"Jan. 16, 1675",,,,,,,,018-8-GEN,,,,,,,,,,,,,Second wife of Moses Pengry.
+18,018-11-GEN,,,,John Day,,,018-5-GEN,018-6-GEN,M,"Feb. 17, 1665",,,,"Feb. 28, 1722",,,,,"Jan. 27, 1691",,,018-12-GEN,,,,,,,,,,,,,"Will made Feb. 28, 1722-3 and probated April 1, 1723; left bequest to grandson Daniel Dean."
+18,018-12-GEN,,,,Sarah Wells,,,018-13-GEN,018-14-GEN,F,"May 24, 1671",,,,"Jan. 14, 1702-3",,,,,"Jan. 27, 1691",,,018-11-GEN,,,,,,,,,,,,,Daughter of Nathaniel Wells and Lydia Thurley.
+18,018-13-GEN,,,,Nathaniel Wells,,,018-18-GEN,,M,,,,,"Dec. 15, 1681",,,,,"Oct. 29, 1661",,,018-14-GEN,,,,,,,,,,,,,Son of Thomas Wells.
+18,018-14-GEN,,,,Lydia Thurley,,,018-15-GEN,018-16-GEN,F,,,,,,,,,,"Oct. 29, 1661",,,018-13-GEN,,,,,,,,,,,,,Probably daughter of Richard Thurley; married second to an Emerson after Nathaniel Wells died.
+18,018-15-GEN,,,,Richard Thurley,,,,,M,,,,,"Nov. 10, 1685",,,,,,,,018-16-GEN,,,,,,,,,,,,,"Also spelled Thurlo, Thurrell or Thorley; settled in Rowley 1643, and Newbury 1651."
+18,018-16-GEN,,,,Jane Thurley,,,,,F,,,,,"March 19, 1684",,,,,,,,018-15-GEN,,,,,,,,,,,,,Wife of Richard Thurley.
+18,018-18-GEN,,,,Thomas Wells,,,,,M,about 1605,"Colchester, Essex Co., Eng.",,,"Oct. 26, 1666",,,,,,,,,,,,,,,,,,,,,Perhaps a doctor of medicine ('phissic books' in will).
+18,018-19-GEN,,,,Lydia Day,,,018-11-GEN,018-12-GEN,F,"Oct. 27, 1694",,,,,,,,,,,,018-20-GEN,,,,,,,,,,,,,Daughter of John and Sarah (Wells) Day. Married Daniel Dane.
+18,018-20-GEN,,,,Daniel Dane,,,,,M,,,,,,,,,,,,,018-19-GEN,,,,,,,,,,,,,Married Lydia Day.
+18,018-21-GEN,,,,Daniel Dean,,,018-20-GEN,018-19-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandson of John Day; left sixty-five pounds in grandfather's will. Father of Hon. Nathan Dane.
+18,018-22-GEN,,,,Nathan Dane Dodge,,,,018-23-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the book/ancestry section ('N. D. Dodge').
+18,018-23-GEN,,,,Betsey Dean,,,,018-34-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mother of N. D. Dodge.
+18,018-24-GEN,,,,Robert Clement,,,,,M,about 1590,London,,,"Sept. 27, 1658",,68,,,,,,,,,,,,,,,,,,,"Emigrated from London, 1642 to Haverhill; representative 1647; deputy to General Court (1645-1654); associate judge, commissioner."
+18,018-25-GEN,,,,Nathan Dane,,,018-21-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Referred to as 'Hon. Nathan Dane'.
+18,018-26-GEN,,,,John Ward,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Inhabitant of Pentucket (Haverhill) in Indian deed.
+18,018-27-GEN,,,,Tristram Coffin,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Inhabitant of Pentucket (Haverhill) in Indian deed.
+18,018-28-GEN,,,,Hugh Sherratt,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Inhabitant of Pentucket (Haverhill) in Indian deed.
+18,018-29-GEN,,,,William White,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Inhabitant of Pentucket (Haverhill) in Indian deed.
+18,018-30-GEN,,,,Thomas Davis,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Inhabitant of Pentucket (Haverhill) in Indian deed.
+18,018-31-GEN,,,,John Clement,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Succeeded Robert Clement as deputy to General Court (1654).
+18,018-32-GEN,,,,Thomas Burnham,,,018-37-GEN,018-38-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Lieut. Thomas Burnham; great-grandfather of Abigail (Burnham) Dane; came to America early in 1635 on ship Angel Gabriel.
+18,018-34-GEN,,,,Abigail (Burnham) Dane,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Great-grandmother of N. D. Dodge on his mother's side.
+18,018-35-GEN,,,,Walter Le Ventre,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to England at Conquest (1066) with William of Normandy; cousin german of Earl Warren; took surname De Burnham from manor of Burnham.
+18,018-36-GEN,,,,Earl Warren,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Cousin german of Walter Le Ventre.
+18,018-37-GEN,,,,Robert Burnham,,,,,M,,"Norwich, Norfolk County, England",,,,,,,,,,,018-38-GEN,,,,,,,,,,,,,"Father of John, Thomas and Robert Burnham."
+18,018-38-GEN,,,,Mary Andrews,,,,,F,,,,,,,,,,,,,018-37-GEN,,,,,,,,,,,,,"Mother of John, Thomas and Robert Burnham."
+18,018-39-GEN,,,,John Burnham,,,018-37-GEN,018-38-GEN,M,,"Norwich, Norfolk County, England",,,,,,,,,,,,,,,,,,,,,,,,Came to America early in 1635 on ship Angel Gabriel.
+18,018-40-GEN,,,,Robert Burnham,,,018-37-GEN,018-38-GEN,M,,"Norwich, Norfolk County, England",,,,,,,,,,,,,,,,,,,,,,,,Came to America early in 1635 on ship Angel Gabriel.
+19,019-1-GEN,,,,Captain Andrews,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Maternal uncle, master of ship wrecked on coast of Maine."
+19,019-2-GEN,,,,Robert Burnham,,,,,M,,,,,,,,,,,,,019-3-GEN,,,,,,,,,,,,,"Of Norwich, Norfolk County, England; father of Thomas."
+19,019-3-GEN,,,,MARY ANDREWS,,,,,F,,,,,,,,,,,,,019-2-GEN,,,,,,,,,,,,,Married Robert Burnham.
+19,019-4-GEN,,,,Thomas Burnham,,,019-2-GEN,019-3-GEN,M,1623 or perhaps earlier,,,,"May 19, 1694",,,,,1645,,,019-5-GEN,,,,,,,,,,,,,"Emigrant, came in ship Angel Gabriel, settled 1636. Hammatt sets birth at 1619. Selectman 1647, sergeant 1664, ensign 1665, lieutenant 1683, representative 1683-4-5. Drafted in Pequot war in 1637 and soldier against Indians in 1643."
+19,019-5-GEN,,,,Mary Tuttle,,,019-6-GEN,019-7-GEN,F,about 1624,,,,"March 17, 1715",,,,,1645,,,019-4-GEN,,,,,,,,,,,,,Daughter of John Tuttle and Joan.
+19,019-6-GEN,,,,John Tuttle,,,,,M,1596,probably from Hertfordshire,,,"Dec. 30, 1656",Carrickfergus in Ireland,,,,,,,019-7-GEN,,,,,,,,,,,,,"Came over with wife Joan, returned after a few years and died in Ireland."
+19,019-7-GEN,,,,Joan Tuttle,,,,,F,1598,probably from Hertfordshire,,,,,,,,,,,019-6-GEN,,,,,,,,,,,,,Widow alive in 1689.
+19,019-8-GEN,,,,John Burnham,,,019-4-GEN,019-5-GEN,M,1648,,,,"Jan. 12, 1704",,,,,"June 9, 1668",,,019-9-GEN,,,,,,,,,,,,,Proprietor of the grist mill (at the Falls) and real estate in Chebacco.
+19,019-9-GEN,,,,Elizabeth Wells,,,019-11-GEN,,F,,,,,,,,,,"June 9, 1668",,,019-8-GEN,,,,,,,,,,,,,"Estate administered by her son Jonathan Feb. 6, 1718. Daughter of Thomas Wells."
+19,019-10-GEN,,,,Jonathan Burnham,,,019-8-GEN,019-9-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of John and Elizabeth (Wells) Burnham, administered mother's estate Feb. 6, 1718."
+19,019-11-GEN,,,,Thomas Wells,,,,,M,about 1605,,,,"Oct. 26, 1666",,,,,,,,,,,,,,,,,,,,,Father of Elizabeth Wells.
+19,019-12-GEN,,,,David Burnham,,,019-8-GEN,019-9-GEN,M,"Oct. 20, 1668",,,,"Feb. 2, 1770",,,,,"July 2, 1711",,,019-13-GEN,,,,019-14-GEN,,,,,,,,,Son of John² and grandson of Thomas¹.
+19,019-13-GEN,,1st wife,,Elizabeth Perkins,,,,,F,,,,,,,,,,"July 2, 1711",,,019-12-GEN,,,,,,,,,,,,,First wife of David Burnham.
+19,019-14-GEN,,2nd wife,,Elizabeth Bartlett,,,,,F,1708,,,,"Oct. 16, 1794",,,,,,,,019-12-GEN,,,,,,,,,,,,,Second wife of David Burnham.
+19,019-15-GEN,,,,Abigail Burnham,,,019-12-GEN,019-13-GEN,F,"Aug. 31, 1717",,,,"Sept. 3, 1799",,,,,,,,019-16-GEN,,,,,,,,,,,,,Daughter of David and Elizabeth (Perkins) Burnham.
+19,019-16-GEN,,,,Daniel Dane,,,,,M,,,,,,,,,,,,,019-15-GEN,,,,,,,,,,,,,Married Abigail Burnham. Parents of Samuel and Hon. Nathan Dane.
+19,019-17-GEN,,,,Samuel Dane,,,019-16-GEN,019-15-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Daniel Dane and Abigail Burnham.
+19,019-18-GEN,,,,Hon. Nathan Dane,,,019-16-GEN,019-15-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Daniel Dane and Abigail Burnham.
+19,019-19-GEN,,,,John Burnham,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brother of Thomas Burnham; drafted in 1637 for Pequot war, received land grant, soldier in 1643 against Indians."
+19,019-20-GEN,,,,Pierre de Morlaix,,,,,M,,,,,,,,,,,,,019-22-GEN,,,,,,,,,,,,,Also named Pierre de Morley. High steward of the estates of Hugo Despencer in reign of Richard II.
+19,019-21-GEN,,,,Hugo Despencer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Lord whose estates were stewarded by Pierre de Morlaix.
+19,019-22-GEN,,,,Agnes Taylor,,,,,F,,,,,,,,,,,,,019-20-GEN,,,,,,,,,,,,,Wife of Pierre de Morlaix.
+19,019-23-GEN,,,,Henry Pierrekin de Morlaix,,,019-20-GEN,019-22-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Known as Henry Pierrekin, or Henry, the son of Pierre; succeeded to stewardship."
+19,019-24-GEN,,,,John Perkins,,,019-23-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of Henry; wrote his name John Perkins or Perkyns, armiger; Lord of the manor of Madrasfield."
+19,019-25-GEN,,,,Dr. John Perkins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Mentioned in deed of land in Ipswich, Mass., to John Wainwright, dated 1725."
+19,019-26-GEN,,,,John Wainwright,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Grantee in 1725 deed of land in Ipswich, Mass., from Dr. John Perkins and wife."
+19,019-27-GEN,,,,Rev. William Perkins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned as not immediately connected with John Perkins.
+19,019-28-GEN,,,,John Perkins,,,,,M,about 1590,"Newent Co., Gloucester, England",,,1654,,,,,,,,019-30-GEN,,,,,,,,,,,,,"Emigrated in the ""Lion"" to Boston, Feb. 1631 with Roger Williams, bringing wife Judith. Freeman May 18, 1631; at Ipswich 1633; representative 1636. Will made March 8; probated Sept 26."
+19,019-29-GEN,,,,Roger Williams,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Emigrated in the ""Lion"" to Boston, Feb. 1631 with John Perkins."
+19,019-30-GEN,,,,Judith Perkins,,,,,F,,,,,,,,,,,,,019-28-GEN,,,,,,,,,,,,,Wife of John Perkins; emigrated to Boston Feb. 1631.
+19,019-31-GEN,,,,Jacob Perkins,,,019-28-GEN,019-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of John Perkins; younger than John² of Ipswich and deacon Thomas².
+19,019-32-GEN,,,,John Perkins,,,019-28-GEN,019-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"John² of Ipswich, son of John Perkins¹."
+19,019-33-GEN,,,,deacon Thomas Perkins,,,019-28-GEN,019-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Thomas² brother of Jacob and John.
+20,020-1-GEN,,,,Elizabeth ——,,,,,F,about 1629,,,,"Feb. 12, 1686",,,,,about 1648,,,,,,,,,,,,,,,,"Married about 1648 to Sergeant who settled in Topsfield (b. 1624, d. Jan. 27, 1700)."
+20,020-2-GEN,,,,Jacob Dodge,,,020-3-GEN,,M,"Aug. 3, 1662",,,,"Nov., 1705",,,,,"Dec. 27, 1684",,,020-5-GEN,,,,020-6-GEN,,,,,,,,,"Jacob³ (Jacob,² John¹)."
+20,020-3-GEN,,,,Jacob Dodge,,,020-4-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Jacob² in pedigree of Jacob Dodge.
+20,020-4-GEN,,,,John Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,John¹ in pedigree of Jacob Dodge.
+20,020-5-GEN,,1st wife,,Elizabeth Sparks,,,020-7-GEN,020-8-GEN,F,,,,,"April 10, 1692",,,,,"Dec. 27, 1684",,,020-2-GEN,,,,,,,,,,,,,Daughter of John Sparks and Mary Sinnet.
+20,020-6-GEN,,2nd wife,,Sarah Treadwell,,,,,F,,,,,"Aug. 5, 1788",,"65 years, 7 months",,,,,,020-2-GEN,,,,,,,,,,,,,Second wife of Jacob Dodge.
+20,020-7-GEN,,,,John Sparks,,,,,M,,,,,,,,,,"Nov. 26, 1661",,,020-8-GEN,,,,,,,,,,,,,"Of Ipswich in 1655, an innkeeper."
+20,020-8-GEN,,,,Mary Sinnet,,,020-9-GEN,020-10-GEN,F,"Nov. 19, 1640",,,,,,,,,"Nov. 26, 1661",,,020-7-GEN,,,,,,,,,,,,,Daughter of Walter and Mary Sinnet of Boston.
+20,020-9-GEN,,,,Walter Sinnet,,,,,M,,,,,,,,,,,,,020-10-GEN,,,,,,,,,,,,,"Of Boston; joined the church May 23, 1647."
+20,020-10-GEN,,,,Mary Sinnet,,,,,F,,,,,,,,,,,,,020-9-GEN,,,,,,,,,,,,,"Of Boston; joined the church May 23, 1647."
+20,020-11-GEN,,,,Elizabeth Dodge,,,020-2-GEN,,F,"March 18, 1690",,,,,,,,,,,,020-12-GEN,,,,,,,,,,,,,"Elizabeth⁴ (Jacob,³ Jacob,² John¹). Grandmother of Hon. Nathan Dane."
+20,020-12-GEN,,,,David Burnham,,,,,M,,,,,,,,,,,,,020-11-GEN,,,,,,,,,,,,,Of Essex.
+20,020-13-GEN,,,,Hon. Nathan Dane,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandson of Elizabeth Dodge and David Burnham.
+20,020-14-GEN,,,,John Perkins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,John¹ Perkins had a house and buildings in Ipswich given by will to son Jacob.
+20,020-15-GEN,,,,Jacob Perkins,,,020-14-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of John Perkins.
+20,020-16-GEN,,,,Andrew Dodge,,,,,M,,,,,,,,,,1704,,,020-29-GEN,1704,,,020-31-GEN,,,,,,,,,Andrew³ Dodge. Father of Thomas Dodge.
+20,020-17-GEN,,,,Thomas Dodge,,,020-29-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Thomas⁴.
+20,020-18-GEN,,,,Miss Harriet P. Fowler,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Of Danvers.
+20,020-19-GEN,,,,Thomas Andrews,,,,,M,,,,,,,,,,,,,020-21-GEN,,,,,,,,,,,,,"Of Cambridge, first of Watertown."
+20,020-20-GEN,,,,Dr. Bond,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Cited regarding Thomas Andrews.
+20,020-21-GEN,,,,Rebecca Andrews,,,,,F,,,,,,,,,,,,,020-19-GEN,,,,,,,,,,,,,Wife of Thomas Andrews.
+20,020-22-GEN,,,,Daniel Andrews,,,020-19-GEN,020-21-GEN,M,1643,Watertown,,,"Dec. 3, 1702",,,,,,,,020-30-GEN,,,,,,,,,,,,,"Daniel². Lived in Salem Village (Danvers). Mason and schoolmaster. Charged with witchcraft in 1692, escaped with George Jacobs, Jr."
+20,020-23-GEN,,,,Cotton Mather,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned regarding Salem witchcraft.
+20,020-24-GEN,,,,Upham,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author of ""History of Salem Witchcraft""."
+20,020-25-GEN,,,,Mr. Parris,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Minister opposed by Daniel Andrews.
+20,020-26-GEN,,,,"George Jacobs, Jr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Neighbor and friend of Daniel Andrews, escaped witchcraft warrant."
+20,020-27-GEN,,,,Joseph Putnam,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Associated with Daniel Andrews in 1694.
+20,020-28-GEN,,,,John Tarbell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Associated with Daniel Andrews in 1694.
+20,020-29-GEN,,,,John Porter,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Sarah Porter.
+20,020-30-GEN,,,,Sarah Porter,,,020-29-GEN,,F,,,,,,,,,,,,,020-22-GEN,,,,,,,,,,,,,Daughter of John Porter; married Daniel Andrews.
+20,020-31-GEN,,,,Sarah Andrews,,,020-22-GEN,020-30-GEN,F,1675,,,,"June 6, 1734",,,,,1704,,,020-16-GEN,,,,,,,,,,,,,"Sarah⁴ (Daniel,³ Thomas,² Thomas¹). Married Andrew Dodge in 1704."
+20,020-32-GEN,,,,Robert Andrews,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Uncle of the Burnham boys; belonged to another branch of the Andrews family.
+21,021-1-GEN,,,,Sarah Porter,,,021-3-GEN,021-4-GEN,F,,,"June 3, 1649",,,,,,,,,,021-2-GEN,,,,,,,,,,,,,"Daughter of John Porter; baptized June 3, 1649; married Daniel Andrews."
+21,021-2-GEN,,,,Daniel Andrews,,,,,M,,,,,,,,,,,,,021-1-GEN,,,,,,,,,,,,,Married Sarah Porter.
+21,021-3-GEN,,,,John Porter,,,,,M,1596,"probably in Dorset, Eng.",,,"Sept. 6, 1676","Salem Village, now Danvers",,,,,,,021-4-GEN,,,,,,,,,,,,,"Tanner; came first to Hingham; deputy to General Court for Hingham, May 20, 1644; removed to Salem; left widow Mary and children; largest landholder in Salem Village."
+21,021-4-GEN,,wife,,Mary Porter,,,,,F,,,,,,,,,,,,,021-3-GEN,,,,,,,,,,,,,Widow of John Porter.
+21,021-5-GEN,,,,Mary Porter,,,021-3-GEN,021-4-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of John Porter; inherited land by will with sister Sarah.
+21,021-6-GEN,,,,N. D. Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the section 'Ancestry of Nathan Dane Dodge'.
+21,021-7-GEN,,,,John Dodge,,,,,M,,,,,,,,,,,,,021-8-GEN,,,,,,,,,,,,,John⁵ Dodge; married Sarah Procter.
+21,021-8-GEN,,,,Sarah Procter,,,021-16-GEN,021-17-GEN,F,,,,,about 1672,,,,,"April 10, 1659",,,021-19-GEN,,,,021-7-GEN,,,,,,,,,"Daughter of John Procter; married Capt. John Dodge April 10, 1659."
+21,021-9-GEN,,,,Sarah Dodge,,,021-7-GEN,021-8-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestress of Hannah (Whittredge) Dodge; daughter of John⁵ and Sarah (Procter) Dodge.
+21,021-10-GEN,,,,Hannah Whittredge Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Paternal grandmother of N. D. Dodge.
+21,021-11-GEN,,,,Hannah Dodge,,,021-7-GEN,021-8-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestress of Hannah (Ellingwood) Dane; daughter of John⁵ and Sarah (Procter) Dodge.
+21,021-12-GEN,,,,Hannah Ellingwood Dane,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Maternal grandmother of N. D. Dodge.
+21,021-13-GEN,,,,Jonathan,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father-in-law of Thomas⁴.
+21,021-14-GEN,,,,Thomas,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son-in-law of Jonathan.
+21,021-16-GEN,,,,John Procter,,,,,M,about 1595,,,,,,,,,,,,021-17-GEN,,,,,,,,,,,,,"John¹ aged forty, came from London, 1635, in the 'Susan and Ellen'; will dated Aug. 28, 1672 (probated 28 Nov., 1672); prominent man at Ipswich and Salem."
+21,021-17-GEN,,wife,,Martha Procter,,,,,F,about 1607,,,,"June 13, 1659",,twenty-eight in 1635,,,,,,021-16-GEN,,,,,,,,,,,,,"Wife of John Procter, aged twenty-eight in 1635; died June 13, 1659."
+21,021-18-GEN,,,,John Procter,,,021-16-GEN,021-17-GEN,M,,,,,,Salem Village now Danvers,,,,,,,,,,,,,,,,,,,,John² son of John¹; suffered death during the witchcraft delusion.
+21,021-19-GEN,,,,Capt. John Dodge,,,,,M,,,,,,,,,,"April 10, 1659",,,021-8-GEN,,,,,,,,,,,,,"Married Sarah Procter April 10, 1659."
+21,021-20-GEN,,,,Capt. Samuel N. Baker,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Resident of house near stone bridge at Ipswich.
+21,021-21-GEN,,,,Mary E. Arvedson,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Miss Mary E. Arvedson of the Essex Institute.
+21,021-22-GEN,,,,Florence Norman,,,021-25-GEN,,F,,,,,,,,,,,,,021-23-GEN,,,,,,,,,,,,,Wife of Thomas Whittredge; thought to be daughter of Richard Norman.
+21,021-23-GEN,,,,Thomas Whittredge,,,,,M,,,,,,,,,,,,,021-22-GEN,,,,,,,,,,,,,First Thomas Whittredge; husband of Florence Norman.
+21,021-24-GEN,,,,Miss Whittredge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Source for information on Florence Norman.
+21,021-25-GEN,,,,Richard Norman,,,,,M,,,,,1683,,,,,,,,,,,,,,,,,,,,,"Father of Florence Norman; came 1626 from Dorchester, Eng., with son Richard; died 1683."
+21,021-26-GEN,,,,John Norman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Possible brother of Richard Norman.
+21,021-27-GEN,,,,Richard Norman,,,021-25-GEN,,M,1623,,,,,,,,,,,,,,,,,,,,,,,,,"Son of elder Richard Norman; born 1623; came from Dorchester, Eng. 1626; lived in Marblehead in 1672."
+21,021-28-GEN,,,,Hugh Norman,,,,,M,,,,,,,,,,"Oct. 8, 1539",,,021-29-GEN,,,,,,,,,,,,,"Of Plymouth; married Mary White Oct. 8, 1539; removed to Yarmouth, and to Barnstable."
+21,021-29-GEN,,,,Mary White,,,,,F,,,,,,,,,,"Oct. 8, 1539",,,021-28-GEN,,,,,,,,,,,,,"Married Hugh Norman Oct. 8, 1539."
+22,022-1-GEN,,,,Sarah Perkins Shepherd,,,,,F,"Nov. 25, 1804",,,,"Mar. 21, 1881",,,,,"May 30, 1829",,,022-2-GEN,,,,,,,,,,,,,Also named SARAH PERKINS SHEPHERD DODGE / SARAH (SHEPHERD) DODGE in page headings/captions.
+22,022-2-GEN,,,,Nathan Dane Dodge,,,,,M,,,,,,,,,,"May 30, 1829",,,022-1-GEN,,,,,,,,,,,,,
+22,022-3-GEN,,,,Eben Parsons,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son-in-law of Sarah Perkins Shepherd Dodge; wrote a poetic tribute to her.
+23,023-1-GEN,,,,SARAH PERKINS SHEPHERD DODGE,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the genealogy section. Also referred to as Mrs. Dodge.
+23,023-2-GEN,,,,Solomon Shepherd,,,,,M,,,,,,,,,,1684,Salisbury,,,,,,,,,,,,,,,First appearance on Salisbury town records in 1684 when married; made freeman 1690.
+23,023-3-GEN,,,,John,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Rowley, connected with witchcraft delusion; bound over for assisting to convey Mary Green out of jail."
+23,023-4-GEN,,,,Mary Green,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Prisoner charged with witchcraft.
+23,023-5-GEN,,,,Rev. Thomas Shepard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned regarding genealogy examination.
+23,023-6-GEN,,,,Edward Shepard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Mentioned regarding genealogy examination; came from England and settled in Salisbury, Mass."
+23,023-7-GEN,,,,Ralph,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in reference to 'Ralph's line'.
+23,023-8-GEN,,,,Mr. Franklin Shepard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Pecatonica, Ill."
+23,023-9-GEN,,,,Miss Laura A. Marston,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Researcher mentioned in text.
+23,023-10-GEN,,,,Daniel Lancaster,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of history of Gilmanton.
+23,023-11-GEN,,,,Isaac Shepard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brother of Edward Shepard, came from England and settled in Salisbury, Mass."
+23,023-12-GEN,,,,John,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Great-great-grandfather of Mrs. Dodge.
+24,024-1-GEN,,,,SARAH PERKINS SHEPHERD DODGE,,,,,F,,,,,,,,,,,,,024-23-GEN,,,,,,,,,,,,,"Subject of the title: ""ANCESTRY OF SARAH PERKINS SHEPHERD DODGE."" Also referenced as Mrs. Dodge and Sarah (Shepherd) Dodge."
+24,024-2-GEN,,,,Laura A. Marston,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Contributor of data from Deerfield, N. H."
+24,024-3-GEN,,,,Franklin Shepard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Contributor of data from Pecatonica, Ill."
+24,024-4-GEN,,,,Wm. H. Greenleaf,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Town clerk of Salisbury.
+24,024-5-GEN,,,,Solomon Shepherd,,,,,M,,,,,,,,,,"Aug. 4, 1684",,,024-6-GEN,,,,,,,,,,,,,Made freeman 1690. Probable father of John.
+24,024-6-GEN,,,,Sarah French Eastman,,,024-18-GEN,024-19-GEN,F,"Sept. 25, 1655",,,,"Dec. 1, 1748",,93,,,"June 13, 1678",,,024-17-GEN,"Aug. 4, 1684",,,024-5-GEN,,,,,,,,,"Widow, born Eastman. Daughter of Roger Eastman and Sarah."
+24,024-7-GEN,,,1,Sarah Shepherd,,,024-5-GEN,024-6-GEN,F,"June 25, 1686",,,,,,,,,,,,,,,,,,,,,,,,,Child of Solomon Shepherd and Sarah French.
+24,024-8-GEN,,,2,Bethia Shepherd,,,024-5-GEN,024-6-GEN,F,"March 13, 1687-8",,,,,,,,,,,,,,,,,,,,,,,,,Child of Solomon Shepherd and Sarah French.
+24,024-9-GEN,,,3,Solomon Shepherd,,,024-5-GEN,024-6-GEN,M,"April 18, 1691",,,,,,,,,,,,,,,,,,,,,,,,,Child of Solomon Shepherd and Sarah French.
+24,024-10-GEN,,,4,Israell Shepherd,,,024-5-GEN,024-6-GEN,M,"March 7, 1693",,,,,,,,,,,,,,,,,,,,,,,,,Child of Solomon Shepherd and Sarah French.
+24,024-11-GEN,,,,John Shepherd,,,024-5-GEN,,M,,,,,,,,,,"March 20, 1711-12",,,024-12-GEN,,,,,,,,,,,,,Great-great-grandfather of Mrs. Dodge. Probable son of Solomon.
+24,024-12-GEN,,,,Rachel Morrill,,,,,F,,,,,,,,,,"March 20, 1711-12",,,024-11-GEN,,,,,,,,,,,,,Wife of John Shepherd.
+24,024-13-GEN,,,1,Samuel Shepherd,,,024-11-GEN,024-12-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of John Shepherd and Rachel Morrill.
+24,024-14-GEN,,,2,Eliflet Shepherd,,,024-11-GEN,024-12-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of John Shepherd and Rachel Morrill.
+24,024-15-GEN,,,3,John Shepherd,,,024-11-GEN,024-12-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of John Shepherd and Rachel Morrill.
+24,024-16-GEN,,,4,Isaac Shepherd,,,024-11-GEN,024-12-GEN,M,,Salisbury,,,,,,,,,,,024-20-GEN,,,,,,,,,,,,,"Great-grandfather of Mrs. Dodge. Entered intention of marriage Nov. 19, 1747."
+24,024-17-GEN,,,,"Joseph French, Jr.",,,,,M,,,,,,,,,,"June 13, 1678",,,024-6-GEN,,,,,,,,,,,,,First husband of Sarah French (born Eastman).
+24,024-18-GEN,,,,Roger Eastman,,,,,M,1611,Wales,,,"Dec. 16, 1694",,83,,,1639,,,024-19-GEN,,,,,,,,,,,,,Father of Sarah French. Came from Southampton in 1688 (1638).
+24,024-19-GEN,,,,Sarah Eastman,,,,,F,1621,,,,"March 10, 1698",,77,,,1639,,,024-18-GEN,,,,,,,,,,,,,Wife of Roger Eastman.
+24,024-20-GEN,,,,Martha Brown,,,,,F,,Kenzington,,,,,,,,,,,024-16-GEN,,,,,,,,,,,,,"Entered intention of marriage with Isaac Shepherd Nov. 19, 1747."
+24,024-21-GEN,,,,Samuel Shepherd,,,024-16-GEN,024-20-GEN,M,,Salisbury,,,,,,,,,,,,,,,,,,,,,,,,"Son of Isaac Shepherd, born in Salisbury."
+24,024-22-GEN,,,5,Abner Shepherd,,,024-11-GEN,024-12-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of John Shepherd and Rachel Morrill.
+24,024-23-GEN,,,,Nathan Dane Dodge,,,,,M,,,,,,,,,,,,,024-1-GEN,,,,,,,,,,,,,Husband of Sarah (Shepherd) Dodge.
+24,024-24-GEN,,,,William ,,,,,M,,"Fossecut, England",,,,,,,,,,,,,,,,,,,,,,,,"William of Fossecut, England."
+24,024-25-GEN,,,,William ,,,,,M,,"Taunton, Mass.",,,,,,,,,,,,,,,,,,,,,,,,"William of Taunton, Mass."
+24,024-26-GEN,,,,Samuel ,,,,,M,,Haverhill,,,,,,,,,,,,,,,,,,,,,,,,Brother of Solomon of Salisbury.
+24,024-27-GEN,,,,Gerald F. Shepard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Source of facts concerning Shepard branch, 59 Wall St., New York City."
+24,024-28-GEN,,,,William Shepard,,,,,M,,"Fossecut, Eng.",,,,,,,,,,,,,,,,,,,,,,,,"Father of William, John, Thomas, Ann, Mary, Elizabeth, Hester, Sarah, Elizabeth."
+24,024-29-GEN,,,,Geo. L. Shepard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author/source cited for William Shepard of Fossecut.
+24,024-30-GEN,,,,William Shepard,,,024-28-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of William Shepard of Fossecut.
+24,024-31-GEN,,,,John Shepard,,,024-28-GEN,,M,1599,"Towcester, Eng.",,,,,,,,,,,024-38-GEN,,,,,,,,,,,,,Will proved 6 June 1646.
+24,024-32-GEN,,,,Thomas Shepard,,,024-28-GEN,,M,"Nov. 5, 1605","Towcester, Eng.",,,,,,,,,,,,,,,,,,,,,,,,"Rev. and first minister at Cambridge, Mass."
+24,024-33-GEN,,,,Ann Shepard,,,024-28-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of William Shepard of Fossecut.
+24,024-34-GEN,,,,Mary Shepard,,,024-28-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of William Shepard of Fossecut.
+24,024-35-GEN,,,,Elizabeth Shepard,,,024-28-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of William Shepard of Fossecut.
+24,024-36-GEN,,,,Hester Shepard,,,024-28-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of William Shepard of Fossecut.
+24,024-37-GEN,,,,Sarah Shepard,,,024-28-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of William Shepard of Fossecut.
+24,024-38-GEN,,,,Frances Shepard,,,,,F,,,,,,,,,,,,,024-31-GEN,,,,,,,,,,,,,Relict of John Shepard of Towcester.
+24,024-39-GEN,,,,William Sheppard Shepard,,,024-31-GEN,024-38-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Eldest son of John Shepard of Towcester, in New England."
+24,024-40-GEN,,,,Henry Stephens,,,,,M,,London,,,,,,,,,,,,,,,,,,,,,,,,Supplied paper mentioned by Savage.
+29,029-1-GEN,,,,SARAH PERKINS SHEPHERD DODGE,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the section header. Also referred to as Mrs. Dodge.
+29,029-2-GEN,,,,Rodger Easman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Member of First church in Salisbury.
+29,029-3-GEN,,,,Sarah Easman,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Goodwife Sarah Easman, sen'r. Member of First church in Salisbury."
+29,029-4-GEN,,,,John,,,029-5-GEN,,M,1685,,,,,,,,,"March 20, 1711-12",,,029-6-GEN,,,,,,,,,,,,,John² (Solomon¹). Aged 27 at marriage if born 1685.
+29,029-5-GEN,,,,Solomon,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of John².
+29,029-6-GEN,,,,Rachel Morrill,,,,,F,,,,,,,,,,"March 20, 1711-12",,,029-4-GEN,,,,,,,,,,,,,Married John².
+29,029-7-GEN,,,,Isaac,,,029-4-GEN,,M,"July 28, 1721",,,,,,,,,,,,029-8-GEN,,,,,,,,,,,,,"Isaac³ (John,² Solomon¹). Entered intention of marriage Nov. 19, 1747. Settled in Deerfield 1756-1758. Signer to the Declaration."
+29,029-8-GEN,,,,Martha Brown,,,,,F,,,,,,,,,,,,,029-7-GEN,,,,,,,,,,,,,"Of Kensington, N. H. Entered intention of marriage Nov. 19, 1747."
+29,029-9-GEN,,,,Samuel,,,029-7-GEN,029-8-GEN,M,,Salisbury,,,,,,,,,,,,,,,,,,,,,,,,Recorded in Salisbury town record as child of Isaac.
+29,029-10-GEN,,,,Miss Marston,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Compiler of local record.
+29,029-11-GEN,,,,Isaac,,,029-7-GEN,029-8-GEN,M,"Dec. 8, 1755","Salisbury, Mass.",,,,,,,,"Oct. 19, 1778",,,029-18-GEN,,,,,,,,,,,,,"Isaac⁴ (Isaac,³ John,² Solomon¹). Military service in Revolutionary War."
+29,029-12-GEN,,,,Oley,,,029-7-GEN,029-8-GEN,,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac.
+29,029-13-GEN,,,,Betsey Marston,,,029-7-GEN,029-8-GEN,F,,,,,,,,,,,,,029-17-GEN,,,,,,,,,,,,,Child of Isaac.
+29,029-14-GEN,,,,Anna,,,029-7-GEN,029-8-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac.
+29,029-15-GEN,,,,Lucy,,,029-7-GEN,029-8-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac.
+29,029-16-GEN,,,,Sarah,,,029-7-GEN,029-8-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac.
+29,029-17-GEN,,,,Asa Marston,,,029-23-GEN,,M,,,,,,,,,,,,,029-13-GEN,,,,,,,,,,,,,Son of Captain/Major Simon Marston.
+29,029-18-GEN,,,,Comfort Dam,,,,,F,,,,,,,,,,"Oct. 19, 1778",,,029-11-GEN,,,,,,,,,,,,,Now spelled Dame.
+29,029-19-GEN,,,,Benjamin Batchelder,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,First settler of Deerfield in 1756 to 1758.
+29,029-20-GEN,,,,Jacob Smith,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,First settler of Deerfield in 1756 to 1758.
+29,029-21-GEN,,,,John Robertson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,First settler of Deerfield in 1756 to 1758.
+29,029-22-GEN,,,,Miss Betsey B. Shepherd,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Descendant quoted on the Declaration.
+29,029-23-GEN,,,,Simon Marston,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Captain, afterwards Major. Brave Revolutionary officer. Father of Asa Marston."
+29,029-24-GEN,,,,John,,,029-11-GEN,029-18-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac⁴ and Comfort Dam.
+29,029-25-GEN,,,,James,,,029-11-GEN,029-18-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac⁴ and Comfort Dam.
+29,029-26-GEN,,,,Patty,,,029-11-GEN,029-18-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac⁴ and Comfort Dam.
+29,029-27-GEN,,,,Mary,,,029-11-GEN,029-18-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac⁴ and Comfort Dam.
+29,029-28-GEN,,,,Isaac,,,029-11-GEN,029-18-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac⁴ and Comfort Dam.
+29,029-29-GEN,,,,Ezra,,,029-11-GEN,029-18-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac⁴ and Comfort Dam.
+29,029-30-GEN,,,,Joseph Hill,,,029-11-GEN,029-18-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac⁴ and Comfort Dam.
+29,029-31-GEN,,,,Polly,,,029-11-GEN,029-18-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac⁴ and Comfort Dam.
+29,029-32-GEN,,,,Sarah Perkins,,,029-11-GEN,029-18-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Isaac⁴ and Comfort Dam. Died the year of Mrs. Dodge’s birth; aunt for whom Mrs. Dodge was named.
+29,029-33-GEN,,,,Daniel Gordon,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Captain Daniel Gordon.
+29,029-34-GEN,,,,David Gilman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Col' David Gilman.
+30,030-1-GEN,,,,Col° Nicholas Gilman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mustered and paid Continental Army reinforcement at New York.
+30,030-2-GEN,,,,Asa Marston,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,5th name on roll.
+30,030-3-GEN,,,,Isaac Shepherd,,,030-8-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Sergeant of Capt. Simon Marston's Co. Grand juror 1794; selectman of Deerfield 1791, 1793-1799, 1804-1811; representative to legislature 1803-1810, 1812; Major Isaac Shepherd."
+30,030-4-GEN,,,,Capt. Simon Marston,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Captain of company for defence of Rhode Island.
+30,030-5-GEN,,,,Dea. David Stevens,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Interviewed 1896, 93 years old."
+30,030-6-GEN,,,,Miss Marston,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Recalls the old Shepherd house at the Parade.
+30,030-7-GEN,,,,Solomon Shepherd,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Solomon¹ in ancestral lineage of John Shepherd.
+30,030-8-GEN,,,,John Shepherd,,,030-7-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,John² in ancestral lineage of John Shepherd.
+30,030-9-GEN,,,,Isaac Shepherd,,,030-8-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Isaac³ in ancestral lineage of John Shepherd.
+30,030-10-GEN,,,,John Shepherd,,,030-3-GEN,,M,"Sept. 17, 1779",,,,"Feb. 4, 1828",,48,,,"Nov. 6, 1803",,,030-12-GEN,,,,,,,,,,,,,"John⁵ (Isaac,⁴ Isaac,³ John,² Solomon¹). Father of Mrs. Dodge. Of Deerfield, N.H."
+30,030-11-GEN,,,,Elizabeth Packer Shepherd,,,030-10-GEN,030-12-GEN,F,,,,,,,,,,,,,030-32-GEN,,,,,,,,,,,,,Mrs. Elizabeth P. (Shepherd) Donallan. Prepared a list of her brothers and sisters.
+30,030-12-GEN,,,,Catharine Howe,,,030-13-GEN,030-14-GEN,F,1780,"Epping, N. H.",,,"July 4, 1857","Manchester, N. H.",,,,"Nov. 6, 1803",,,030-10-GEN,,,,,,,,,,,,,"Catharine, Katy, or ""Grandmother Shepherd"". Daughter of Dr. Mark and Mary (Payson) Howe."
+30,030-13-GEN,,,,Dr. Mark Howe,,,,,M,,,,,,,,,,,,,030-14-GEN,,,,,,,,,,,,,Spelled name Dr. Mark How or Howe.
+30,030-14-GEN,,,,Mary Payson,,,,,F,,,,,,,,,,,,,030-13-GEN,,,,,,,,,,,,,
+30,030-15-GEN,,,,Ella F. Donallan,,,030-32-GEN,030-11-GEN,F,,,,,,,,,,,,,030-16-GEN,,,,,,,,,,,,,Daughter of Elizabeth Packer Shepherd Donallan.
+30,030-16-GEN,,,,D. B. Lyon,,,,,M,,,,,,,,,,,,,030-15-GEN,,,,,,,,,,,,,Of Schenectady.
+30,030-17-GEN,,,,Mary Packer Shepherd,,,030-10-GEN,030-12-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Mary Packer, ""Aunt Mary"". Died unmarried."
+30,030-18-GEN,,,,Elder Mark H. Shepherd,,,030-10-GEN,030-12-GEN,M,,,,,,,30,,,,,,030-26-GEN,,,,030-27-GEN,,,,,,,,,Died before thirty.
+30,030-19-GEN,,,,Rev. Edward S. Shepherd,,,030-10-GEN,030-12-GEN,M,,,,,,,30,,,,,,030-31-GEN,,,,030-33-GEN,,,,,,,,,Died before thirty.
+30,030-20-GEN,,,,Sarah Perkins Shepherd Dodge,,,030-10-GEN,030-12-GEN,F,,,,,,,,,,,,,030-21-GEN,,,,,,,,,,,,,Subject of book section.
+30,030-21-GEN,,,,Nathan D. Dodge,,,,,M,,,,,,,,,,,,,030-20-GEN,,,,,,,,,,,,,
+30,030-22-GEN,,,,Eliphalet H. Shepherd,,,030-10-GEN,030-12-GEN,M,,,,,,,,,,,,,030-23-GEN,,,,030-24-GEN,,,,,,,,,"Resided in Manchester, N. H."
+30,030-23-GEN,,1st wife,,Martha Weeks,,,,,F,,,,,,,,,,,,,030-22-GEN,,,,,,,,,,,,,
+30,030-24-GEN,,2nd wife,,Sarah J. Fullerton,,,,,F,,,,,,,,,,,,,030-22-GEN,,,,,,,,,,,,,
+30,030-25-GEN,,,,Isaac Shepherd,,,030-10-GEN,030-12-GEN,M,,,,,,,,,,,,,030-26-GEN,,,,,,,,,,,,,
+30,030-26-GEN,,,,Anna Hoag,,,,,F,,,,,,,,,,,,,030-25-GEN,,,,030-18-GEN,,,,,,,,,
+30,030-27-GEN,,,,Emily Badger,,,,,F,,,,,,,,,,,,,030-18-GEN,,,,,,,,,,,,,
+30,030-28-GEN,,,,Lucinda Smith Shepherd,,,030-10-GEN,030-12-GEN,F,,,,,,,,,,,,,030-29-GEN,,,,,,,,,,,,,
+30,030-29-GEN,,,,Henry Chase,,,,,M,,,,,,,,,,,,,030-28-GEN,,,,,,,,,,,,,
+30,030-30-GEN,,,,John Shepherd,,,030-10-GEN,030-12-GEN,M,,,,,,,,,,,,,030-31-GEN,,,,,,,,,,,,,
+30,030-31-GEN,,,,Sarah ——,,,,,F,,,,,,,,,,,,,030-30-GEN,,,,030-19-GEN,,,,,,,,,
+30,030-32-GEN,,,,John Donallan,,,,,M,,,,,,,,,,,,,030-11-GEN,,,,,,,,,,,,,
+30,030-33-GEN,,,,Jane ——,,,,,F,,,,,,,,,,,,,030-19-GEN,,,,,,,,,,,,,
+30,030-34-GEN,,,,James Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestor mentioned by Felt.
+30,030-35-GEN,,,,Miss Elise E. Howe,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Of Boxford.
+30,030-36-GEN,,,,Mr. J. H. Tenney,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+31,031-1-GEN,,,,Hon. Daniel Wait Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Indianapolis, Ind."
+31,031-2-GEN,,,,C. Wesley Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Waltham.
+31,031-3-GEN,,,,Mrs. Elizabeth P. S. Donellan,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mother of Mrs. David B. Lyon.
+31,031-4-GEN,,,,Mrs. David B. Lyon,,,,031-3-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Of Schenectady; daughter of Mrs. Elizabeth P. S. Donellan.
+31,031-5-GEN,,,,Geo. Fr. Dow,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Topsfield.
+31,031-6-GEN,,,,Ezra D. Hines,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Assistant Register of Probate, Salem."
+31,031-7-GEN,,,,George B. Blodgette,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Rowley.
+31,031-8-GEN,,,,John How,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Probate records in Salem.
+31,031-9-GEN,,,,Mark Howe,,,031-11-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Abraham.
+31,031-10-GEN,,,,James Howe,,,031-12-GEN,,M,1598,"Bishops Stortford, Eng.",,,"May 17, 1702","Ipswich, Mass.",96,,,,Roxbury,,031-13-GEN,,,,,,,,,,,,,The emigrant; son of Robert of Broad Oak / Hatfield. Commoner 1641; tithingman 1677. Also listed as b. abt 1606 or 1605.
+31,031-11-GEN,,,,Abraham Howe,,,031-12-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Roxbury; supposed brother of James Howe.
+31,031-12-GEN,,,,Robert Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Lived at Broad Oak (Hatfield), Essexshire, Eng."
+31,031-13-GEN,,,,Elizabeth Dane,,,031-14-GEN,,F,,,,,"Jan. 31, 1693","Ipswich, Mass.",,,,,Roxbury,,031-10-GEN,,,,,,,,,,,,,Daughter of John Dane.
+31,031-14-GEN,,,,John Dane,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestor of N. D. Dodge.
+31,031-15-GEN,,,,N. D. Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Descendant of John Dane.
+31,031-16-GEN,,,1,James Howe,,,031-10-GEN,031-13-GEN,M,,,,,,,,,,,,,031-19-GEN,,,,,,,,,,,,,Son of James Howe.
+31,031-17-GEN,,,2,Abraham Howe,,,031-10-GEN,031-13-GEN,M,about 1649,,,,"Jan. 21, 1717-18",,,,,"March 26, 1678",,,031-20-GEN,,,,,,,,,,,,,Son of James Howe.
+31,031-18-GEN,,,3,John Howe,,,031-10-GEN,031-13-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of James Howe.
+31,031-19-GEN,,,,Elizabeth Jackson,,,,,F,,,,,,,,,,,,,031-16-GEN,,,,,,,,,,,,,Victim of the witchcraft delusion.
+31,031-20-GEN,,,,Sarah Peabody,,,031-21-GEN,031-22-GEN,F,,,,,"Sept. 29, 1732",,,,,"March 26, 1678",,,031-17-GEN,,,,,,,,,,,,,Daughter of Lieut. Francis and Mary (Foster) Peabody.
+31,031-21-GEN,,,,Lieut. Francis Peabody,,,,,M,,,,,,,,,,,,,031-22-GEN,,,,,,,,,,,,,
+31,031-22-GEN,,,,Mary Foster,,,,,F,,,,,,,,,,,,,031-21-GEN,,,,,,,,,,,,,
+31,031-23-GEN,,,1,Love Howe,,,031-17-GEN,031-20-GEN,,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Abraham and Sarah.
+31,031-24-GEN,,,2,Increas Howe,,,031-17-GEN,031-20-GEN,,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Abraham and Sarah.
+31,031-25-GEN,,,3,Sampson Howe,,,031-17-GEN,031-20-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Abraham and Sarah.
+31,031-26-GEN,,,4,Abraham Howe,,,031-17-GEN,031-20-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Abraham and Sarah.
+31,031-27-GEN,,,5,Abijah Howe,,,031-17-GEN,031-20-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Abraham and Sarah.
+31,031-28-GEN,,,6,Israel Howe,,,031-17-GEN,031-20-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Abraham and Sarah.
+31,031-29-GEN,,,7,Mark Howe,,,031-17-GEN,031-20-GEN,M,"March 28, 1695",,,,"Feb. 17, 1770",Ipswich,,,,"Dec. 20, 1722",,,031-30-GEN,,,,031-33-GEN,,,,031-34-GEN,,,,,"Lieut. / Deacon Mark How. Had three wives. Owned Violet, a negro woman."
+31,031-30-GEN,,1st wife,,Hepzibah Perkins,,,031-31-GEN,031-32-GEN,F,,,,,"Jan. 30, 1759",,,,,"Dec. 20, 1722",,,031-29-GEN,,,,,,,,,,,,,Daughter of Timothy and Edna (Hazen) Perkins. Mother of Mark's children.
+31,031-31-GEN,,,,Timothy Perkins,,,,,M,,,,,,,,,,,,,031-32-GEN,,,,,,,,,,,,,
+31,031-32-GEN,,,,Edna Hazen,,,,,F,,,,,,,,,,,,,031-31-GEN,,,,,,,,,,,,,
+31,031-33-GEN,,2nd wife,,Margaret Perley,,,,,F,,,,,"Sept. 1, 1762",,,,,,,,031-29-GEN,,,,,,,,,,,,,Second wife of Mark How.
+31,031-34-GEN,,3rd wife,,Elizabeth Bradstreet,,,,,F,,,,,,,,,,,,,031-29-GEN,"June 19, 1770",,,031-35-GEN,,,,,,,,,Third wife of Mark How; married second deacon Caleb Pool as widow Elizabeth How.
+31,031-35-GEN,,,,Caleb Pool,,,,,M,,,,,,,,,,"June 19, 1770",,,031-34-GEN,,,,,,,,,,,,,Deacon; married widow Elizabeth How.
+31,031-36-GEN,,,,Mr. J. H. Tenney,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Copied from the old Linebrook church book.
+31,031-37-GEN,,,,Mark Howe,,,031-29-GEN,031-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of deacon Mark How; proved a skilful doctor.
+31,031-38-GEN,,,,Nathaniel Howe,,,031-29-GEN,031-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of deacon Mark How.
+31,031-39-GEN,,,,Hannah Howe,,,031-29-GEN,031-30-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of deacon Mark How; married a Kinsman.
+31,031-40-GEN,,,,Nathaniel Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Georgetown; lineal descendant of deacon Mark through his son Nathaniel.
+31,031-41-GEN,,,,Aaron Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Mrs. Wm. Perley; descendant of Nathaniel.
+31,031-42-GEN,,,,Mrs. Wm. Perley,,,031-41-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Aaron Howe.
+31,031-43-GEN,,,,Emerson Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Linebrook; descendant of Nathaniel.
+32,032-1-GEN,,,,SARAH PERKINS SHEPHERD DODGE,,,032-26-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the chapter header. Granddaughter of Mark Howe and Mary Payson. Daughter of John Shepherd and Catharine Howe.
+32,032-2-GEN,,,,Dea. How,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Lived near Emerson Howe.
+32,032-3-GEN,,,,Emerson Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Second cousin of Mrs. Dodge.
+32,032-4-GEN,,,,Nathaniel Howe,,,,,M,1739,,,,,,,,,,,,,,,,,,,,,,,,,Ancestor of Emerson Howe; younger than Mark.
+32,032-5-GEN,,,,Mark Howe,,,032-6-GEN,,M,"Dec. 31, 1736",,"Jan. 1, 1737",Topsfield church,"May, 1818",,eighty-one and nearly a half years,,,"March 6, 1760","Rowley, Mass.",,032-11-GEN,,,,,,,,,,,,,"Son of Mark Howe (Mark, Abraham, James). Grandfather of Mrs. Dodge. Studied with Rev. George Lesslie in 1757. Physician and surgeon in Deerfield and Epping, N.H. Surgeon in Revolutionary Army."
+32,032-6-GEN,,,,Mark Howe,,,032-7-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Dr. Mark Howe. Lost eight children in the month preceding Dec 1736.
+32,032-7-GEN,,,,Abraham Howe,,,032-8-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Grandfather of Dr. Mark Howe (lineage: Mark, Mark, Abraham, James)."
+32,032-8-GEN,,,,James Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Great-grandfather of Dr. Mark Howe.
+32,032-9-GEN,,,,Rev. George Lesslie,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Linebrook; Dr. Mark Howe studied with him for six months in 1757.
+32,032-10-GEN,,,,Captain Nathan Sanborn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Wounded in Action at Beemans Heights in Oct 1777.
+32,032-11-GEN,,,,Mary Payson,,,032-12-GEN,032-13-GEN,F,"Jan. 14, 1740-1",,,,"Dec., 1809",,,,,"March 6, 1760","Rowley, Mass.",,032-5-GEN,,,,,,,,,,,,,Daughter of Eliphalet and Ednah (Prime) Payson; wife of Dr. Mark Howe; grandmother of Sarah Shepherd Dodge.
+32,032-12-GEN,,,,Eliphalet Payson,,,,,M,,,,,,,,,,,,,032-13-GEN,,,,,,,,,,,,,Father of Mary Payson.
+32,032-13-GEN,,,,Ednah Prime,,,,,F,,,,,,,,,,,,,032-12-GEN,,,,,,,,,,,,,Mother of Mary Payson.
+32,032-14-GEN,,,,Dr. Eliphalet Payson Howe,,,032-5-GEN,032-11-GEN,M,1779,"Deerfield, N. H.",,,,,,,,,,,,,,,,,,,,,,,,Son of Dr. Mark Howe and Mary Payson. His house was burned many years ago.
+32,032-15-GEN,,,,William Howe,,,032-5-GEN,032-11-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of Dr. Mark Howe and Mary Payson. Father of Mrs. Carr, Mary, and Hannah."
+32,032-16-GEN,,,,Mrs. Robinson Howe,,,032-5-GEN,032-11-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Dr. Mark Howe and Mary Payson. Mother of Mrs. Catharine Smith and Mrs. Lucinda Walker.
+32,032-17-GEN,,,,Dolly Howe,,,032-5-GEN,032-11-GEN,F,,,,,,,,,,,,,032-18-GEN,,,,,,,,,,,,,Daughter of Dr. Mark Howe and Mary Payson. Married Mr. Packer.
+32,032-18-GEN,,,,Mr. Packer,,,,,M,,,,,,,,,,,,,032-17-GEN,,,,,,,,,,,,,Husband of Dolly Howe.
+32,032-19-GEN,,,,Charles Packer,,,032-18-GEN,032-17-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Dolly Howe and Mr. Packer.
+32,032-20-GEN,,,,George P. Packer,,,032-18-GEN,032-17-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Dolly Howe and Mr. Packer.
+32,032-21-GEN,,,,Mrs. Smith,,,032-5-GEN,032-11-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Daughter of Dr. Mark Howe and Mary Payson. Of Rowley; ""Aunt Smith"" to Mrs. Dodge. Mother of Lavinia and Edward Smith."
+32,032-22-GEN,,,,Lavinia Smith,,,,032-21-GEN,F,,,,,,,,,,,,,032-23-GEN,,,,,,,,,,,,,Daughter of Mrs. Smith of Rowley.
+32,032-23-GEN,,,,George Jewett,,,,,M,,,,,,,,,,,,,032-22-GEN,,,,,,,,,,,,,Husband of Lavinia Smith.
+32,032-24-GEN,,,,Edward Smith,,,,032-21-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Mrs. Smith of Rowley; cousin of Mrs. Dodge.
+32,032-25-GEN,,,,Catharine Howe,,,032-5-GEN,032-11-GEN,F,1780,"Epping, N. H.",,,"July 4, 1857","Manchester, N. H.",,,,"Nov. 6, 1803",,,032-26-GEN,,,,,,,,,,,,,Mother of Mrs. Dodge. Also named Katy Howe. Died at the home of her son Eliphalet.
+32,032-26-GEN,,,,John Shepherd,,,,,M,,,,,,,,,,"Nov. 6, 1803",,,032-25-GEN,,,,,,,,,,,,,"Of Deerfield, N. H. Married Catharine Howe."
+32,032-27-GEN,,,,Eliphalet Shepherd,,,032-26-GEN,032-25-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of Catharine Howe and John Shepherd; lived in Manchester, N. H."
+33,033-1-GEN,,,,Sarah Perkins Shepherd Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the header/chapter: 'ANCESTRY OF SARAH PERKINS SHEPHERD DODGE.'
+33,033-2-GEN,1,,,Edward Payson,,,,,M,,"Nazing, Essexshire, England","Oct. 13, 1613",,1689,"Dorchester, Mass.",,,,,,,033-6-GEN,"June 21, 1643",,,033-7-GEN,,,,,,,,,"Came from England 1631 in the ship Lyon, William Pierce, master. Took freeman's oath 1640. Donated to free schools 1645."
+33,033-3-GEN,,,,William Pierce,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Master of the ship Lyon.
+33,033-4-GEN,,,,Wm. Curtis,,,,,M,,,,,,,,,,,,,033-5-GEN,,,,,,,,,,,,,Came in the ship Lyon.
+33,033-5-GEN,,wife,,Sarah Curtis,,,,,F,,,,,,,,,,,,,033-4-GEN,,,,,,,,,,,,,Wife of Wm. Curtis; sister of Eliot the apostle.
+33,033-6-GEN,,1st wife,,Ann Parke,,,,,F,,,,,,,,,,,,,033-2-GEN,,,,,,,,,,,,,First wife of Edward Payson.
+33,033-7-GEN,,2nd wife,,Mary Eliot,,,033-8-GEN,,F,,,"11 March, 1621",,,,,,,"June 21, 1643",,,033-2-GEN,,,,,,,,,,,,,"Second wife of Edward Payson. Daughter of Benit Eliot (or Philip Eliot per Savage). Also appears on Nazing Register as Marei Ellett, March 11, 1620."
+33,033-8-GEN,,,,Benit Eliot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Mary Eliot and Rev. John Eliot.
+33,033-9-GEN,,,,Rev. John Eliot,,,033-8-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,The Apostle to the Indians; brother of Mary and Sarah.
+33,033-10-GEN,,,,Philip Eliot,,,,,M,,,,,,,,,,,,,033-11-GEN,,,,,,,,,,,,,Brother of Rev. John Eliot.
+33,033-11-GEN,,wife,,Elizabeth Eliot,,,,,F,,,,,,,,,,,,,033-10-GEN,,,,,,,,,,,,,Wife of Philip Eliot; given as aged thirty when coming over.
+33,033-12-GEN,,,,Elizabeth Eliot,,,033-10-GEN,033-11-GEN,F,,,1627,,,,,,,,,,,,,,,,,,,,,,,Daughter of Philip Eliot.
+33,033-13-GEN,2,,,Rev. Edward Payson,,,033-2-GEN,033-7-GEN,M,"June 20, 1657",,,,"Aug. 22, 1732",,75,,,"Nov. 7, 1683",,,033-14-GEN,,,,,,,,,,,,,"Fourth minister of Rowley, Mass. Graduated Harvard 1677. Preached in Rowley more than 51 years. Died in his 76th year."
+33,033-14-GEN,,wife,,Elizabeth Phillips,,,033-15-GEN,,F,,,,,,,,,,"Nov. 7, 1683",,,033-13-GEN,,,,,,,,,,,,,Daughter of Rev. Samuel Phillips of Rowley.
+33,033-15-GEN,,,,Rev. Samuel Phillips,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Minister of Rowley.
+33,033-16-GEN,,,,Dorcas Phillips,,,033-15-GEN,,F,,,,,,,,,,,,,033-17-GEN,,,,,,,,,,,,,Daughter of Rev. Samuel Phillips.
+33,033-17-GEN,,,,Samuel Payson,,,033-2-GEN,033-7-GEN,M,,,,,,,,,,,,,033-16-GEN,,,,,,,,,,,,,Brother of Rev. Edward Payson.
+33,033-18-GEN,,,,"Edward Payson, D.D.",,,033-17-GEN,033-16-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Supposed to be descended from Samuel Payson and Dorcas Phillips.
+33,033-19-GEN,3,,,Eliphalet Payson,,,033-13-GEN,033-14-GEN,M,1689,,,,"May 28, 1776",,,,,"16 Feb., 1735-6",,,033-20-GEN,,,,,,,,,,,,,
+33,033-20-GEN,,wife,,Edna Prime,,,033-21-GEN,033-22-GEN,F,,,,,"May 28, 1778",,,,,"16 Feb., 1735-6",,,033-19-GEN,,,,,,,,,,,,,Daughter of Mark and Jane (Lambert) Prime.
+33,033-21-GEN,,,,Mark Prime,,,,,M,,,,,,,,,,,,,033-22-GEN,,,,,,,,,,,,,
+33,033-22-GEN,,wife,,Jane Lambert Prime,,,,,F,,,,,,,,,,,,,033-21-GEN,,,,,,,,,,,,,
+33,033-23-GEN,4,,,Mary Payson,,,033-19-GEN,033-20-GEN,F,"Jan. 14, 1740-1",,,,"Dec., 1809",,,,,"March 6, 1760",,,033-25-GEN,,,,,,,,,,,,,"Death recorded in Bible of Dr. Eliphalet Payson Howe, her son."
+33,033-24-GEN,,,,Dr. Eliphalet Payson Howe,,,033-25-GEN,033-23-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Mary Payson and Dr. Mark Howe.
+33,033-25-GEN,,husband,,Dr. Mark Howe,,,,,M,,,,,,,,,,"March 6, 1760",,,033-23-GEN,,,,,,,,,,,,,Husband of Mary Payson.
+33,033-26-GEN,,,,Catharine Howe,,,033-25-GEN,033-23-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mother of Sarah (Shepherd) Dodge.
+33,033-27-GEN,,,,Sarah Shepherd Dodge,,,,033-26-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Catharine Howe.
+33,033-28-GEN,,,,Geo. Fr. Dow,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Topsfield; assisted with research.
+33,033-29-GEN,,,,Frank E. Perkins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Weymouth; assisted with research.
+33,033-30-GEN,,,,Rev. William Perkins,,,033-31-GEN,033-32-GEN,M,,,,,"May 21, 1682",Topsfield,,,,,,,,,,,,,,,,,,,,Died at Topsfield.
+33,033-31-GEN,,,,William Perkins,,,033-33-GEN,033-34-GEN,M,"Jan. 1, 1579",Abbots Salford in Warwickshire,"Jan. 1, 1579",Abbots Salford,1657,,,,,"May 22, 1603",,,033-32-GEN,"March 30, 1619",,,033-41-GEN,,,,033-43-GEN,,,,,"Merchant tailor of London, Parish of St. Dunstan in the West."
+33,033-32-GEN,,1st wife,,Katherine Perkins,,,,,F,,,,,"Sept. 18, 1618",,,,,"May 22, 1603",,,033-31-GEN,,,,,,,,,,,,,"First wife of William Perkins, merchant tailor."
+33,033-33-GEN,,,,George Perkins,,,,,M,,,,,,,,,,,,,033-34-GEN,,,,,,,,,,,,,Yeoman of Abbots Salford in Warwickshire.
+33,033-34-GEN,,wife,,Katherine Perkins,,,,,F,,,,,,,,,,,,,033-33-GEN,,,,,,,,,,,,,Wife of George Perkins of Abbots Salford.
+33,033-35-GEN,,,,Elizabeth Perkins,,,033-33-GEN,033-34-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of George and Katherine Perkins.
+33,033-36-GEN,,,,Beatrice Perkins,,,033-33-GEN,033-34-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of George and Katherine Perkins.
+33,033-37-GEN,,,,Joane Perkins,,,033-33-GEN,033-34-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of George and Katherine Perkins.
+33,033-38-GEN,,,,Anne Perkins,,,033-33-GEN,033-34-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of George and Katherine Perkins.
+33,033-39-GEN,,,,Thomas Perkins,,,033-33-GEN,033-34-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of George and Katherine Perkins.
+33,033-40-GEN,,,,Francis Perkins,,,033-33-GEN,033-34-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Youngest son of George and Katherine Perkins.
+33,033-41-GEN,,2nd wife,,Mary Purchas,,,033-42-GEN,,F,,,,,"Oct. 29, 1639",,,,,"March 30, 1619",,,033-31-GEN,,,,,,,,,,,,,"Daughter of George Purchas of Thaxsted in Essexshire. Second wife of William Perkins, senior."
+33,033-42-GEN,,,,George Purchas,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Thaxsted in Essexshire.
+33,033-43-GEN,,3rd wife,,Jane Filimer,,,,,F,,,,,,,,,,,,,033-31-GEN,,,,,,,,,,,,,"Widow of —— Filimer; third wife of William Perkins, senior."
+34,034-1-GEN,,,,William Perkins,,,,,M,,,,,,,,,,,,,034-2-GEN,,,,034-3-GEN,,,,034-13-GEN,,,,,"Senior William Perkins. Made will April 18, 1657; proved London Registry Nov. 10, 1657. Directed burial in Parish Church of All Saints, Bread Street."
+34,034-2-GEN,,,,Jane Perkins,,,,,F,,,,,,,,,,,,,034-1-GEN,,,,,,,,,,,,,"Widow, dwelling at the Three Cocks upon Ludgate Hill, near St. Paul's in London. Step mother of William Perkins."
+34,034-3-GEN,,,,Katharine Perkins,,,,,F,,,,,,,,,,,,,034-1-GEN,,,,,,,,,,,,,Wife of William Perkins.
+34,034-4-GEN,,,,Edward Perkins,,,034-1-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of William Perkins, senior; executor of his father's will in 1657."
+34,034-5-GEN,,,,Master Richard Stocke,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Minister at Parish Church of All Saints in Bread street.
+34,034-6-GEN,,,,Rebecca Perkins,,,034-1-GEN,034-3-GEN,F,,,,,,,,,,,,,034-7-GEN,,,,,,,,,,,,,Daughter of William and Katharine Perkins.
+34,034-7-GEN,,,,Master Martin Cousins Perkins,,,034-1-GEN,,M,,,,,,,,,,,,,034-6-GEN,,,,,,,,,,,,,"Married Rebecca, daughter of William and Katharine Perkins."
+34,034-8-GEN,,,,Rev. Wm. Perkins,,,034-1-GEN,034-3-GEN,M,"Aug. 25, 1607",,,,"May 21, 1682",Topsfield,,,,"Aug. 30, 1636",,,034-13-GEN,,,,,,,,,,,,,"William¹ Perkins. Emigrated to New England on 'William and Francis' 1632. Settled Ipswich, Roxbury, Weymouth, Gloucester, Topsfield. Clergyman, soldier, legislator."
+34,034-9-GEN,,,,John Perkins,,,034-1-GEN,034-3-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of William and Katharine Perkins.
+34,034-10-GEN,,,,Toby Perkins,,,034-1-GEN,034-3-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of William and Katharine Perkins.
+34,034-11-GEN,,,,Sarah Harrington Perkins,,,034-1-GEN,034-3-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of William and Katharine Perkins.
+34,034-12-GEN,,,,"John Winthrop, Jr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Began settlement of Ipswich in March 1633 with Rev. William Perkins and twelve others.
+34,034-13-GEN,,,,Elizabeth Wootton,,,,,F,,,,,,,,,,"Aug. 30, 1636",,,034-8-GEN,,,,034-1-GEN,,,,,,,,,Married William Perkins in Roxbury.
+34,034-14-GEN,,,,William Perkins,,,034-1-GEN,034-13-GEN,M,,,,,,,,,,,,,034-15-GEN,,,,,,,,,,,,,Son of Rev. William Perkins.
+34,034-15-GEN,,,,Elizabeth Clarke,,,034-16-GEN,,F,,,,,,,,,,,,,034-14-GEN,,,,,,,,,,,,,Daughter of Daniel Clarke of Topsfield.
+34,034-16-GEN,,,,Daniel Clarke,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Topsfield; father of Elizabeth.
+34,034-17-GEN,,,,Elizabeth Perkins,,,034-1-GEN,034-13-GEN,F,,,,,,,,,,,,,034-18-GEN,,,,,,,,,,,,,Daughter of Rev. William Perkins.
+34,034-18-GEN,,,,John Ramsdell,,,,,M,,,,,,,,,,,,,034-17-GEN,,,,,,,,,,,,,Of Lynn; married Elizabeth Perkins.
+34,034-19-GEN,,,,Tobijah Perkins,,,034-1-GEN,034-13-GEN,M,,,,,,,,,,,,,034-20-GEN,,,,,,,,,,,,,Son of Rev. William Perkins.
+34,034-20-GEN,,,,Sarah Denison,,,,,F,,,,,,,,,,,,,034-19-GEN,,,,,,,,,,,,,Married Tobijah Perkins.
+34,034-21-GEN,,,,Catharine Perkins,,,034-1-GEN,034-13-GEN,F,,,,,,,,,,,,,034-22-GEN,,,,,,,,,,,,,Daughter of Rev. William Perkins.
+34,034-22-GEN,,,,John Baker,,,,,M,,,,,,,,,,,,,034-21-GEN,,,,,,,,,,,,,Of Ipswich; married Catharine Perkins.
+34,034-23-GEN,,,,Mary Perkins,,,034-1-GEN,034-13-GEN,F,,,,,,,,,,,,,034-24-GEN,,,,,,,,,,,,,Daughter of Rev. William Perkins.
+34,034-24-GEN,,,,Oliver Purchis,,,,,M,,,,,,,,,,,,,034-23-GEN,,,,,,,,,,,,,Married Mary Perkins.
+34,034-25-GEN,,,,John Perkins,,,034-1-GEN,034-13-GEN,M,,,,,,,,,,,,,034-26-GEN,,,,,,,,,,,,,Son of Rev. William Perkins; settled in Lynnfield.
+34,034-26-GEN,,,,Anna Hutchinson,,,,,F,,,,,,,,,,,,,034-25-GEN,,,,,,,,,,,,,Married John Perkins.
+34,034-27-GEN,,,,John Bradstreet,,,034-28-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Governor Bradstreet.
+34,034-28-GEN,,,,Governor Bradstreet,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of John Bradstreet.
+34,034-29-GEN,,,,Timothy Perkins,,,034-8-GEN,034-13-GEN,M,"Aug. 11, 1658",Topsfield,,,1728,,,,,"Aug. 2, 1686",,,034-30-GEN,,,,,,,,,,,,,Ninth child and youngest son of Rev. Wm. Perkins.
+34,034-30-GEN,,,,Edna Hazen,,,,,F,,Boxford,,,,,,,,"Aug. 2, 1686",,,034-29-GEN,,,,,,,,,,,,,Of Boxford.
+34,034-31-GEN,,,,Rebecca Perkins,,,034-1-GEN,034-13-GEN,F,,,,,,,,,,,,,034-32-GEN,,,,,,,,,,,,,Daughter of Rev. William Perkins.
+34,034-32-GEN,,,,Thomas Fiske,,,034-33-GEN,,M,,,,,,,,,,,,,034-31-GEN,,,,,,,,,,,,,Son of Capt. Fiske of Wenham; married Rebecca Perkins.
+34,034-33-GEN,,,,Capt. Fiske,,,,,M,,Wenham,,,,,,,,,,,,,,,,,,,,,,,,Of Wenham; father of Thomas Fiske.
+34,034-34-GEN,,,,Timothy Perkins,,,034-29-GEN,034-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Timothy Perkins and Edna Hazen.
+34,034-35-GEN,,,,Nathaniel Perkins,,,034-29-GEN,034-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Timothy Perkins and Edna Hazen.
+34,034-36-GEN,,,,John Perkins,,,034-29-GEN,034-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Timothy Perkins and Edna Hazen.
+34,034-37-GEN,,,,Richard Perkins,,,034-29-GEN,034-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Timothy Perkins and Edna Hazen.
+34,034-38-GEN,,,,Jacob Perkins,,,034-29-GEN,034-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Timothy Perkins and Edna Hazen.
+34,034-39-GEN,,,,William Perkins,,,034-29-GEN,034-30-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Timothy Perkins and Edna Hazen.
+34,034-40-GEN,,,,Hephzibah Perkins,,,034-29-GEN,034-30-GEN,F,"Oct. 6, 1702",,"Oct. 12, 1701",,"Jan. 30, 1759",,,,,"Dec. 20, 1722",,,034-43-GEN,,,,,,,,,,,,,Daughter of Timothy Perkins and Edna Hazen.
+34,034-41-GEN,,,,Hannah Perkins,,,034-29-GEN,034-30-GEN,F,,,,,,,,,,,,,034-42-GEN,,,,,,,,,,,,,Daughter of Timothy Perkins and Edna Hazen.
+34,034-42-GEN,,,,Nichols,,,,,M,,,,,,,,,,,,,034-41-GEN,,,,,,,,,,,,,Married Hannah Perkins.
+34,034-43-GEN,,,,Mark How,,,,,M,,,,,,,,,,"Dec. 20, 1722",,,034-40-GEN,,,,,,,,,,,,,Of Ipswich; married Hephzibah Perkins.
+34,034-44-GEN,,,,Edward Hazen,,,,,M,,,,,,,,,,,,,034-45-GEN,1 mo. 1650,,,034-46-GEN,,,,,,,,,"Edward¹ Hassen/Hazen of Rowley. Overseer or selectman in 1650-51, '54, '60, '65, '68; judge of delinquents 1666."
+34,034-45-GEN,,,,Elizabeth Hazen,,,,,F,,,,,,,,"1649, Sept. 18",,,,,034-44-GEN,,,,,,,,,,,,,"First wife of Edward Hazen; buried Sept. 18, 1649 in Rowley."
+34,034-46-GEN,,,,Hannah Hazen,,,034-47-GEN,,F,,,,,,,,,,1 mo. 1650,,,034-44-GEN,,,,,,,,,,,,,Daughter of Thomas; second wife of Edward Hazen.
+34,034-47-GEN,,,,Thomas,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Hannah (second wife of Edward Hazen).
+35,035-1-GEN,,,,Sarah Perkins Shepherd Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the ancestry title block.
+35,035-2-GEN,,,,Edward Hazen,,,,,M,,,,,,,,"22 July, 1683",,,,,035-4-GEN,,,,,,,,,,,,,"Per page narrative: buried 22 July, 1683; wife died Feb., 1715-16."
+35,035-3-GEN,,,,Jane Grant,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned with Edward Hazen on page narrative.
+35,035-4-GEN,,,,Hannah (Grant) Hazen,,,,,F,,,,,"Feb., 1715-16",,,,,,,,035-2-GEN,,,,,,,,,,,,,Wife of Edward Hazen; mother of Edna Hazen.
+35,035-5-GEN,,,,Thomas Grant,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Came 1638, probably to Boston."
+35,035-6-GEN,,,,Edna Hazen,,,035-2-GEN,035-4-GEN,F,"June 20, 1667",,,,,,,,,"Aug. 2, 1686",,,035-7-GEN,,,,,,,,,,,,,Or 'Edney' as spelled in Reg. Daughter of Edward and Hannah (Grant) Hazen.
+35,035-7-GEN,,,,Timothy Perkins,,,,,M,,,,,,,,,,"Aug. 2, 1686",,,035-6-GEN,,,,,,,,,,,,,Married Edna Hazen.
+35,035-8-GEN,,,,John Brown,,,,,M,1588 or 9,England,,,"Feb. 28, 1687",,98,,,,,,035-9-GEN,,,,,,,,,,,,,"Emigrated 1635; settled in Hampton, N. H., 1639; bought land of John Sanders."
+35,035-9-GEN,,,,Sarah Brown,,,,,F,,,,,,,,,,,,,035-8-GEN,,,,,,,,,,,,,Wife of John Brown.
+35,035-10-GEN,,,,John Sanders,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Sold ten acre lot to John Brown in Hampton.
+35,035-11-GEN,,,,Thomas Brown,,,035-8-GEN,035-9-GEN,M,"July 14, 1657",,,,"June 29, 1744",,,,,,,,035-12-GEN,,,,,,,,,,,,,Served in 1675-1676 and King William's War.
+35,035-12-GEN,,,,Abial Shaw,,,035-21-GEN,035-22-GEN,F,,,,,,,,,,,,,035-11-GEN,,,,,,,,,,,,,Daughter of Joseph and Elizabeth (Partridge) Shaw.
+35,035-13-GEN,,,,Ebenezer Brown,,,035-11-GEN,035-12-GEN,M,about 1696,,,,"Oct. 20, 1780",,,,,,,,035-14-GEN,"before July, 1725",,,035-16-GEN,,,,,,,,,Lived in Kensington. Had twelve children.
+35,035-14-GEN,,1st wife,,Sobriety Moulton,,,035-15-GEN,,F,,,,,,,,,,,,,035-13-GEN,,,,,,,,,,,,,Daughter of Josiah Moulton.
+35,035-15-GEN,,,,Josiah Moulton,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Sobriety Moulton.
+35,035-16-GEN,,2nd wife,,Margaret Flanders,,,,,F,,,,,,,,,,"before July, 1725",,,035-13-GEN,,,,,,,,,,,,,Second wife of Ebenezer Brown (also referred to as Mary F. in Hampton History).
+35,035-17-GEN,,,,Martha Brown,,,035-13-GEN,,F,"Feb. 25, 1730",,,,,,,,,,,,035-18-GEN,,,,,,,,,,,,,"Entered intention of marriage Nov. 19, 1747, in Salisbury, with Isaac Shepherd."
+35,035-18-GEN,,,,Isaac Shepherd,,,,,M,,,,,,,,,,,,,035-17-GEN,,,,,,,,,,,,,"Intention of marriage Nov. 19, 1747, in Salisbury, with Martha Brown."
+35,035-19-GEN,,,,Roger Shaw,,,,,M,,England,,,"May 29, 1661",,,,,,,,035-20-GEN,,,,035-23-GEN,,,,,,,,,"Of Cambridge, Mass., 1636; came to Hampton abt 1647; selectman, constable, commissioner, representative."
+35,035-20-GEN,,1st wife,,Anne Shaw,,,,,F,,,,,,,,,,,,,035-19-GEN,,,,,,,,,,,,,First wife of Roger Shaw.
+35,035-21-GEN,,,,Joseph Shaw,,,035-19-GEN,035-20-GEN,M,about 1635,,,,"Nov. 8, 1720",,,,,"June 26, 1661",,,035-22-GEN,,,,,,,,,,,,,Son of Roger Shaw.
+35,035-22-GEN,,,,Elizabeth Partridge,,,035-25-GEN,035-26-GEN,F,,,,,,,,,,"June 26, 1661",,,035-21-GEN,,,,,,,,,,,,,"Daughter of William and Ann Partridge of Salisbury, Mass."
+35,035-23-GEN,,2nd wife,,Susanna Shaw,,,,,F,,,,,"Jan. 28, 1655",,,,,,,,035-19-GEN,,,,035-24-GEN,,,,,,,,,Widow of William Tilton; second wife of Roger Shaw.
+35,035-24-GEN,,,,William Tilton,,,,,M,,,,,,,,,,,,,035-23-GEN,,,,,,,,,,,,,Deceased husband of Susanna.
+35,035-25-GEN,,,,William Partridge,,,035-27-GEN,,M,,,,,1654,,,,,,,,035-26-GEN,,,,,,,,,,,,,Said to be son of John of Olney in Co. Bucks.
+35,035-26-GEN,,,,Ann Partridge,,,,,F,,,,,"July 10, 1689",,,,,,,,035-25-GEN,"Jan. 1, 1656",,,035-28-GEN,,,,,,,,,Widow of William Partridge; married Anthony Stanion.
+35,035-27-GEN,,,,John Partridge,,,,,M,,,,,,Olney in Co. Bucks,,,,,,,,,,,,,,,,,,,,Father of William Partridge.
+35,035-28-GEN,,,,Anthony Stanion,,,,,M,,,,,,,,,,"Jan. 1, 1656",,,035-26-GEN,,,,,,,,,,,,,"Married Ann, widow of William Partridge."
+35,035-29-GEN,,,,Abraham Morrill,,,,,M,,,,,"June 20, 1662",Roxbury,,,,"June 10, 1645",,,035-30-GEN,,,,,,,,,,,,,Came to Cambridge in 1632; removed to Salisbury.
+35,035-30-GEN,,,,Sarah Clement,,,035-31-GEN,,F,,,,,,,,,,"June 10, 1645",,,035-29-GEN,,,,,,,,,,,,,Daughter of Robert Clement of Haverhill.
+35,035-31-GEN,,,,Robert Clement,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Haverhill; father of Sarah Clement.
+35,035-32-GEN,,,,Isaac Morrill,,,035-29-GEN,035-30-GEN,M,"July 10, 1646",,,,,,,,,,,,035-33-GEN,,,,,,,,,,,,,Selectman and town treasurer in Salisbury.
+35,035-33-GEN,,,,Rachel Morrill,,,,035-34-GEN,F,,,,,,,,,,,,,035-32-GEN,,,,,,,,,,,,,Daughter of widow Phebe; wife of Isaac Morrill.
+35,035-34-GEN,,,,Phebe,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Referred to as 'widow Phebe', mother of Rachel."
+36,036-1-GEN,,,,Sarah Perkins Shepherd Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Subject of header ""ANCESTRY OF SARAH PERKINS SHEPHERD DODGE"", also referred to as ""Mrs. Dodge""."
+36,036-2-GEN,,,,Rachel Morrill,,,036-3-GEN,,F,"Aug. 24, 1692",,,,,,,,,"March 20, 1711-12",,,036-5-GEN,,,,,,,,,,,,,Daughter of Isaac Morrill.
+36,036-3-GEN,,,,Isaac Morrill,,,036-4-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Probably father of Rachel; subscribed covenant at Rocky Hill church, West Salisbury, Nov. 19, 1718. Listed as member of First Church in Salisbury."
+36,036-4-GEN,,,,Abraham Morrill,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandfather of Rachel.
+36,036-5-GEN,,,,John Shepherd,,,,,M,,,,,,,,,,"March 20, 1711-12",,,036-2-GEN,,,,,,,,,,,,,"Married Rachel March 20, 1711-12."
+36,036-6-GEN,,,,Isaac Shepherd,,,036-5-GEN,036-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of Rachel and John Shepherd; one of the first settlers of Deerfield, N. H."
+36,036-7-GEN,,,,Geo. B. Blodgette,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author of ""Early Settlers of Rowley""."
+36,036-8-GEN,,,,Mark Prime,,,,,M,,,,,,,,,"21 Dec., 1683",,,,036-9-GEN,,,,,,,,,,,,,"Early settler of Rowley, probably 1645."
+36,036-9-GEN,,wife,,Ann Prime,,,,,F,,,,,,,,"6 Sept., 1672",,,,,036-8-GEN,,,,,,,,,,,,,Wife of Mark Prime.
+36,036-10-GEN,,,,Samuel Prime,,,036-8-GEN,036-9-GEN,M,14-6 month 1649,,,,"18 March, 1683-4",,,,,"1 Jan., 1673-4",,,036-11-GEN,,,,,,,,,,,,,Estate settled 1697.
+36,036-11-GEN,,,,Sarah Plats,,,036-15-GEN,036-16-GEN,F,,,,,,,,,,"1 Jan., 1673-4",,,036-10-GEN,,,,,,,,,,,,,Daughter of Samuel Plats and Sarah.
+36,036-12-GEN,,,,Samuel Prime,,,036-10-GEN,036-11-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Child of Samuel Prime and Sarah Plats, aged 21 in 1697."
+36,036-13-GEN,,,,Sarah Prime,,,036-10-GEN,036-11-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Child of Samuel Prime and Sarah Plats, over 18 in 1697."
+36,036-14-GEN,,,,Mark Prime,,,036-10-GEN,036-11-GEN,M,,,1680-1,,"7 Oct., 1722",,,,,"10 Feb., 1702-3",,,036-25-GEN,,,,,,,,,,,,,Died in his 42d year. Over 16 in 1697.
+36,036-15-GEN,,,,Samuel Plats,,,,,M,,,,,,,,,,,,,036-16-GEN,,,,036-17-GEN,,,,,,,,,Came to Rowley about 1664.
+36,036-16-GEN,,wife,,Sarah Plats,,,,,F,,,,,"10 April, 1681",,,,,,,,036-15-GEN,,,,,,,,,,,,,First wife of Samuel Plats.
+36,036-17-GEN,,second wife,,Philippa Felt,,,,,F,,,,,,,,,,,,,036-15-GEN,,,,,,,,,,,,,"Second wife of Samuel Plats, of Salem, probably a widow."
+36,036-18-GEN,,,,Edna Prime,,,036-14-GEN,036-25-GEN,F,"15 June, 1705",,,,"28 May, 1778",,,,,,,,036-19-GEN,,,,,,,,,,,,,Daughter of Mark Prime and Jane Lambert.
+36,036-19-GEN,,,,Eliphalet Payson,,,,,M,,,,,,,,,,,,,036-18-GEN,,,,,,,,,,,,,Married Edna Prime as his second wife.
+36,036-20-GEN,,,,Mary Payson,,,036-19-GEN,036-18-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Eliphalet Payson and Edna Prime; Mrs. Dodge's grandmother.
+36,036-21-GEN,,,,Francis Lambert,,,,,M,,,,,,,,"23 Sept., 1647",,,,,036-22-GEN,,,,,,,,,,,,,Freeman in Rowley 1640.
+36,036-22-GEN,,wife,,Jane Barker,,,,,F,,,,,,,,"7 June, 1659",,,,,036-21-GEN,,,,,,,,,,,,,Wife of Francis Lambert; sister of Thomas Barker.
+36,036-23-GEN,,,,Thomas Barker,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother of Jane Barker; adopted Thomas Lambert.
+36,036-24-GEN,,,,Thomas Lambert,,,036-21-GEN,036-22-GEN,M,"3-2 month, 1645",,,,"Sept. 13, 1685",,,,,"4 Nov., 1669",,,036-30-GEN,,,,,,,,,,,,,Son of Francis Lambert; adopted by uncle Thomas Barker.
+36,036-25-GEN,,,,Jane Lambert,,,036-24-GEN,036-30-GEN,F,"10 Sept., 1686",,,,,,,,,"Feb. 10, 1702-3",,,036-14-GEN,,,,,,,,,,,,,Daughter of Thomas Lambert and Edna Northend.
+36,036-26-GEN,,,,A. A. Galloupe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Antiquary mentioned in narrative.
+36,036-27-GEN,,Aunt,,Aunt Rogers,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Aunt of Thomas Lambert.
+36,036-28-GEN,,,,Ezekiel Northend,,,,,M,1622,"Rowley, East Riding, Yorkshire",,,"Sept. 7, 1698",,,,,"Dec. 1, 1648",Rowley,,036-29-GEN,,,,,,,,,,,,,Selectman and prominent man in Rowley.
+36,036-29-GEN,,,,Edna Halstead,,,,,F,,"Halifax Parish, West Riding, Yorkshire",,,"Feb. 3, 1706",,,,,,,,036-31-GEN,"Dec. 1, 1648",Rowley,,036-28-GEN,,,,,,,,,"Widow of Richard Bailey, maiden name Halstead."
+36,036-30-GEN,,,,Edna Northend,,,036-28-GEN,036-29-GEN,F,"July 1, 1649",,,,,,,,,"Nov. 4, 1669",,,036-24-GEN,,,,036-32-GEN,,,,,,,,,"Daughter of Ezekiel Northend; referred to as ""Edna Sticknee"" in father's will, mother of Jane Lambert."
+36,036-31-GEN,,,,Richard Bailey,,,,,M,,,,,,,,,,,,,036-29-GEN,,,,,,,,,,,,,First husband of Edna Halstead.
+36,036-32-GEN,,,,Andrew Stickney,,,,,M,,,,,,,,,,,,,036-30-GEN,,,,,,,,,,,,,Second husband of Edna Northend.
+37,037-1-GEN,,,,Rev. George Phillips,,,037-2-GEN,,M,about 1593,,,,"July 1, 1644",,fifty-one years old,"July 2, 1644",,,,,037-7-GEN,"Oct., 1651",,,037-11-GEN,,,,,,,,,"First minister of Watertown, Mass. Graduated from Gonville and Caius College, Cambridge, Eng., 1613 (M.A. 1617). Embarked April 12, 1630 in the Arbella, arrived in Salem June 12. Admitted freeman May 18, 1631."
+37,037-2-GEN,,,,Christopher Phillips,,,,,M,,"Rainham, St. Martin's, near Rougham in the hundred or district of Gallow, County Norfolk, Eng.",,,,,,,,,,,,,,,,,,,,,,,,Father of Rev. George Phillips.
+37,037-3-GEN,,,,Governor Winthrop,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Sailed on the Arbella, 1630. Wrote letter to his son praising Mr. Phillips."
+37,037-4-GEN,,,,Sir Richard Saltonstall,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Sailed on the Arbella, 1630."
+37,037-5-GEN,,,,Richard Sargent,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of the first wife of Rev. George Phillips.
+37,037-7-GEN,,2nd wife,,Elizabeth Phillips,,,,,F,,,,,,,,,,,,,037-1-GEN,,,,,,,,,,,,,Second wife of Rev. George Phillips.
+37,037-9-GEN,,,,Samuel Appleton,,,,,M,,,,,,,,,,,,,037-10-GEN,,,,,,,,,,,,,Father of Sarah Appleton.
+37,037-10-GEN,,,,Mary (Everard) Appleton,,,,,F,,,,,,,,,,,,,037-9-GEN,,,,,,,,,,,,,Mother of Sarah Appleton.
+37,037-11-GEN,,,,Sarah Appleton,,,037-9-GEN,037-10-GEN,F,,,,,"July 15, 1714",,,,,"Oct., 1651",,,037-1-GEN,,,,,,,,,,,,,Daughter of Samuel and Mary (Everard) Appleton. Wife of Rev. Samuel Phillips. Had nine children.
+37,037-12-GEN,,,,Rev. Ezekiel Rogers,,,,,M,,,,,23 Jan 1661,,,,,,,,,,,,,,,,,,,,,"Pastor in Rowley, Mass., died 23 Jan 1661."
+37,037-13-GEN,,,,Rev. Edward Payson,,,,,M,,,,,,,,,,"Nov. 7, 1683",,,037-18-GEN,,,,,,,,,,,,,Colleague of Rev. Samuel Phillips.
+37,037-14-GEN,,,,Rev. Samuel Phillips of South Andover,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandson of Sarah Appleton Phillips; preached her funeral sermon.
+37,037-15-GEN,,,,"James How, Jr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Uncle of Mark How, senior."
+37,037-16-GEN,,,,"Mark How, senior",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Nephew of James How, Jr."
+37,037-18-GEN,,,,Elizabeth Phillips,,,037-1-GEN,037-11-GEN,F,"Aug. 2, 1665",,,,1724,,,,,"Nov. 7, 1683",,,037-13-GEN,,,,,,,,,,,,,Daughter of Samuel Phillips and Sarah Appleton.
+37,037-19-GEN,,,,Samuel Appleton,,,037-21-GEN,,M,1586,,,,"June, 1670",Rowley,,,,"Jan. 24, 1616","Preston, Eng.",,037-20-GEN,,,,,,,,,,,,,Fourth son of Thomas Appleton. Emigrated 1635. Deputy to General Court 1637.
+37,037-20-GEN,,,,Judith Everard,,,,,F,,,,,,,,,,"Jan. 24, 1616","Preston, Eng.",,037-19-GEN,,,,,,,,,,,,,Also named Mary Everard or Everett in Appleton Genealogy.
+37,037-21-GEN,,,,Thomas Appleton,,,037-23-GEN,037-24-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Samuel Appleton and Sir Isaac Appleton.
+37,037-22-GEN,,,,Sir Isaac Appleton,,,037-21-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Eldest brother of Samuel Appleton; resided in the manor house of Holbrook Hall.
+37,037-23-GEN,,,,William Appleton,,,037-27-GEN,,M,,"Little Waldingfield, Co. Suffolk",,,,,,,,,,,037-24-GEN,,,,,,,,,,,,,Father of Thomas Appleton.
+37,037-24-GEN,,,,Rose Sexton,,,037-25-GEN,037-26-GEN,F,,,,,,,,,,,,,037-23-GEN,,,,,,,,,,,,,"Daughter of Robert and Agnes (Jermyn) Sexton of Lavenham, Co. Suffolk."
+37,037-25-GEN,,,,Robert Sexton,,,,,M,,"Lavenham, Co. Suffolk",,,,,,,,,,,037-26-GEN,,,,,,,,,,,,,Father of Rose Sexton.
+37,037-26-GEN,,,,Agnes Jermyn,,,,,F,,,,,,,,,,,,,037-25-GEN,,,,,,,,,,,,,Mother of Rose Sexton.
+37,037-27-GEN,,,,Robert Appleton,,,037-28-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of William Appleton.
+37,037-28-GEN,,,,Thomas Appleton,,,037-29-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Robert Appleton.
+37,037-29-GEN,,,,John Appleton,,,037-30-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Thomas Appleton.
+37,037-30-GEN,,,,John Appulton,,,,,M,,Great Waldingfield,,,1436,,,,,,,,,,,,,,,,,,,,,Ancestors of Samuel Appleton; died 1436.
+37,037-31-GEN,,,,Mrs. Hutchinson,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in connection with Synod at Newton.
+38,038-1-GEN,,,,Sarah Perkins Shepherd Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the ancestry header on pages 52-53.
+38,038-2-GEN,,,,Sarah Appleton,,,038-3-GEN,,F,1629,"Reydon, Eng.",,,"July 15, 1714",,,,,"Oct., 1651",,,038-4-GEN,,,,,,,,,,,,,Listed as Sarah⁵ (Samuel¹).
+38,038-3-GEN,,,,Samuel Appleton,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Sarah Appleton (Samuel¹).
+38,038-4-GEN,,,,Rev. Samuel Phillips,,,,,M,,,,,,,,,,"Oct., 1651",,,038-2-GEN,,,,,,,,,,,,,"Married Sarah Appleton Oct., 1651."
+38,038-5-GEN,,,,Lieut. Francis Peabody,,,,,M,1614,"St. Albans, Hertfordshire",,,,,,,,,,,038-9-GEN,,,,,,,,,,,,,"Original settler of Hampton; came to New England in ship Planter 1635; settled at Ipswich, then Topsfield."
+38,038-6-GEN,,,,Sarah Peabody,,,038-5-GEN,038-9-GEN,F,1650,,,,"April 9, 1705",,,,,,,,038-7-GEN,,,,,,,,,,,,,Mother of Mark How.
+38,038-7-GEN,,,,Abraham How,,,,,M,,,,,,,,,,,,,038-6-GEN,,,,,,,,,,,,,Married Sarah Peabody.
+38,038-8-GEN,,,,Mark How,,,038-7-GEN,038-6-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Abraham How and Sarah Peabody.
+38,038-9-GEN,,,,Mary Foster,,,038-10-GEN,,F,,England,,,"April 9, 1705",,,,,,,,038-5-GEN,,,,,,,,,,,,,Daughter of Reginald Foster; married Francis Peabody.
+38,038-10-GEN,,,,Reginald Foster,,,,,M,1600,"Harlon, Eng.",,,1684,Ipswich,,,,,,,038-11-GEN,,,,,,,,,,,,,Came to Ipswich 1635 or 38.
+38,038-11-GEN,,2nd wife,,Judith Foster,,,,,F,,,,,"Oct., 1664",,,,,,,,038-10-GEN,,,,,,,,,,,,,Supposed second wife of Reginald Foster.
+38,038-12-GEN,,,,Mary (Payson) How,,,,,F,,,,,,,,,,,,,038-13-GEN,,,,,,,,,,,,,Great-granddaughter of Edward and Mary (Eliot) Payson.
+38,038-13-GEN,,,,Dr. Mark How,,,,,M,,,,,,,,,,,,,038-12-GEN,,,,,,,,,,,,,Husband of Mary (Payson) How.
+38,038-14-GEN,,,,Edward Payson,,,,,M,,,,,,,,,,,,,038-15-GEN,,,,,,,,,,,,,Great-grandfather of Mary (Payson) How.
+38,038-15-GEN,,,,Mary Eliot,,,,,F,,,,,,,,,,,,,038-14-GEN,,,,,,,,,,,,,Wife of Edward Payson; sister of Rev. John Eliot.
+38,038-16-GEN,,,,Andrew Eliot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Beverly; ancestor of President Eliot of Harvard.
+38,038-17-GEN,,,,Rev. John Eliot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"The ""Apostle to the Indians""; brother of Mary Eliot and Philip Eliot."
+38,038-18-GEN,,,,Walter Graeme Eliot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Prepared genealogy of the Eliot family.
+38,038-19-GEN,,,,William de Aliot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Norman Invader knight at Hastings in 1066.
+38,038-20-GEN,,,,President Eliot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,President of Harvard University; descendant of Andrew Eliot.
+38,038-21-GEN,,,,Philip Eliot,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother of Rev. John Eliot; came to Roxbury from Nazing.
+39,039-1-GEN,,,,Bennett Eliot,,,,,M,,,,,,,,"Nov. 21, 1621","Nazing, Co. Essex",,,,,,,,,,,,,,,,,"Father of Rev. John, Philip and Mary. Also written 'Benit Elyot'."
+39,039-2-GEN,,,,Rev. John Eliot,,,039-1-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Bennett Eliot. Also referred to as 'Eliot the apostle' and 'Apostle to the Indians'.
+39,039-3-GEN,,,,Philip Eliot,,,039-1-GEN,,M,,,,,"22 Oct., 1657",,,Oct. 24,,,,,039-8-GEN,,,,,,,,,,,,,"Son of Bennett Eliot. Of Roxbury, brother of the apostle. Came in April 1635 in the Hopewell. Deacon in brother's church in Roxbury."
+39,039-4-GEN,,,,Mary Eliot,,,039-1-GEN,,F,,,"March 11, 1621",,"March 24, 1697",,,,,"Jan 1, 1642",,,039-7-GEN,,,,,,,,,,,,,Daughter (or granddaughter/daughter of Philip according to Savage) of Bennett Eliot. Married Edward Payson.
+39,039-5-GEN,,,,Earl of St. Germans,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Descendant of Sir John Eliot.
+39,039-6-GEN,,,,Sir John Eliot,,,,,M,,,,,1632,Tower of London,,,,,,,,,,,,,,,,,,,,Contemporary relative of Bennett Eliot's family. Died in the Tower.
+39,039-7-GEN,,,,Edward Payson,,,,,M,,,,,,,,,,"1 Jan, 1642",,,039-4-GEN,,,,,,,,,,,,,Married Mary Eliot. Edward Holden Payson also mentioned in text.
+39,039-8-GEN,,wife,,Elizabeth Eliot,,,,,F,about 1605,,,,,,,,,,,,039-3-GEN,,,,,,,,,,,,,"Wife of Philip Eliot, aged thirty on custom house list in 1635."
+39,039-9-GEN,,,,William Curtis,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came on ship 'Lyon' with wife (Eliot's sister).
+39,039-10-GEN,,,,William Pierce,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Master of the ship 'Lyon'.
+39,039-11-GEN,,,,Capt. Bundocke,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Master of the Hopewell.
+39,039-12-GEN,,,,John Ruggles,,,,,M,about 1625,,,,,,,,,,,,,,,,,,,,,,,,,"Aged ten in 1635, brought over as a servant by Philip Eliot."
+39,039-13-GEN,,,,Savage,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of Genealogical Dictionary cited in text.
+39,039-14-GEN,,,,Isaac Shepherd,,,,,M,,,,,,,,,,"Oct. 19, 1778",,,039-15-GEN,,,,,,,,,,,,,Known later in life as 'Major Shepherd'.
+39,039-15-GEN,,,,Comfort Dam,,,,,F,,,,,,,,,,"Oct. 19, 1778",,,039-14-GEN,,,,,,,,,,,,,Paternal grandmother of Mrs. Dodge.
+39,039-16-GEN,,,,Polly Dame,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Sister of Comfort Dam; referred to as 'Aunt Polly Dame'.
+39,039-17-GEN,,,,Polly Shepherd,,,039-14-GEN,039-15-GEN,F,"Nov. 1, 1802",,,,,,,,,,,,,,,,,,,,,,,,,"Daughter of Isaac Shepherd and Comfort Dam, named for her aunt Polly."
+39,039-18-GEN,,,,Miss Marston,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Gave narrator a pocket book inscribed with Polly Shepherd's name.
+39,039-19-GEN,,,,Comfort Dame,,,,,F,about 1805,,,,"Oct. 9, 1823",,18,,,,,,,,,,,,,,,,,,,"Recorded in Orford, N.H. Died Oct. 9, 1823, aged 18 years (distinct from Comfort Dam)."
+40,040-1-GEN,,,,Sarah Perkins Shepherd Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Subject of the ancestry chapter title: ""ANCESTRY OF SARAH PERKINS SHEPHERD DODGE."""
+40,040-2-GEN,,,,Levi Dam,,,,,M,,,,,,,,,,1776,,,,,,,,,,,,,,,,"Name appears in the ""Declaration"" of Deerfield early in the Revolutionary war; married in 1776."
+40,040-3-GEN,,,,John Dam,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signer of Declaration in Deerfield; possible father or brother of Comfort.
+40,040-4-GEN,,,,John,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Mrs. Dodge's father, eldest son of his mother."
+40,040-5-GEN,,,,Isaac,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father on the Shepherd side.
+40,040-6-GEN,,,,Isaac,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandfather on the Shepherd side.
+40,040-7-GEN,,,,John Dam,,,,,M,,,,,"Jan. 27, 1690",,,,,,,,040-10-GEN,,,,,,,,,,,,,"Took a lot in 1634; freeman 1653; lived on Dover Neck; will proved March 23, 1693-4 (or d. Jan 27, 1690 per Savage); deacon."
+40,040-8-GEN,,,,William Dam,,,040-7-GEN,040-10-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of John Dam.
+40,040-9-GEN,,,,Jabez Dame,,,040-12-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Rochester, N. H.; in expedition against Louisburg 1758; son of Richard Dame."
+40,040-10-GEN,,,,Elizabeth Dame,,,,,F,,,,,,,,,,,,,040-7-GEN,,,,,,,,,,,,,Wife of John Dam of Dover.
+40,040-11-GEN,,,,Nicholas,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother or son of John Dam; prayed to join Massachusetts in 1690.
+40,040-12-GEN,,,,Richard Dame,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Newington; father of Jabez Dame.
+40,040-13-GEN,,,,Comfort,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Possible near relative of Jabez Dame.
+40,040-14-GEN,,,,John Dame,,,040-7-GEN,040-10-GEN,M,,,,,,,,,,,,,040-15-GEN,"Nov. 9, 1664",,,040-17-GEN,,,,,,,,,"John³ Dame, son of John."
+40,040-15-GEN,,,,Jane Rowe,,,040-16-GEN,,F,,,,,,,,,,,,,040-14-GEN,,,,,,,,,,,,,Daughter of Richard Rowe; m. John Dame before 1663.
+40,040-16-GEN,,,,Richard Rowe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Jane Rowe.
+40,040-17-GEN,,,,Elizabeth Furber,,,040-18-GEN,,F,,,,,,,,,,"Nov. 9, 1664",,,040-14-GEN,,,,,,,,,,,,,Daughter of Wm. Furber.
+40,040-18-GEN,,,,Wm. Furber,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Elizabeth Furber.
+40,040-19-GEN,,,,John Dame,,,040-14-GEN,040-17-GEN,M,"Feb. 23, 1668",,,,,,,,,,,,,,,,,,,,,,,,,"John³ Dame, b. Feb. 23, 1668."
+40,040-20-GEN,,,,William Dame,,,040-7-GEN,040-10-GEN,M,,,,,,,,,,,,,040-21-GEN,,,,,,,,,,,,,"William³ Dame, married Martha Pomfret."
+40,040-21-GEN,,,,Martha Pomfret,,,040-22-GEN,,F,,,,,,,,,,,,,040-20-GEN,,,,,,,,,,,,,Daughter of William Pomfret.
+40,040-22-GEN,,,,William Pomfret,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Martha Pomfret.
+40,040-23-GEN,,,,Pomfret Dame,,,040-20-GEN,040-21-GEN,M,"March 4, 1681",,,,,,,,,,,,040-26-GEN,,,,,,,,,,,,,"Pomfret,³ born March 4, 1681; married Elizabeth Tebbets."
+40,040-24-GEN,,,,William Dame,,,040-20-GEN,040-21-GEN,M,"Nov. 14, 1686",,,,,,,,,,,,040-27-GEN,,,,,,,,,,,,,"William,³ born Nov. 14, 1686; married Sarah."
+40,040-25-GEN,,,,Samuel Dame,,,040-20-GEN,040-21-GEN,M,"March 6, 1689",,,,,,,,,,,,,,,,,,,,,,,,,"Samuel,³ born March 6, 1689."
+40,040-26-GEN,,,,Elizabeth Tebbets,,,,,F,,,,,,,,,,,,,040-23-GEN,,,,,,,,,,,,,Married Pomfret Dame.
+40,040-27-GEN,,,,Sarah Dame,,,,,F,,,,,,,,,,,,,040-24-GEN,,,,,,,,,,,,,Wife of William Dame.
+40,040-28-GEN,,,,William Dame,,,040-24-GEN,040-27-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"William,⁴ son of William³ and Sarah."
+40,040-29-GEN,,,,John Dame,,,040-24-GEN,040-27-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"John,⁴ son of William³ and Sarah."
+40,040-30-GEN,,,,Ebenezer Brown,,,,,M,,,,,,,,,,,,,040-31-GEN,,,,,,,,,,,,,"Husband of Margaret/Mary Flanders; had 12 children recorded in Kensington, N. H."
+40,040-31-GEN,,,,Margaret Flanders,,,,,F,,,,,,,,,,,,,040-30-GEN,,,,,,,,,,,,,Mother of Martha (Brown) Shepherd; also referred to as Mary Flanders in history of Hampton.
+40,040-32-GEN,,,,Martha Brown,,,040-30-GEN,040-31-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mother of Major Isaac Shepherd; 3rd child of Ebenezer and Margaret Brown.
+40,040-33-GEN,,,,Major Isaac Shepherd,,,,040-32-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Martha (Brown) Shepherd.
+40,040-34-GEN,,,,Stephen Flanders,,,,,M,,,,,,,,,,,,,040-35-GEN,,,,,,,,,,,,,"Stephen¹ Flanders, came to Salisbury between 1640 and 1646 with wife Jane; admitted townsman Feb. 1650."
+40,040-35-GEN,,,,Jane Flanders,,,,,F,,,,,,,,,,,,,040-34-GEN,,,,,,,,,,,,,Wife of Stephen¹ Flanders.
+40,040-36-GEN,,,,Stephen Flanders,,,040-34-GEN,040-35-GEN,M,"March 8, 1647",,,,1744,,"ninety-eight years, six months",,,,,,040-39-GEN,,,,,,,,,,,,,"Stephen,² married Abigail Carter; died 1744, aged 98 yrs 6 mos."
+40,040-37-GEN,,,,Philip Flanders,,,040-34-GEN,040-35-GEN,M,"July 14, 1652",,,,,,,,,1686 or 7,,,040-42-GEN,,,,,,,,,,,,,"Philip,² married widow Martha Collins."
+40,040-38-GEN,,,,John Flanders,,,040-34-GEN,040-35-GEN,M,"Feb. 11, 1659",,,,"Oct. 25, 1745",,,,,1686 or 88,,,040-45-GEN,,,,,,,,,,,,,"John,² deacon; in fight at Turner's Falls May 19, 1676; died Oct. 25, 1745."
+40,040-39-GEN,,,,Abigail Carter,,,040-40-GEN,040-41-GEN,F,,,,,,,,,,,,,040-36-GEN,,,,,,,,,,,,,Daughter of Thomas and Mary Carter of Salisbury.
+40,040-40-GEN,,,,Thomas Carter,,,,,M,,,,,,,,,,,,,040-41-GEN,,,,,,,,,,,,,Of Salisbury; father of Abigail Carter.
+40,040-41-GEN,,,,Mary Carter,,,,,F,,,,,,,,,,,,,040-40-GEN,,,,,,,,,,,,,Of Salisbury; mother of Abigail Carter.
+40,040-42-GEN,,,,Martha Collins Eaton,,,040-43-GEN,040-44-GEN,F,,,,,,,,,,1686 or 7,,,040-37-GEN,,,,,,,,,,,,,"Widow Martha Collins, daughter of John and Martha Eaton."
+40,040-43-GEN,,,,John Eaton,,,,,M,,,,,,,,,,,,,040-44-GEN,,,,,,,,,,,,,Father of Martha Eaton (Collins).
+40,040-44-GEN,,,,Martha Eaton,,,,,F,,,,,,,,,,,,,040-43-GEN,,,,,,,,,,,,,Mother of Martha Eaton (Collins).
+40,040-45-GEN,,,,Elizabeth Flanders,,,,,F,,,,,,,,,,1686 or 88,,,040-38-GEN,,,,,,,,,,,,,Granddaughter of William and Elizabeth Sargent of Salisbury.
+40,040-46-GEN,,,,William Sargent,,,,,M,,,,,,,,,,,,,040-47-GEN,,,,,,,,,,,,,Of Salisbury; grandfather of Elizabeth (wife of John Flanders).
+40,040-47-GEN,,,,Elizabeth Sargent,,,,,F,,,,,,,,,,,,,040-46-GEN,,,,,,,,,,,,,Of Salisbury; grandmother of Elizabeth (wife of John Flanders).
+41,041-1-GEN,,,,Nathan Dane,,,041-3-GEN,,M,"Dec. 27, 1752","Ipswich, in the Hamlet",,,"Feb. 15, 1835",,,,,"Nov. 14, 1779",,,041-8-GEN,,,,,,,,,,,,,"Published Oct. 16 . Lineage: Nathan⁶ (Daniel,⁵ Daniel,⁴ John,³ John,² John¹). Brother of Samuel. Member of Continental Congress, drafted Northwest Ordinance of 1787, member of Hartford Convention 1814, author of 'A General Abridgment and Digest of American Law'. Had no children."
+41,041-2-GEN,,,,Samuel Dane,,,041-3-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother of Nathan Dane.
+41,041-3-GEN,,,,Daniel Dane,,,041-4-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Daniel⁵ in lineage. Father of Nathan Dane. Prosperous farmer with a family of twelve children.
+41,041-4-GEN,,,,Daniel Dane,,,041-5-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Daniel⁴ in lineage.
+41,041-5-GEN,,,,John Dane,,,041-6-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,John³ in lineage.
+41,041-6-GEN,,,,John Dane,,,041-7-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,John² in lineage.
+41,041-7-GEN,,,,John Dane,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,John¹ in lineage.
+41,041-8-GEN,,wife,,Polly Brown,,,,,F,,,,,"April 24, 1840",,,,,"Nov. 14, 1779",,,041-1-GEN,,,,,,,,,,,,,Wife of Nathan Dane.
+41,041-9-GEN,,,,A. P. Peabody,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"D.D., LL.D. Author of 'Harvard Graduates whom I have Known'."
+41,041-10-GEN,,,,Rev. C. T. Thayer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Pastor of Nathan Dane.
+41,041-11-GEN,,,,Samuel Sewall,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Afterwards Chief Justice; reported series of enactments to Mass. Legislature in 1805 with Nathan Dane.
+42,042-1-GEN,,,,Dr. Dane,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Subject of the biography on this page. Author of 'A Moral and Political Survey of America'. Admitted into Harvard College in 1774, left in 1778. Began collecting materials in May 1782. Had a nephew Hon. Joseph Dane whom he educated as an adopted son. Suffered an attack of paralysis three months before his death."
+42,042-2-GEN,,,,Hon. Joseph Dane,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Nephew of Dr. Dane, educated by him as an adopted son. Attended Harvard (H. U. 1799)."
+42,042-3-GEN,,,,Rev C. T. Thayer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Pastor of Dr. Dane; commented on Dr. Dane's 'Survey'.
+43,043-1-GEN,,,,"Hon. Nathan Dane, LL.D.",,,,,M,"27th of December, 1752",,,,"15th of February, 1835",,,,Beverly,,,,,,,,,,,,,,,,,Revolutionary statesman; eminent jurist; author of the Ordinance of 1787 and Abridgment and Digest of American Law; founder of Dane Professorship of Law at Harvard University. Inscription on monument in Beverly believed written by Judge Story. Referred to in speech by Daniel Webster to Hayne.
+43,043-2-GEN,,,,Judge Story,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of the U. S. Supreme Court. Believed to have written the inscription on Nathan Dane's monument.
+43,043-3-GEN,,,,Daniel Webster,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Referred to Nathan Dane in a speech to Hayne.
+43,043-4-GEN,,,,Hayne,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Addressed in speech by Daniel Webster.
+43,043-5-GEN,,,,Elder Mark H. Shepherd,,,,,M,"March 4, [it may be 10], 1810","Deerfield, N. H.",,,"May 5, 1839",Albion,twenty-nine years and two months,,,"April 30, 1832",,,043-8-GEN,,,,,,,,,"March 2, 1828",,,,"Joined N. H. Christian Conference May 1829. Spent 4 months with Freewill Baptists in Sandwich, N. H. Ordained Nov. 10, 1830 at request of church at Albion. Preached last sermon Nov. 9, 1836 at Athens (Me.). Subject of obituary by G. F. Sanborn."
+43,043-6-GEN,,,,Rev. Edward S. Shepherd,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Named in section heading with Elder Mark H. Shepherd.
+43,043-7-GEN,,,,G. F. Sanborn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of published obituary and funeral sermon for Elder Mark H. Shepherd.
+43,043-8-GEN,,,,Miss Emily Badger,,,,,F,,,,,,,,,,"April 30, 1832",,,043-5-GEN,,,,,,,,,,,,,"Of Deerfield, N. H. Married Elder Mark H. Shepherd April 30, 1832."
+43,043-9-GEN,,,,Elder Rigby,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Took part in funeral exercises for Elder Mark H. Shepherd.
+43,043-10-GEN,,,,Elder Christian,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Took part in funeral exercises for Elder Mark H. Shepherd.
+43,043-11-GEN,,,,Elder Wilkins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Congregationalist; took part in funeral exercises for Elder Mark H. Shepherd.
+44,044-1-GEN,,,,Rev. Mark H. Shepherd,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Wrote letters dated Nov. 29, 1836, Oct. 30, 1837, and June 26, 1838. Signed as M. H. Shepherd."
+44,044-2-GEN,,,,Nathan Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Letter placed in his care.
+44,044-3-GEN,,,,Isaac,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother of Rev. Mark H. Shepherd.
+44,044-4-GEN,,,,Edward,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in letter regarding schooling at Meredith or Beverly.
+44,044-5-GEN,,,,Nathan,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Referred to as 'brother Nathan'.
+44,044-6-GEN,,,,Sarah,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Referred to as 'sister Sarah'.
+44,044-7-GEN,,,,Emily,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in letter: 'Emily is well'.
+44,044-8-GEN,,,,Philanson Shepherd,,,044-1-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Rev. Mark H. Shepherd.
+44,044-9-GEN,,,,Mary Shepherd,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Sister of Rev. Mark H. Shepherd; also referred to as 'Aunt Mary'.
+44,044-10-GEN,,,,Lucinda,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mother of a young daughter mentioned in letter.
+44,044-11-GEN,,,,Mary Elizabeth Chase,,,,044-10-GEN,F,,,,,,,,,,,,,044-12-GEN,,,,,,,,,,,,,"Young daughter of Lucinda; born Chase, wife of Mr. J. F. Prescott."
+44,044-12-GEN,,,,Mr. J. F. Prescott,,,,,M,,,,,,,,,,,,,044-11-GEN,,,,,,,,,,,,,"Of Deerfield, N. H. Husband of Mary Elizabeth Chase."
+44,044-13-GEN,,,,John,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in closing letter: 'Remember us to John and Edward...'
+45,045-1-GEN,,,,Mark Shepherd,,,,045-8-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Referred to as ""Uncle Mark"". Deceased before Grandmother Shepherd's illness."
+45,045-2-GEN,,,,Edward S. Shepherd,,,,045-8-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Referred to as ""Rev. Edward S. Shepherd"" and ""Uncle Edward"". Author of letters from Gardiner dated April 3, 1845 to sister Mary Shepherd."
+45,045-3-GEN,,,,Mary Shepherd,,,,045-8-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Referred to as ""Miss Mary Shepherd"", ""sister Mary"", and ""Aunt Mary"". Recipient of letters from Rev. Edward S. Shepherd in Boston."
+45,045-4-GEN,,,,Isaac Shepherd,,,,045-8-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Referred to as ""Isaac"" (""our uncle""). Brother of Edward S. and Mary Shepherd."
+45,045-5-GEN,,,,Lucinda,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Mentioned in Edward S. Shepherd's letter (""our love to Lucinda and tell her to write to me"")."
+45,045-6-GEN,,,,N. D. Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Correspondent of Edward S. Shepherd.
+45,045-7-GEN,,,,Sarah,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in letter from N. D. Dodge regarding her illness.
+45,045-8-GEN,,,,Grandmother Shepherd,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Mother of Edward S., Mary, Isaac, and Mark Shepherd. Mentioned as ill in Edward's second letter."
+46,046-1-GEN,,,,Calvin,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Goes to school, sings with Arthur E."
+46,046-2-GEN,,,,Arthur E.,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Also referred to as 'bub'.
+46,046-3-GEN,,,,W. F. A.,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of letter quoted; same as Wm. Fitzhale Abbot.
+46,046-4-GEN,,,,Molly (Dane) Ellingwood,,,,,F,,,,,,,,,,"July 19, 1776",,,046-17-GEN,1787,,,046-6-GEN,,,,,,,,,Sister of Hon. Nathan and mother of Fanny Ellingwood. Married second husband Thomas Whipple in 1787.
+46,046-5-GEN,,,,Nathan,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Hon. Nathan, brother of Molly Dane."
+46,046-6-GEN,,,,Thomas Whipple,,,,,M,,,,,,,,,,1787,,,046-4-GEN,,,,,,,,,,,,,Second husband of Molly (Dane) Ellingwood.
+46,046-7-GEN,6,,,Fanny Ellingwood,,,046-17-GEN,046-4-GEN,F,"April 27, 1780",,,,"Dec. 21, 1847",,,,,"Nov. 27, 1800",,,046-18-GEN,,,,,,,,,,,,,"Grandmother of W. F. A. Went to grandmother Dane's in 1787, then Betsy Dodge in 1799."
+46,046-8-GEN,,,,Betsy Dodge,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Fanny Ellingwood stayed with her from 1799 until Nov. 1800.
+46,046-9-GEN,,,,Samuel Larcom,,,046-18-GEN,046-7-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Cousin's son of Fanny Ellingwood ('Uncle Samuel'), whose life she saved three times as a little boy."
+46,046-10-GEN,7,,,Fanny Larcom,,,046-18-GEN,046-7-GEN,F,"June 14, 1807",,,,"June 26, 1883",,,,,"May 18, 1830",,,046-19-GEN,,,,,,,,,,,,,Daughter of Fanny Ellingwood and Capt. Henry Larcom; mother of Wm. Fitzhale Abbot.
+46,046-11-GEN,,,,Wm. Fitzhale Abbot,,,046-19-GEN,046-10-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Fanny Larcom and Joseph Hale Abbot.
+46,046-12-GEN,,,,Ralph Ellingwood,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestor mentioned in pedigree description; grandfather of William.
+46,046-13-GEN,1,,,Ralph,,,,,M,1610,,,,,,,,,"March 14, 1655",,,046-14-GEN,,,,,,,,,,,,,Emigrated in 1638.
+46,046-14-GEN,,,,Ellen Lyn,,,,,F,,,,,,,,,,"March 14, 1655",,,046-13-GEN,,,,,,,,,,,,,Probably second wife of Ralph Ellingwood.
+46,046-15-GEN,2,,,Benjamin,,,046-13-GEN,046-14-GEN,M,"April 1, 1668",,,,"March 28, 1731",,,,,,,,046-23-GEN,,,,,,,,,,,,,A shoreman.
+46,046-16-GEN,3,,,William,,,046-15-GEN,046-23-GEN,M,"Nov. 1, 1691",,,,,,,"Dec. 27, 1778",,"Feb. 14, 1712",,,046-24-GEN,,,,,,,,,,,,,
+46,046-17-GEN,5,,,William Ellingwood,,,046-25-GEN,046-26-GEN,M,"Jan. 6, 1749",,,,"Sept. 24, 1780",,,,,"July 19, 1776",,,046-4-GEN,,,,,,,,,,,,,
+46,046-18-GEN,,,,Henry Larcom,,,,,M,,,,,,,,,,"Nov. 27, 1800",,,046-7-GEN,,,,,,,,,,,,,Also referred to as Captain Larcom.
+46,046-19-GEN,,,,Joseph Hale Abbot,,,,,M,,,,,,,,,,"May 18, 1830",,,046-10-GEN,,,,,,,,,,,,,
+46,046-20-GEN,8,,,Henry Larcom Abbot,,,046-19-GEN,046-10-GEN,M,"Aug. 13, 1831",,,,,,,,,,,,,,,,,,,,,,,,,"West Point, 1854; LL.D. Harvard, 1886."
+46,046-21-GEN,8,,,Edwin Hale Abbot,,,046-19-GEN,046-10-GEN,M,"Jan. 26, 1834",,,,,,,,,,,,,,,,,,,,,,,,,"Harvard University, 1855."
+46,046-22-GEN,8,,,Francis Ellingwood Abbot,,,046-19-GEN,046-10-GEN,M,"Nov. 6, 1836",,,,,,,,,,,,,,,,,,,,,,,,,"Harvard University, 1859; Ph.D., Harvard, 1881."
+46,046-23-GEN,,,,Mary,,,,,F,,,,,,,,,,,,,046-15-GEN,,,,,,,,,,,,,Wife of Benjamin Ellingwood.
+46,046-24-GEN,,,,Abigail Woodbury,,,,,F,"July 1, 1691",,,,,,,,,"Feb. 14, 1712",,,046-16-GEN,,,,,,,,,,,,,Wife of William Ellingwood.
+46,046-25-GEN,4,,,Joshua,,,046-16-GEN,046-24-GEN,M,"Dec. 27, 1721",,,,,,,"March 29, 1794",,"July 15, 1744",,,046-26-GEN,,,,,,,,,,,,,
+46,046-26-GEN,,,,Joanna Ober,,,,,F,,,,,,,,,,"July 15, 1744",,,046-25-GEN,,,,,,,,,,,,,Wife of Joshua Ellingwood.
+46,046-27-GEN,8,,,Emily Frances Abbot,,,046-19-GEN,046-10-GEN,F,"April 1, 1839",,,,,,,,,"Oct. 25, 1865",,,046-28-GEN,,,,,,,,,,,,,
+46,046-28-GEN,,,,A. A. Vaughan,,,,,M,,,,,,,,,,"Oct. 25, 1865",,,046-27-GEN,,,,,,,,,,,,,Husband of Emily Frances Abbot.
+46,046-29-GEN,,,,John Dodge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Capt. John Dodge, ancestor."
+46,046-30-GEN,,,,John,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in pedigree reference.
+47,047-1-GEN,8,,,Edward Stanley Abbot,,,,,M,"Oct. 22, 1841",,,,"July 8, 1863",Gettysburg,,,,,,,,,,,,,,,,,,,,Entered Harvard University 1860; died of wounds received July 2 at Gettysburg.
+47,047-2-GEN,8,,,William Fitzhale Abbot,,,,,M,"April 27, 1853",,,,,,,,,"Dec. 28, 1882",,,047-3-GEN,,,,,,,,,,,,,Harvard University 1874.
+47,047-3-GEN,,wife,,Caroline Ward Sewall,,,,,F,"Nov. 28, 1860",,,,,,,,,"Dec. 28, 1882",,,047-2-GEN,,,,,,,,,,,,,
+47,047-4-GEN,,,,Edmund Quincy Abbot,,,047-2-GEN,047-3-GEN,M,"July 26, 1884",,,,,,,,,,,,,,,,,,,,,,,,,
+47,047-5-GEN,,,,Hale Wellington Abbot,,,047-2-GEN,047-3-GEN,M,"July 30, 1885",,,,,,,,,,,,,,,,,,,,,,,,,
+47,047-6-GEN,,,,Larcom Abbot,,,047-2-GEN,047-3-GEN,M,"July 30, 1885",,,,"Aug. 9, 1885",,,,,,,,,,,,,,,,,,,,,
+47,047-7-GEN,,,,Miriam Abbot,,,047-2-GEN,047-3-GEN,F,"April 17, 1890",,,,,,,,,,,,,,,,,,,,,,,,,
+47,047-8-GEN,,,,Elizabeth J. Marston,,,047-18-GEN,047-19-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Reside with sister Laura A. on the same farm that five generations have lived upon.
+47,047-9-GEN,,,,Susan L. Marston,,,047-18-GEN,047-19-GEN,F,,,,,,,,,,,,,047-10-GEN,,,,,,,,,,,,,
+47,047-10-GEN,,,,Algernon Willis,,,,,M,,,,,,,,,,,,,047-9-GEN,,,,,,,,,,,,,"Of Concord, N. H."
+47,047-11-GEN,,,,Eben Marston Willis,,,047-10-GEN,047-9-GEN,M,,,,,,,,,,,,,047-12-GEN,,,,,,,,,,,,,
+47,047-12-GEN,,,,Lena George,,,,,F,,,,,,,,,,,,,047-11-GEN,,,,,,,,,,,,,Of Concord.
+47,047-13-GEN,,,,William Henry Marston,,,047-18-GEN,047-19-GEN,M,,,,,,,,,,,,,047-14-GEN,,,,,,,,,,,,,Reside in New York; in grain business; interested in Alaska minings. Referred to as William H.
+47,047-14-GEN,,,,Lila Irwin,,,,,F,,,,,,,,,,,,,047-13-GEN,,,,,,,,,,,,,"Of Springfield, Ill."
+47,047-15-GEN,,,,Robert I. Marston,,,047-13-GEN,047-14-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+47,047-16-GEN,,,,Laura M. Marston,,,047-13-GEN,047-14-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+47,047-17-GEN,,,,Ella C. Marston,,,047-13-GEN,047-14-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+47,047-18-GEN,,husband,,Capt. Eben Marston,,,047-21-GEN,047-22-GEN,M,,,,,,,,,,,,,047-19-GEN,,,,,,,,,,,,,
+47,047-19-GEN,,wife,,Lydia Dearborn,,,,,F,,,,,,,,,,,,,047-18-GEN,,,,,,,,,,,,,
+47,047-20-GEN,,,,Charles E. Marston,,,047-18-GEN,047-19-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Unmarried. Reside in New York; in grain business; interested in Alaska minings.
+47,047-21-GEN,,husband,,Asa Marston,,,047-25-GEN,047-26-GEN,M,,,,,,,,,,,,,047-22-GEN,,,,,,,,,,,,,A Revolutionary soldier.
+47,047-22-GEN,,wife,,Betsey Shepherd,,,047-23-GEN,,F,,,,,,,,,,,,,047-21-GEN,,,,,,,,,,,,,
+47,047-23-GEN,,,,Isaac Shepherd,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Betsey Shepherd and Major Isaac Shepherd.
+47,047-24-GEN,,,,Major Isaac Shepherd,,,047-23-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"A Revolutionary soldier, served in Rhode Island."
+47,047-25-GEN,,husband,,Major Simon Marston,,,047-27-GEN,047-28-GEN,M,,,,,,,,,,,,,047-26-GEN,,,,,,,,,,,,,"Fought at Bunker Hill, Ticonderoga, Saratoga and Bennington."
+47,047-26-GEN,,wife,,Hannah Wedgwood,,,,,F,,,,,,,,,,,,,047-25-GEN,,,,,,,,,,,,,
+47,047-27-GEN,,husband,,Capt. Daniel Marston,,,047-29-GEN,047-30-GEN,M,,,,,,,,,,,,,047-28-GEN,,,,,,,,,,,,,"In French and Indian war, with company at siege of Louisburg."
+47,047-28-GEN,,wife,,Anna Wingate,,,,,F,,,,,,,,,,,,,047-27-GEN,,,,,,,,,,,,,
+47,047-29-GEN,,husband,,Simon Marston,,,047-31-GEN,047-32-GEN,M,,,,,,,,,,,,,047-30-GEN,,,,,,,,,,,,,
+47,047-30-GEN,,wife,,Hannah Car,,,,,F,,,,,,,,,,,,,047-29-GEN,,,,,,,,,,,,,
+47,047-31-GEN,,husband,,Ephraim Marston,,,047-33-GEN,047-34-GEN,M,,,,,,,,,,,,,047-32-GEN,,,,,,,,,,,,,
+47,047-32-GEN,,wife,,Abigail Sanborn,,,,,F,,,,,,,,,,,,,047-31-GEN,,,,,,,,,,,,,
+47,047-33-GEN,,husband,,Thomas Marston,,,047-35-GEN,,M,,,,,,,,,,,,,047-34-GEN,,,,,,,,,,,,,
+47,047-34-GEN,,wife,,Mary Estow,,,,,F,,,,,,,,,,,,,047-33-GEN,,,,,,,,,,,,,
+47,047-35-GEN,,,,"William, Sr. Marston",,,,,M,about 1592,Yorkshire,,,,,,,,,,,,,,,,,,,,,,,,"Settled in Salem, Mass., in 1634; moved to Hampton with wife (name unknown) and four children."
+47,047-36-GEN,,,,M. V. B. Perley,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"Author of article in Essex County History, page 570."
+47,047-37-GEN,,,,W. W. Johnson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Publisher of 'The Wonder Working Providence' in 1651.
+47,047-38-GEN,,,,John Gage,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came 1633 to Ipswich.
+47,047-39-GEN,,,,William Perkins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came 1633 to Ipswich.
+47,047-40-GEN,,,,John Perkins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-41-GEN,,,,John Proctor,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-42-GEN,,,,John Tuttle,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-43-GEN,,,,Samuel Appleton,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-44-GEN,,,,Francis Peabody,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-45-GEN,,,,William Whitred,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Also printed as Whittredge. Came to Ipswich.
+47,047-46-GEN,,,,John Dane,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-47-GEN,,,,Robert Day,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-48-GEN,,,,James Howe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-49-GEN,,,,Moses Pengry,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Also printed as Pingree. Came to Ipswich.
+47,047-50-GEN,,,,Daniel Warner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-51-GEN,,,,Thomas Burnham,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-52-GEN,,,,Nathaniel Wells,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Came to Ipswich.
+47,047-53-GEN,,husband,,Nathan Dane,,,,,M,,,,,,,,,,,,,047-54-GEN,,,,,,,,,,,,,
+47,047-54-GEN,,wife,,Sarah (Shepherd) Dodge,,,,,F,,,,,,,,,,,,,047-53-GEN,,,,,,,,,,,,,
+47,047-55-GEN,,,1,Andrew Dane,,,047-53-GEN,047-54-GEN,M,"March 20, 1830",,,,"Jan. 15, 1833",,,,,,,,,,,,,,,,,,,,,
+47,047-56-GEN,,,2,John Livermore,,,047-53-GEN,047-54-GEN,M,"March 26, 1831",,,,"Jan. 19, 1891",,,,,"Oct. 30, 1856",,,047-57-GEN,,,,,,,,,,,,,
+47,047-57-GEN,,,,Anna M. Wagner,,,,,F,,,,,,,,,,"Oct. 30, 1856",,,047-56-GEN,,,,,,,,,,,,,"Of Fort Plain, N. Y."
+47,047-58-GEN,,,3,Samuel Dane,,,047-53-GEN,047-54-GEN,M,"March 14, 1832",,,,"Nov. 1, 1834",,,,,,,,,,,,,,,,,,,,,
+47,047-59-GEN,,,4,Moses Welch Dane,,,047-53-GEN,047-54-GEN,M,"July 17, 1834",,,,,,,,,"Oct. 27, 1854",,,,,,,,,,,,,,,,
+48,048-1-GEN,,,,Nathan Dane Dodge,,,048-2-GEN,048-3-GEN,M,,,,,,,,,,,,,048-39-GEN,,,,048-64-GEN,,,,,,,,,Subject of the summary of ancestry on page 48.
+48,048-2-GEN,,,,Andrew Dodge,,,048-4-GEN,048-5-GEN,M,,,,,,,,,,,,,048-3-GEN,,,,,,,,,,,,,Father of Nathan Dane Dodge.
+48,048-3-GEN,,,,Elizabeth (Dane) Dodge,,,048-6-GEN,048-7-GEN,F,,,,,,,,,,,,,048-2-GEN,,,,,,,,,,,,,Mother of Nathan Dane Dodge.
+48,048-4-GEN,,,,Luke Dodge,,,048-8-GEN,048-9-GEN,M,,,,,,,,,,,,,048-5-GEN,,,,,,,,,,,,,Grandfather of Nathan Dane Dodge.
+48,048-5-GEN,,,,Hannah (Whittredge) Dodge,,,048-10-GEN,048-11-GEN,F,,,,,,,,,,,,,048-4-GEN,,,,,,,,,,,,,Grandmother of Nathan Dane Dodge.
+48,048-6-GEN,,,,Samuel Dane,,,048-12-GEN,048-13-GEN,M,,,,,,,,,,,,,048-7-GEN,,,,,,,,,,,,,Grandfather of Nathan Dane Dodge.
+48,048-7-GEN,,,,Hannah (Ellingwood) Dane,,,048-14-GEN,048-15-GEN,F,,,,,,,,,,,,,048-6-GEN,,,,,,,,,,,,,Grandmother of Nathan Dane Dodge.
+48,048-8-GEN,,,,Thomas Dodge,,,048-16-GEN,048-17-GEN,M,,,,,,,,,,,,,048-9-GEN,,,,,,,,,,,,,Great-grandfather of Nathan Dane Dodge.
+48,048-9-GEN,,,,Elizabeth (Dodge) Dodge,,,048-18-GEN,048-19-GEN,F,,,,,,,,,,,,,048-8-GEN,,,,,,,,,,,,,Great-grandmother of Nathan Dane Dodge.
+48,048-10-GEN,,,,Livermore Whittredge,,,048-20-GEN,048-21-GEN,M,,,,,,,,,,,,,048-11-GEN,,,,,,,,,,,,,Great-grandfather of Nathan Dane Dodge.
+48,048-11-GEN,,,,Mary (Gage) Whittredge,,,048-22-GEN,048-23-GEN,F,,,,,,,,,,,,,048-10-GEN,,,,,,,,,,,,,Great-grandmother of Nathan Dane Dodge.
+48,048-12-GEN,,,,Daniel Dane,,,048-24-GEN,048-25-GEN,M,,,,,,,,,,,,,048-13-GEN,,,,,,,,,,,,,Great-grandfather of Nathan Dane Dodge.
+48,048-13-GEN,,,,Abigail (Burnham) Dane,,,048-26-GEN,048-27-GEN,F,,,,,,,,,,,,,048-12-GEN,,,,,,,,,,,,,Great-grandmother of Nathan Dane Dodge.
+48,048-14-GEN,,,,Ebenezer Ellingwood,,,048-28-GEN,048-29-GEN,M,,,,,,,,,,,,,048-15-GEN,,,,,,,,,,,,,Great-grandfather of Nathan Dane Dodge.
+48,048-15-GEN,,,,Elizabeth (Corning) Ellingwood,,,048-30-GEN,048-31-GEN,F,,,,,,,,,,,,,048-14-GEN,,,,,,,,,,,,,Great-grandmother of Nathan Dane Dodge.
+48,048-16-GEN,,,,Andrew Dodge,,,,,M,,,,,,,,,,,,,048-17-GEN,,,,,,,,,,,,,Great-great-grandfather of Nathan Dane Dodge.
+48,048-17-GEN,,,,Sarah (Andrews) Dodge,,,,,F,,,,,,,,,,,,,048-16-GEN,,,,,,,,,,,,,Great-great-grandmother of Nathan Dane Dodge.
+48,048-18-GEN,,,,Jonathan,,,,,M,,,,,,,,,,,,,048-19-GEN,,,,,,,,,,,,,Great-great-grandfather of Nathan Dane Dodge.
+48,048-19-GEN,,,,"Jerusha (Rayment, but born Woodbury) Dodge",,,,,F,,,,,,,,,,,,,048-18-GEN,,,,,,,,,,,,,Great-great-grandmother of Nathan Dane Dodge.
+48,048-20-GEN,,,,Thomas,,,,,M,,,,,,,,,,,,,048-21-GEN,,,,,,,,,,,,,Great-great-grandfather of Nathan Dane Dodge.
+48,048-21-GEN,,,,Sarah (Morgan but . rn Herrick) Whittredge,,,,,F,,,,,,,,,,,,,048-20-GEN,,,,,,,,,,,,,Great-great-grandmother of Nathan Dane Dodge.
+48,048-22-GEN,,,,Moses,,,,,M,,,,,,,,,,,,,048-23-GEN,,,,,,,,,,,,,Great-great-grandfather of Nathan Dane Dodge.
+48,048-23-GEN,,,,Sarah (.Jodge) Gage,,,,,F,,,,,,,,,,,,,048-22-GEN,,,,,,,,,,,,,Great-great-grandmother of Nathan Dane Dodge.
+48,048-24-GEN,,,,Daniel Dane,,,,,M,,,,,,,,,,,,,048-25-GEN,,,,,,,,,,,,,Great-great-grandfather of Nathan Dane Dodge.
+48,048-25-GEN,,,,Lydia (Day) Dane,,,,,F,,,,,,,,,,,,,048-24-GEN,,,,,,,,,,,,,Great-great-grandmother of Nathan Dane Dodge.
+48,048-26-GEN,,,,David Burnham,,,,,M,,,,,,,,,,,,,048-27-GEN,,,,,,,,,,,,,Great-great-grandfather of Nathan Dane Dodge.
+48,048-27-GEN,,,,Elizabeth (Perkins) Burnham,,,,,F,,,,,,,,,,,,,048-26-GEN,,,,,,,,,,,,,Great-great-grandmother of Nathan Dane Dodge.
+48,048-28-GEN,,,,William Ellingwood,,,,,M,,,,,,,,,,,,,048-29-GEN,,,,,,,,,,,,,Great-great-grandfather of Nathan Dane Dodge.
+48,048-29-GEN,,,,Abigail (Woodbury) Ellingwood,,,,,F,,,,,,,,,,,,,048-28-GEN,,,,,,,,,,,,,Great-great-grandmother of Nathan Dane Dodge.
+48,048-30-GEN,,,,Ezra Corning,,,,,M,,,,,,,,,,,,,048-31-GEN,,,,,,,,,,,,,Great-great-grandfather of Nathan Dane Dodge.
+48,048-31-GEN,,,,Lois (Woodbury) Corning,,,,,F,,,,,,,,,,,,,048-30-GEN,,,,,,,,,,,,,Great-great-grandmother of Nathan Dane Dodge.
+48,048-32-GEN,,,,John Dodge,,,,,M,,,,,,,,,,,,,048-33-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-33-GEN,,,,Sarah (——) Dodge,,,,,F,,,,,,,,,,,,,048-32-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-34-GEN,,,,Daniel Andrews,,,,,M,,,,,,,,,,,,,048-35-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-35-GEN,,,,Sarah (Foster) Andrews,,,,,F,,,,,,,,,,,,,048-34-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-36-GEN,,,,John Dodge,,,,,M,,,,,,,,,,,,,048-37-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge. Descended from three children of this couple.
+48,048-37-GEN,,,,Sarah (Proctor) Dodge,,,,,F,,,,,,,,,,,,,048-36-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-38-GEN,,,,Peter Woodbury,,,,,M,,,,,,,,,,,,,048-39-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-39-GEN,,,,Sarah (Dodge) Woodbury,,,,,F,,,,,,,,,,,,,048-38-GEN,,,,048-1-GEN,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-40-GEN,,,,Thomas Whittredge,,,,,M,,,,,,,,,,,,,048-41-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-41-GEN,,,,Florence (Norman) Whittredge,,,,,F,,,,,,,,,,,,,048-40-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-42-GEN,,,,Zachariah Herrick,,,,,M,,,,,,,,,,,,,048-43-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-43-GEN,,,,Mary (Dodge) Herrick,,,,,F,,,,,,,,,,,,,048-42-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-44-GEN,,,,John Gage,,,,,M,,,,,,,,,,,,,048-45-GEN,,,,,,,,,,,,,"Great-great-great-grandfather of Nathan Dane Dodge (""Probably John"")."
+48,048-45-GEN,,,,Sarah (Keyes) Gage,,,,,F,,,,,,,,,,,,,048-44-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-46-GEN,,,,Jonathan Dodge,,,048-36-GEN,048-37-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of John Dodge and Sarah (Proctor) Dodge.
+48,048-47-GEN,,,,Sarah Dodge,,,048-36-GEN,048-37-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of John Dodge and Sarah (Proctor) Dodge.
+48,048-48-GEN,,,,John Dane,,,,,M,,,,,,,,,,,,,048-49-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-49-GEN,,,,Abigail (Warner) Dane,,,,,F,,,,,,,,,,,,,048-48-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-50-GEN,,,,John Day,,,,,M,,,,,,,,,,,,,048-51-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-51-GEN,,,,Sarah (Wells) Day,,,,,F,,,,,,,,,,,,,048-50-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-52-GEN,,,,John Burnham,,,,,M,,,,,,,,,,,,,048-53-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-53-GEN,,,,Elizabeth (Wells) Burnham,,,,,F,,,,,,,,,,,,,048-52-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-54-GEN,,,,Jacob Perkins,,,,,M,,,,,,,,,,,,,048-55-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-55-GEN,,,,Elizabeth (Sparks) Perkins,,,,,F,,,,,,,,,,,,,048-54-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-56-GEN,,,,Benjamin Ellingwood,,,,,M,,,,,,,,,,,,,048-57-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-57-GEN,,,,Mary (——) Ellingwood,,,,,F,,,,,,,,,,,,,048-56-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-58-GEN,,,,Ebenezer Woodbury,,,,,M,,,,,,,,,,,,,048-59-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-59-GEN,,,,Hannah (Dodge) Woodbury,,,,,F,,,,,,,,,,,,,048-58-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-60-GEN,,,,John Corning,,,,,M,,,,,,,,,,,,,048-61-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-61-GEN,,,,Elizabeth (——) Corning,,,,,F,,,,,,,,,,,,,048-60-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-62-GEN,,,,William Woodbury,,,,,M,,,,,,,,,,,,,048-63-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Nathan Dane Dodge.
+48,048-63-GEN,,,,Joanna C. (Wheeler) Woodbury,,,,,F,,,,,,,,,,,,,048-62-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Nathan Dane Dodge.
+48,048-64-GEN,,,,Sarah (Shepherd) Dodge,,,048-65-GEN,048-66-GEN,F,,,,,,,,,,,,,048-1-GEN,,,,,,,,,,,,,Subject of the summary of ancestry of Mrs. Dodge.
+48,048-65-GEN,,,,John Shepherd,,,048-67-GEN,048-68-GEN,M,,,,,,,,,,,,,048-66-GEN,,,,,,,,,,,,,Father of Sarah (Shepherd) Dodge.
+48,048-66-GEN,,,,Catherine (Howe) Shepherd,,,048-69-GEN,048-70-GEN,F,,,,,,,,,,,,,048-65-GEN,,,,,,,,,,,,,Mother of Sarah (Shepherd) Dodge.
+48,048-67-GEN,,,,Isaac Shepherd,,,048-71-GEN,048-72-GEN,M,,,,,,,,,,,,,048-68-GEN,,,,,,,,,,,,,Grandfather of Sarah (Shepherd) Dodge.
+48,048-68-GEN,,,,Comfort (Dane) Shepherd,,,,,F,,,,,,,,,,,,,048-67-GEN,,,,,,,,,,,,,Grandmother of Sarah (Shepherd) Dodge.
+48,048-69-GEN,,,,Mark Howe,,,048-73-GEN,048-74-GEN,M,,,,,,,,,,,,,048-70-GEN,,,,,,,,,,,,,Grandfather of Sarah (Shepherd) Dodge.
+48,048-70-GEN,,,,Mary (Payson) Howe,,,048-75-GEN,048-76-GEN,F,,,,,,,,,,,,,048-69-GEN,,,,,,,,,,,,,Grandmother of Sarah (Shepherd) Dodge.
+48,048-71-GEN,,,,Isaac Shepherd,,,048-77-GEN,048-78-GEN,M,,,,,,,,,,,,,048-72-GEN,,,,,,,,,,,,,Great-grandfather of Sarah (Shepherd) Dodge.
+48,048-72-GEN,,,,Martha (Brown) Shepherd,,,048-79-GEN,048-80-GEN,F,,,,,,,,,,,,,048-71-GEN,,,,,,,,,,,,,Great-grandmother of Sarah (Shepherd) Dodge.
+48,048-73-GEN,,,,Mark Howe,,,048-81-GEN,048-82-GEN,M,,,,,,,,,,,,,048-74-GEN,,,,,,,,,,,,,Great-grandfather of Sarah (Shepherd) Dodge.
+48,048-74-GEN,,,,Hephzibah (Perkins) Howe,,,048-83-GEN,048-84-GEN,F,,,,,,,,,,,,,048-73-GEN,,,,,,,,,,,,,Great-grandmother of Sarah (Shepherd) Dodge.
+48,048-75-GEN,,,,Eliphalet Payson,,,048-85-GEN,048-86-GEN,M,,,,,,,,,,,,,048-76-GEN,,,,,,,,,,,,,Great-grandfather of Sarah (Shepherd) Dodge.
+48,048-76-GEN,,,,Edna (Prime) Payson,,,048-87-GEN,048-88-GEN,F,,,,,,,,,,,,,048-75-GEN,,,,,,,,,,,,,Great-grandmother of Sarah (Shepherd) Dodge.
+48,048-77-GEN,,,,John Shepherd,,,048-89-GEN,048-90-GEN,M,,,,,,,,,,,,,048-78-GEN,,,,,,,,,,,,,Great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-78-GEN,,,,Rachel (Morrill) Shepherd,,,048-100-GEN,048-101-GEN,F,,,,,,,,,,,,,048-77-GEN,,,,,,,,,,,,,Great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-79-GEN,,,,Ebenezer Brown,,,048-91-GEN,048-92-GEN,M,,,,,,,,,,,,,048-80-GEN,,,,,,,,,,,,,Great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-80-GEN,,,,Margaret (Flanders) Brown,,,,,F,,,,,,,,,,,,,048-79-GEN,,,,,,,,,,,,,Great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-81-GEN,,,,Abraham Howe,,,048-93-GEN,048-94-GEN,M,,,,,,,,,,,,,048-82-GEN,,,,,,,,,,,,,Great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-82-GEN,,,,Sarah (Peabody) Howe,,,048-95-GEN,048-96-GEN,F,,,,,,,,,,,,,048-81-GEN,,,,,,,,,,,,,Great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-83-GEN,,,,Timothy Perkins,,,048-97-GEN,048-98-GEN,M,,,,,,,,,,,,,048-84-GEN,,,,,,,,,,,,,Great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-84-GEN,,,,Edna (Hazen) Perkins,,,048-99-GEN,048-102-GEN,F,,,,,,,,,,,,,048-83-GEN,,,,,,,,,,,,,Great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-85-GEN,,,,Rev. Edward Payson,,,048-103-GEN,048-104-GEN,M,,,,,,,,,,,,,048-86-GEN,,,,,,,,,,,,,Great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-86-GEN,,,,Elizabeth (Phillips) Payson,,,048-105-GEN,048-106-GEN,F,,,,,,,,,,,,,048-85-GEN,,,,,,,,,,,,,Great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-87-GEN,,,,Mark Prime,,,048-107-GEN,048-108-GEN,M,,,,,,,,,,,,,048-88-GEN,,,,,,,,,,,,,Great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-88-GEN,,,,Jane (Lambert) Prime,,,048-109-GEN,048-110-GEN,F,,,,,,,,,,,,,048-87-GEN,,,,,,,,,,,,,Great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-89-GEN,,,,Solomon Shepherd,,,,,M,,,,,,,,,,,,,048-90-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-90-GEN,,,,Sarah (French but born Eastman) Shepherd,,,,,F,,,,,,,,,,,,,048-89-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-91-GEN,,,,Thomas Brown,,,,,M,,,,,,,,,,,,,048-92-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-92-GEN,,,,Abial (Shaw) Brown,,,,,F,,,,,,,,,,,,,048-91-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-93-GEN,,,,James Howe,,,,,M,,,,,,,,,,,,,048-94-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-94-GEN,,,,Elizabeth (Dane) Howe,,,,,F,,,,,,,,,,,,,048-93-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-95-GEN,,,,Francis Peabody,,,,,M,,,,,,,,,,,,,048-96-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-96-GEN,,,,Mary (Foster) Peabody,,,,,F,,,,,,,,,,,,,048-95-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-97-GEN,,,,Rev. William Perkins,,,,,M,,,,,,,,,,,,,048-98-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-98-GEN,,,,Elizabeth (Wootton) Perkins,,,,,F,,,,,,,,,,,,,048-97-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-99-GEN,,,,Edward Hazen,,,,,M,,,,,,,,,,,,,048-102-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-100-GEN,,,,Isaac Morrill,,,,,M,,,,,,,,,,,,,048-101-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-101-GEN,,,,Phoebe (——) Morrill,,,,,F,,,,,,,,,,,,,048-100-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-102-GEN,,,,Hannah (Grant) Hazen,,,,,F,,,,,,,,,,,,,048-99-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-103-GEN,,,,Edward Payson,,,,,M,,,,,,,,,,,,,048-104-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-104-GEN,,,,Mary (Eliot) Payson,,,,,F,,,,,,,,,,,,,048-103-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-105-GEN,,,,Rev. Samuel Phillips,,,,,M,,,,,,,,,,,,,048-106-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-106-GEN,,,,Sarah (Appleton) Phillips,,,,,F,,,,,,,,,,,,,048-105-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-107-GEN,,,,Samuel Prime,,,,,M,,,,,,,,,,,,,048-108-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-108-GEN,,,,Sarah (Platt) Prime,,,,,F,,,,,,,,,,,,,048-107-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
+48,048-109-GEN,,,,Thomas Lambert,,,,,M,,,,,,,,,,,,,048-110-GEN,,,,,,,,,,,,,Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+48,048-110-GEN,,,,Edna (Northend) Lambert,,,,,F,,,,,,,,,,,,,048-109-GEN,,,,,,,,,,,,,Great-great-great-grandmother of Sarah (Shepherd) Dodge.
