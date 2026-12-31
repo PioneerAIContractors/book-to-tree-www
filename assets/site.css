@@ -1,4 +1,4 @@
-/* book2tree coming-soon page, direction C ("Family Tree"): warm cream, sage and terracotta,
+/* book2tree home page, direction C ("Family Tree"): warm cream, sage and terracotta,
    Fraunces headings and Nunito Sans text. Large type and strong contrast for older eyes.
 
    WCAG contrast of the main pairs (computed):
@@ -70,6 +70,11 @@ a:hover { color: var(--terra-dark); }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
+/* ---------- the January sale (assets/sale.js ends it) ---------- */
+.sale-over .in-sale, html:not(.sale-over) .after-sale { display: none; }
+.sale-bar { margin: 0; text-wrap: balance; padding: 9px 16px; background: var(--sage-ink); color: var(--card); text-align: center; line-height: 1.4; }
+.heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* ---------- header ---------- */
 .site-header { padding-top: 18px; padding-bottom: 6px; }
 .header-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -86,10 +91,9 @@ a:hover { color: var(--terra-dark); }
   margin: 0 0.01em 0 0.03em; position: relative; top: 0.05em;
 }
 .mark { width: 38px; height: 38px; flex: none; }
-/* "by GeneFun" beside the wordmark: the maker, one click from every visit */
-.brand { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 14px; min-width: 0; }
-.by { margin: 0; font-size: 0.9rem; color: var(--soft); white-space: nowrap; }
-.by a { font-weight: 700; display: inline-block; padding: 12px 2px; margin: -12px -2px; }
+/* the way back in, for someone who has uploaded a book */
+.sign-in { display: inline-block; padding: 12px 4px; margin: -12px -4px; font-weight: 700; white-space: nowrap; }
+/* the pill on the link-preview image (_src/make_social_card.py) */
 .soon {
   font-size: 0.85rem; font-weight: 700; letter-spacing: 0.03em;
   color: var(--sage-ink); background: var(--sage-pale);
@@ -108,7 +112,10 @@ a:hover { color: var(--terra-dark); }
 }
 .lede { font-size: 1.15rem; line-height: 1.55; color: var(--soft); max-width: 31em; margin: 0 auto; text-wrap: balance; }
 .cta { margin: 30px 0 12px; }
-.fine { color: var(--soft); margin: 0; }
+.fine { color: var(--soft); margin: 0; text-wrap: balance; }
+.fine strong { color: var(--sage-ink); }
+.look { margin: 10px 0 0; }
+.look a { display: inline-block; padding: 8px 4px; font-weight: 700; }
 
 .button {
   display: inline-flex; align-items: center; justify-content: center;
@@ -122,7 +129,7 @@ a:hover { color: var(--terra-dark); }
 .button:hover { background: var(--terra-dark); color: #fffbf5; }
 .button:active { transform: translateY(1px); }
 .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 999px; }
-/* the quieter button, for anything that isn't the sign-up */
+/* the quieter button, for anything that isn't the upload */
 .button-line { background: transparent; color: var(--terra); box-shadow: inset 0 0 0 2px var(--terra); }
 .button-line:hover { background: var(--terra); color: #fffbf5; }
 
@@ -154,6 +161,8 @@ a:hover { color: var(--terra-dark); }
 /* ---------- price ---------- */
 .price { padding: 30px; text-align: center; }
 .price-main { font-size: 1.2rem; margin: 0 0 18px; }
+.price-sale { margin: 0 0 18px; color: var(--sage-ink); }
+.price-examples s { color: var(--soft); margin-right: 8px; }
 .price-examples { list-style: none; margin: 0 auto 18px; padding: 0; max-width: 15em; }
 .price-examples li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--rule); }
 .price-note { margin: 0; color: var(--soft); }
@@ -287,27 +296,29 @@ tbody tr:last-child td { border-bottom: 0; }
 /* an inline link, but with a tall enough area to tap */
 .faq a { font-weight: 700; padding: 10px 2px; margin: -10px -2px; }
 
-/* have a whole collection? GeneFun's consulting, for libraries, societies and publishers */
-.org {
+/* a card with words and a button on the left and a list on the right: the example trees, and GeneFun's consulting for
+   libraries, societies and publishers */
+.panel {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; row-gap: 28px;
   background: var(--card); border-radius: 32px; box-shadow: var(--shadow); padding: 52px 56px;
 }
-.org-text { align-self: end; }
-.org-list { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-.org-act { align-self: start; }
-.org .sprig { margin: 0 0 10px; }
-.org h2 { margin-bottom: 14px; }
-.org-text p, .org-act p { margin: 0; color: var(--soft); }
-.org-act .org-mail { margin-top: 14px; font-size: 0.95rem; }
+.panel-text { align-self: end; }
+.panel-list { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.panel-act { align-self: start; }
+.panel .sprig { margin: 0 0 10px; }
+.panel h2 { margin-bottom: 14px; }
+.panel-text p, .panel-act p { margin: 0; color: var(--soft); }
+.panel-act .org-mail { margin-top: 14px; font-size: 0.95rem; }
 .org-mail a { font-weight: 700; }
-.org-list { list-style: none; margin: 0; padding: 0; }
-.org-list li { position: relative; padding: 18px 0 18px 36px; color: var(--soft); }
-.org-list li + li { border-top: 1px solid var(--rule); }
-.org-list li::before {
+.panel-list { list-style: none; margin: 0; padding: 0; }
+.panel-list li { position: relative; padding: 18px 0 18px 36px; color: var(--soft); }
+.panel-list li + li { border-top: 1px solid var(--rule); }
+.panel-list li::before {
   content: ""; position: absolute; left: 0; top: 26px; width: 18px; height: 18px;
   background: var(--sage); border-radius: 50% 4px;
 }
-.org-list strong { display: block; color: var(--ink); font-size: 1.05rem; }
+.panel-list strong { display: block; color: var(--ink); font-size: 1.05rem; }
+.trees { background: var(--sage-wash); box-shadow: none; }
 
 /* closing */
 .closing { padding-top: 104px; padding-bottom: 72px; }
@@ -340,8 +351,8 @@ tbody tr:last-child td { border-bottom: 0; }
   .steps h3 { align-self: end; }
   .check { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 40px 32px; }
   .check-art { max-width: 440px; }
-  .org { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding: 40px 32px; }
-  .org-list { grid-column: auto; grid-row: auto; }
+  .panel { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding: 40px 32px; }
+  .panel-list { grid-column: auto; grid-row: auto; }
   .example-grid { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
   .ex-left, .ex-out { display: contents; }
   .ex-page { order: 1; max-width: 520px; width: 100%; margin: 0 auto; }
@@ -356,7 +367,6 @@ tbody tr:last-child td { border-bottom: 0; }
   .site-header { padding-top: 12px; }
   .wordmark { font-size: 1.35rem; }
   .mark { width: 32px; height: 32px; }
-  .soon { font-size: 0.8rem; padding: 5px 12px; }
   .hero { padding-top: 24px; }
   .lede { font-size: 1.05rem; }
   .button { display: flex; width: 100%; padding-left: 20px; padding-right: 20px; }
@@ -431,7 +441,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .output:last-child { border-bottom: 1px solid var(--rule); }
   .ex-page, .ex-card, .ex-dl { box-shadow: none; border: 1px solid var(--rule); }
   .faq details { box-shadow: none; border: 1px solid var(--rule); }
-  .org { padding: 32px 18px; border-radius: 24px; box-shadow: none; border: 1px solid var(--rule); }
+  .panel { padding: 32px 18px; border-radius: 24px; box-shadow: none; border: 1px solid var(--rule); }
   .ged-more { display: none; }
   .ged-gap { display: inline; color: var(--soft); }
 }

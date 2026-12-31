@@ -64,6 +64,20 @@ Internal working notes. `_config.yml` keeps this file off the published site.
 - **Uploads:** up to 2 GB.
 - **Terms:** terms.html (terms, refunds, privacy), linked from the footer and the FAQ.
 
+## Changed for the opening (supersedes the lines above where they differ)
+
+- **Call to action:** "Turn your book into a tree", twice, to https://app.book2tree.com/upload. The "Notify me" links and every
+  "Opens January" are gone. The header has "Sign in", for someone coming back to their tree.
+- **"by GeneFun" is gone from beside the wordmark** (2026-12-31). GeneFun is still named in the collections section, the
+  FAQ, the footer, the terms and the copyright line.
+- **The January sale:** 30% off every book paid for by January 31, 2027. The app takes it off at payment; no code. The
+  page marks what belongs to the sale `in-sale` and what replaces it `after-sale`, and `assets/sale.js` switches them
+  when January 31 is over everywhere on earth, as the app does. The terms give the date and stay true after it.
+- **Example trees:** a section before the price, and a link under the first button, lead to
+  https://app.book2tree.com/examples: 10 trees anyone may look through and nobody can change.
+- **Kept:** the book and its results for 64 days after paying (was 30), as the app does. Refunds stay at 30 days.
+- **Link-preview image:** its pill shows the price in place of the opening date.
+
 ## Facts the page may rely on (checked against book-to-tree, 2026-10-06)
 
 - **Input:** a scanned PDF, meaning each page is an embedded image. A born-digital PDF with
