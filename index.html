@@ -74,7 +74,7 @@
         <h1>Grow a <span class="hl"><svg class="hl-swash" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 13C40 6.5 104 5 150 7.5c18 1 32 2.5 44 4.5 3.5 6 3 14.5-.5 21C152 30 98 31 52 33.5c-17 1-31 2-44 1.5C3.5 28 2.5 19 6 13Z" fill="#d3e3a6"/></svg>family tree</span> from your family history book.</h1>
         <p class="lede"><span class="lede-long">Upload a scanned PDF of the book. Within two business days, check a first draft of the tree online, then download it as a GEDCOM file, with the full text and spreadsheets of everyone in it.</span><span class="lede-short">Upload a scanned PDF of the book. Within two business days, check a first draft of its family tree.</span></p>
         <p class="cta">
-          <!-- The app's upload page; the same link is used once more, at the foot of the page. -->
+          <!-- The app's upload page; the same link is used twice more: under the examples and at the foot of the page. -->
           <a class="button" href="https://app.book2tree.com/upload">Turn your book into a tree</a>
         </p>
         <p class="fine">$19 a book plus 10¢ a page.<strong class="in-sale"> 30% off in January.</strong><br>You see the price before you pay.</p>
@@ -219,50 +219,632 @@
       </div>
     </section>
 
-    <!-- data-page: the page (image) number in sample/extracted.csv that sample/page.jpg shows.
-         Image 60 of the uploaded book: the Miss Lucy Palmer Butler entry and her Williams line.
-         The excerpts below are read from the files in sample/ by assets/sample.js. -->
-    <section class="section example" id="example" data-page="60" aria-labelledby="example-h">
+    <section class="section example" id="example" aria-labelledby="example-h">
       <div class="wrap">
         <div class="section-head">
           <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
           <h2 id="example-h">See an example</h2>
-          <p>A page from a real book, and what book2tree made from it — <em>Lineage Book of the National Society of Daughters of Founders and Patriots of America</em>, Volume III, uploaded and processed end to end.</p>
+          <p>A page from a real book, and what book2tree made from it. There are more books below.</p>
+          <p>Our team has reviewed these books. Your own book comes to you as a first draft, for you to check.</p>
         </div>
-        <div class="example-grid">
-          <div class="ex-left">
-            <figure class="card ex-page">
-              <img src="sample/page.jpg" width="900" height="1434" loading="lazy"
-                   alt="The scanned page: the entry for Miss Lucy Palmer Butler and the Williams line she descends from.">
-              <figcaption>The scanned page</figcaption>
-            </figure>
-            <div class="card ex-dl">
-              <h3>Download this book</h3>
-              <ul class="downloads">
-                <li><a href="sample/book.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-type">PDF</span></a></li>
-                <li><a href="sample/full-text.txt"><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-type">TXT</span></a></li>
-                <li><a href="sample/extracted.csv"><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-type">CSV</span></a></li>
-                <li><a href="sample/extracted-merged.csv"><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-type">CSV</span></a></li>
-                <li><a href="sample/tree.ged"><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-type">GEDCOM</span></a></li>
-              </ul>
-            </div>
-          </div>
-          <div class="ex-out">
-            <div class="card ex-card ex-sheet">
-              <h3>In the spreadsheet</h3>
-              <div class="table-scroll">
-                <table id="sample-rows" role="table" aria-label="Rows from the spreadsheet for this page">
-                  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
-                  <tbody role="rowgroup"></tbody>
-                </table>
+        <!-- The books: written by _src/make_examples.py from _src/examples.json. Change them there. -->
+        <!-- examples:start -->
+        <div class="ex-first">
+          <h3>A Genealogical Dictionary of the First Settlers of New England</h3>
+          <p class="ex-by">James Savage, 1860–1861, volumes 2 and 3<span class="ex-dot">&nbsp;·</span> <span class="ex-count">47,674 people</span></p>
+          <div class="example-grid">
+            <div class="ex-left">
+              <figure class="card ex-page">
+                <img src="examples/savage/page.jpg" width="900" height="1539" loading="lazy" style="--at: 5%"
+                     alt="A page of the dictionary: the Hopkins entries, with Stephen Hopkins of the Mayflower and his family.">
+                <figcaption>Page 240 of the scanned PDF</figcaption>
+              </figure>
+              <div class="card ex-dl">
+                <h4>Download this book</h4>
+                <ul class="downloads">
+                  <li><a href="examples/savage/Savage-Genealogical-Dictionary.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-kind"><span class="dl-type">PDF</span> <span class="dl-size">74 MB</span></span></a></li>
+                  <li><a href="examples/savage/Savage-Genealogical-Dictionary-full-text.txt" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-kind"><span class="dl-type">TXT</span> <span class="dl-size">3.2 MB</span></span></a></li>
+                  <li><a href="examples/savage/Savage-Genealogical-Dictionary-extracted.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">6.0 MB</span></span></a></li>
+                  <li><a href="examples/savage/Savage-Genealogical-Dictionary-extracted-merged.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">5.3 MB</span></span></a></li>
+                  <li><a href="examples/savage/Savage-Genealogical-Dictionary.ged" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-kind"><span class="dl-type">GEDCOM</span> <span class="dl-size">16 MB</span></span></a></li>
+                </ul>
+                <p class="dl-note">Scans from the Internet Archive: <a href="https://archive.org/details/genealogicaldic02savarich">volume 2</a>, <a href="https://archive.org/details/genealogicaldic03savarich">volume 3</a>.</p>
               </div>
             </div>
-            <div class="card ex-card ex-ged">
-              <h3>In the GEDCOM file</h3>
-              <pre id="sample-gedcom" class="gedcom"></pre>
-              <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the page this person came from.</p>
+            <div class="ex-out">
+              <div class="card ex-card ex-sheet">
+                <h4>In the spreadsheet</h4>
+                <div class="table-scroll">
+                  <table class="ex-rows" role="table" aria-label="Rows from the spreadsheet of A Genealogical Dictionary of the First Settlers of New England">
+                    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
+                    <tbody role="rowgroup">
+                      <tr role="row"><td role="cell">Samuel Hopkins</td><td role="cell">30 Aug 1668</td><td role="cell"></td><td role="cell"></td><td class="sum" role="cell"><span>b. 30 Aug 1668</span></td></tr>
+                      <tr role="row"><td role="cell">Hannah Hopkins</td><td role="cell">2 May 1670</td><td role="cell"></td><td role="cell"></td><td class="sum" role="cell"><span>b. 2 May 1670</span></td></tr>
+                      <tr role="row"><td role="cell">Stephen Hopkins</td><td role="cell"></td><td role="cell"></td><td role="cell">1644</td><td class="sum" role="cell"><span>d. 1644</span></td></tr>
+                      <tr role="row"><td role="cell">Constance Hopkins</td><td role="cell"></td><td role="cell"></td><td role="cell">1676</td><td class="sum" role="cell"><span>d. 1676</span></td></tr>
+                      <tr role="row"><td role="cell">Oceanus Hopkins</td><td role="cell">1620</td><td role="cell">on the voyage</td><td role="cell">within a yr</td><td class="sum" role="cell"><span>b. 1620, on the voyage</span><span>d. within a yr</span></td></tr>
+                      <tr role="row"><td role="cell">Deborah Hopkins</td><td role="cell">1622</td><td role="cell"></td><td role="cell"></td><td class="sum" role="cell"><span>b. 1622</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card ex-card ex-ged">
+                <h4>In the GEDCOM file</h4>
+                <pre class="gedcom">0 @I239_53_GEN@ INDI
+1 NAME Stephen /Hopkins/
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">2 GIVN Stephen
+</span><span class="ged-more">2 SURN Hopkins
+</span><span class="ged-more">1 SEX M
+</span>1 DEAT
+2 DATE 1644
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">1 FAMS @F239_53_GEN_240_10_GEN@
+</span><span class="ged-more">1 FAMS @F239_53_GEN_240_11_GEN@
+</span><span class="ged-more">1 NOTE First, father of Caleb and Giles.
+</span><span class="ged-more">1 NOTE Page 240: Plymouth. Came in Mayflower 1620. Assistant 1633-6.
+</span><mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 239</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 240</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 597</mark></pre>
+                <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the pages this person came from.</p>
+              </div>
             </div>
           </div>
+        </div>
+        <div class="ex-more">
+          <h3>Eight more books</h3>
+          <p>Choose any book to see its example and download its files.</p>
+          <details class="ex-book" id="example-hawley">
+            <summary><span class="ex-name"><span class="ex-title">The Hawley Record</span>
+              <span class="ex-by">Elias S. Hawley, 1890<span class="ex-dot">&nbsp;·</span> <span class="ex-count">17,303 people</span></span></span>
+              <span class="ex-see"><span class="when-shut">See this example</span><span class="when-open">Close</span></span></summary>
+            <div class="example-grid">
+              <div class="ex-left">
+                <figure class="card ex-page">
+                  <img src="examples/hawley/page.jpg" width="900" height="1324" loading="lazy" style="--at: 0%"
+                       alt="A page of the book in two columns: Hawley families with their children listed by number.">
+                  <figcaption>Page 232 of the scanned PDF</figcaption>
+                </figure>
+                <div class="card ex-dl">
+                  <h4>Download this book</h4>
+                  <ul class="downloads">
+                    <li><a href="examples/hawley/The-Hawley-Record.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-kind"><span class="dl-type">PDF</span> <span class="dl-size">35 MB</span></span></a></li>
+                    <li><a href="examples/hawley/The-Hawley-Record-full-text.txt" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-kind"><span class="dl-type">TXT</span> <span class="dl-size">1.6 MB</span></span></a></li>
+                    <li><a href="examples/hawley/The-Hawley-Record-extracted.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">1.9 MB</span></span></a></li>
+                    <li><a href="examples/hawley/The-Hawley-Record-extracted-merged.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">1.6 MB</span></span></a></li>
+                    <li><a href="examples/hawley/The-Hawley-Record.ged" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-kind"><span class="dl-type">GEDCOM</span> <span class="dl-size">5.8 MB</span></span></a></li>
+                  </ul>
+                  <p class="dl-note">Scans from the <a href="https://archive.org/details/hawleyrecord00hawl">Internet Archive</a>.</p>
+                </div>
+              </div>
+              <div class="ex-out">
+                <div class="card ex-card ex-sheet">
+                  <h4>In the spreadsheet</h4>
+                  <div class="table-scroll">
+                    <table class="ex-rows" role="table" aria-label="Rows from the spreadsheet of The Hawley Record">
+                      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell">MARTHA</td><td role="cell">July 7, 1799</td><td role="cell"></td><td role="cell">Feb. 14, 1881</td><td class="sum" role="cell"><span>b. July 7, 1799</span><span>d. Feb. 14, 1881</span></td></tr>
+                        <tr role="row"><td role="cell">MARY</td><td role="cell">July 15, 1801</td><td role="cell"></td><td role="cell">Dec. 10, 1802</td><td class="sum" role="cell"><span>b. July 15, 1801</span><span>d. Dec. 10, 1802</span></td></tr>
+                        <tr role="row"><td role="cell">MARY</td><td role="cell">Feb. 26, 1806</td><td role="cell"></td><td role="cell">Dec. 19, 1883</td><td class="sum" role="cell"><span>b. Feb. 26, 1806</span><span>d. Dec. 19, 1883</span></td></tr>
+                        <tr role="row"><td role="cell">ELIZABETH</td><td role="cell">Oct. 17, 1808</td><td role="cell"></td><td role="cell">July 11, 1851</td><td class="sum" role="cell"><span>b. Oct. 17, 1808</span><span>d. July 11, 1851</span></td></tr>
+                        <tr role="row"><td role="cell">WILLIAM ABBOTT</td><td role="cell">April 13, 1812</td><td role="cell"></td><td role="cell"></td><td class="sum" role="cell"><span>b. April 13, 1812</span></td></tr>
+                        <tr role="row"><td role="cell">JOSEPH</td><td role="cell">Nov. 15, 1817</td><td role="cell"></td><td role="cell">June 18, 1818</td><td class="sum" role="cell"><span>b. Nov. 15, 1817</span><span>d. June 18, 1818</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card ex-card ex-ged">
+                  <h4>In the GEDCOM file</h4>
+                  <pre class="gedcom">0 @I39_@ INDI
+1 NAME William A. /Hawley/
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">2 GIVN William A.
+</span><span class="ged-more">2 SURN Hawley
+</span><span class="ged-more">1 SEX M
+</span>1 BIRT
+2 DATE 13 APR 1812
+2 PLAC Andover, Essex, Massachusetts, United States
+1 DEAT
+2 DATE 24 DEC 1863
+2 PLAC Alexandria, Virginia, United States
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">1 RESI
+</span><span class="ged-more">2 PLAC Northampton, Hampshire, Massachusetts, United States
+</span><span class="ged-more">1 FAMC @F0231_62_GEN_52_@
+</span><span class="ged-more">2 NOTE Mother inferred: the book names only the father, and she is his only spouse.
+</span><span class="ged-more">1 FAMS @F0232_5_GEN_39_@
+</span><mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 232</mark></pre>
+                  <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the page this person came from.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="ex-book" id="example-paxton">
+            <summary><span class="ex-name"><span class="ex-title">The Paxtons: Their Origin in Scotland and Their Migrations</span>
+              <span class="ex-by">W. M. Paxton, 1903<span class="ex-dot">&nbsp;·</span> <span class="ex-count">7,481 people</span></span></span>
+              <span class="ex-see"><span class="when-shut">See this example</span><span class="when-open">Close</span></span></summary>
+            <div class="example-grid">
+              <div class="ex-left">
+                <figure class="card ex-page">
+                  <img src="examples/paxton/page.jpg" width="900" height="1558" loading="lazy" style="--at: 64%"
+                       alt="A page of the book: Nathaniel Paxton’s children, each with a short paragraph.">
+                  <figcaption>Page 214 of the scanned PDF</figcaption>
+                </figure>
+                <div class="card ex-dl">
+                  <h4>Download this book</h4>
+                  <ul class="downloads">
+                    <li><a href="examples/paxton/The-Paxtons.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-kind"><span class="dl-type">PDF</span> <span class="dl-size">40 MB</span></span></a></li>
+                    <li><a href="examples/paxton/The-Paxtons-full-text.txt" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-kind"><span class="dl-type">TXT</span> <span class="dl-size">866 KB</span></span></a></li>
+                    <li><a href="examples/paxton/The-Paxtons-extracted.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">893 KB</span></span></a></li>
+                    <li><a href="examples/paxton/The-Paxtons-extracted-merged.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">777 KB</span></span></a></li>
+                    <li><a href="examples/paxton/The-Paxtons.ged" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-kind"><span class="dl-type">GEDCOM</span> <span class="dl-size">2.6 MB</span></span></a></li>
+                  </ul>
+                  <p class="dl-note">Scans from the <a href="https://archive.org/details/paxtonstheirorig00paxt">Internet Archive</a>.</p>
+                </div>
+              </div>
+              <div class="ex-out">
+                <div class="card ex-card ex-sheet">
+                  <h4>In the spreadsheet</h4>
+                  <div class="table-scroll">
+                    <table class="ex-rows" role="table" aria-label="Rows from the spreadsheet of The Paxtons: Their Origin in Scotland and Their Migrations">
+                      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell">JOHN PAXTON</td><td role="cell">Jan. 4, 1794</td><td role="cell">Washington Co., Pa</td><td role="cell"></td><td class="sum" role="cell"><span>b. Jan. 4, 1794, Washington Co., Pa</span></td></tr>
+                        <tr role="row"><td role="cell">NATHANIEL PAXTON</td><td role="cell">March 9, 1799</td><td role="cell">Washington Co., Pa</td><td role="cell"></td><td class="sum" role="cell"><span>b. March 9, 1799, Washington Co., Pa</span></td></tr>
+                        <tr role="row"><td role="cell">HUGH PAXTON</td><td role="cell">Feb. 15, 1801</td><td role="cell">Washington Co., Pa</td><td role="cell">winter of 1880</td><td class="sum" role="cell"><span>b. Feb. 15, 1801, Washington Co., Pa</span><span>d. winter of 1880</span></td></tr>
+                        <tr role="row"><td role="cell">JAMES PAXTON</td><td role="cell">March 31, 1803</td><td role="cell">Washington County, Pa</td><td role="cell">June 24, 1874</td><td class="sum" role="cell"><span>b. March 31, 1803, Washington County, Pa</span><span>d. June 24, 1874</span></td></tr>
+                        <tr role="row"><td role="cell">ANN PAXTON</td><td role="cell">Jan. 4, 1805</td><td role="cell">Washington Co., Pa</td><td role="cell">Nov. 30, 1824</td><td class="sum" role="cell"><span>b. Jan. 4, 1805, Washington Co., Pa</span><span>d. Nov. 30, 1824</span></td></tr>
+                        <tr role="row"><td role="cell">WILLIAM PAXTON</td><td role="cell">April 4, 1807</td><td role="cell">Washington Co., Pa</td><td role="cell">1862</td><td class="sum" role="cell"><span>b. April 4, 1807, Washington Co., Pa</span><span>d. 1862</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card ex-card ex-ged">
+                  <h4>In the GEDCOM file</h4>
+                  <pre class="gedcom">0 @IE0214_8_GEN@ INDI
+1 NAME James /Paxton/
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">2 GIVN James
+</span><span class="ged-more">2 SURN Paxton
+</span><span class="ged-more">1 SEX M
+</span>1 BIRT
+2 DATE 31 MAR 1803
+2 PLAC Washington, Pennsylvania, United States
+1 DEAT
+2 DATE 24 JUN 1874
+2 PLAC Iberia, Morrow, Ohio, United States
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">1 FAMC @FA0031_38_GEN_E148@
+</span><span class="ged-more">2 NOTE Mother inferred: the book names only the father, and she is his only spouse.
+</span><mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 214</mark></pre>
+                  <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the page this person came from.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="ex-book" id="example-daniel">
+            <summary><span class="ex-name"><span class="ex-title">Daniel Families of the Southern States</span>
+              <span class="ex-by">Charles Brunk Heinemann, 1949<span class="ex-dot">&nbsp;·</span> <span class="ex-count">3,574 people</span></span></span>
+              <span class="ex-see"><span class="when-shut">See this example</span><span class="when-open">Close</span></span></summary>
+            <div class="example-grid">
+              <div class="ex-left">
+                <figure class="card ex-page">
+                  <img src="examples/daniel/page.jpg" width="900" height="1218" loading="lazy" style="--at: 72%"
+                       alt="A typed page of the book: a list of Daniel men who served in the Revolutionary War, with notes on each.">
+                  <figcaption>Page 65 of the scanned PDF</figcaption>
+                </figure>
+                <div class="card ex-dl">
+                  <h4>Download this book</h4>
+                  <ul class="downloads">
+                    <li><a href="examples/daniel/Daniel-Families-of-the-Southern-States.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-kind"><span class="dl-type">PDF</span> <span class="dl-size">30 MB</span></span></a></li>
+                    <li><a href="examples/daniel/Daniel-Families-of-the-Southern-States-full-text.txt" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-kind"><span class="dl-type">TXT</span> <span class="dl-size">509 KB</span></span></a></li>
+                    <li><a href="examples/daniel/Daniel-Families-of-the-Southern-States-extracted.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">501 KB</span></span></a></li>
+                    <li><a href="examples/daniel/Daniel-Families-of-the-Southern-States-extracted-merged.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">360 KB</span></span></a></li>
+                    <li><a href="examples/daniel/Daniel-Families-of-the-Southern-States.ged" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-kind"><span class="dl-type">GEDCOM</span> <span class="dl-size">1.2 MB</span></span></a></li>
+                  </ul>
+                  <p class="dl-note">People who may still be living are left out of the spreadsheets and the tree.</p>
+                  <p class="dl-note">Scans from the <a href="https://archive.org/details/danielfamiliesof00hein">Internet Archive</a>.</p>
+                </div>
+              </div>
+              <div class="ex-out">
+                <div class="card ex-card ex-sheet">
+                  <h4>In the spreadsheet</h4>
+                  <div class="table-scroll">
+                    <table class="ex-rows" role="table" aria-label="Rows from the spreadsheet of Daniel Families of the Southern States">
+                      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell">Nelson Daniel</td><td role="cell">Feb. 8, 1754</td><td role="cell">Middlesex Co., Va.</td><td role="cell"></td><td class="sum" role="cell"><span>b. Feb. 8, 1754, Middlesex Co., Va.</span></td></tr>
+                        <tr role="row"><td role="cell">Oliver Daniel</td><td role="cell">Nov. 18, 1750</td><td role="cell">Middlesex Co., Va.</td><td role="cell">1785</td><td class="sum" role="cell"><span>b. Nov. 18, 1750, Middlesex Co., Va.</span><span>d. 1785</span></td></tr>
+                        <tr role="row"><td role="cell">Peter Daniel</td><td role="cell">1730</td><td role="cell">Chesterfield Co., Va.</td><td role="cell">1800</td><td class="sum" role="cell"><span>b. 1730, Chesterfield Co., Va.</span><span>d. 1800</span></td></tr>
+                        <tr role="row"><td role="cell">Peter Mickelborough Daniel</td><td role="cell">Sept. 22, 1763</td><td role="cell"></td><td role="cell">Nov., 1856</td><td class="sum" role="cell"><span>b. Sept. 22, 1763</span><span>d. Nov., 1856</span></td></tr>
+                        <tr role="row"><td role="cell">Anne Pemberton Gooch</td><td role="cell"></td><td role="cell"></td><td role="cell">1840</td><td class="sum" role="cell"><span>d. 1840</span></td></tr>
+                        <tr role="row"><td role="cell">Reuben Daniel</td><td role="cell">April 22, 1721</td><td role="cell">Middlesex Co., Va.</td><td role="cell">1779</td><td class="sum" role="cell"><span>b. April 22, 1721, Middlesex Co., Va.</span><span>d. 1779</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card ex-card ex-ged">
+                  <h4>In the GEDCOM file</h4>
+                  <pre class="gedcom">0 @IB60@ INDI
+1 NAME Reuben /Daniel/
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">2 GIVN Reuben
+</span><span class="ged-more">2 SURN Daniel
+</span><span class="ged-more">1 SEX M
+</span>1 BIRT
+2 DATE 22 APR 1721
+2 PLAC Middlesex, Virginia, United States
+1 DEAT
+2 DATE 1779
+2 PLAC Orange, Virginia, United States
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">1 FAMC @FB22D1@
+</span><span class="ged-more">1 FAMS @FB0115_2_GEN_B60@
+</span><span class="ged-more">1 FAMS @FB0142_2_GEN_B60@
+</span><mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 97</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 115</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 142</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 65</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 66</mark></pre>
+                  <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the pages this person came from.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="ex-book" id="example-keller">
+            <summary><span class="ex-name"><span class="ex-title">The Kellers of Hamilton Township</span>
+              <span class="ex-by">David Henry Keller, 1922<span class="ex-dot">&nbsp;·</span> <span class="ex-count">2,411 people</span></span></span>
+              <span class="ex-see"><span class="when-shut">See this example</span><span class="when-open">Close</span></span></summary>
+            <div class="example-grid">
+              <div class="ex-left">
+                <figure class="card ex-page">
+                  <img src="examples/keller/page.jpg" width="900" height="1420" loading="lazy" style="--at: 10%"
+                       alt="The first page of chapter 14, about the family of James and Nancy (Webb) Keller.">
+                  <figcaption>Page 67 of the scanned PDF</figcaption>
+                </figure>
+                <div class="card ex-dl">
+                  <h4>Download this book</h4>
+                  <ul class="downloads">
+                    <li><a href="examples/keller/The-Kellers-of-Hamilton-Township.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-kind"><span class="dl-type">PDF</span> <span class="dl-size">12 MB</span></span></a></li>
+                    <li><a href="examples/keller/The-Kellers-of-Hamilton-Township-full-text.txt" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-kind"><span class="dl-type">TXT</span> <span class="dl-size">340 KB</span></span></a></li>
+                    <li><a href="examples/keller/The-Kellers-of-Hamilton-Township-extracted.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">271 KB</span></span></a></li>
+                    <li><a href="examples/keller/The-Kellers-of-Hamilton-Township-extracted-merged.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">226 KB</span></span></a></li>
+                    <li><a href="examples/keller/The-Kellers-of-Hamilton-Township.ged" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-kind"><span class="dl-type">GEDCOM</span> <span class="dl-size">701 KB</span></span></a></li>
+                  </ul>
+                  <p class="dl-note">Scans from the <a href="https://archive.org/details/kellersofhamilto00kell">Internet Archive</a>.</p>
+                </div>
+              </div>
+              <div class="ex-out">
+                <div class="card ex-card ex-sheet">
+                  <h4>In the spreadsheet</h4>
+                  <div class="table-scroll">
+                    <table class="ex-rows" role="table" aria-label="Rows from the spreadsheet of The Kellers of Hamilton Township">
+                      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell">James Keller</td><td role="cell">February 26th, 1810</td><td role="cell">Lansing, N. Y.</td><td role="cell">August 4th, 1873</td><td class="sum" role="cell"><span>b. February 26th, 1810, Lansing, N. Y.</span><span>d. August 4th, 1873</span></td></tr>
+                        <tr role="row"><td role="cell">Nancy Webb</td><td role="cell">September 22nd, 1821</td><td role="cell">Homer, N. Y.</td><td role="cell">March 22nd, 1898</td><td class="sum" role="cell"><span>b. September 22nd, 1821, Homer, N. Y.</span><span>d. March 22nd, 1898</span></td></tr>
+                        <tr role="row"><td role="cell">Christopher, Jr.</td><td role="cell">about 1630</td><td role="cell">England</td><td role="cell">May 30th, 1694</td><td class="sum" role="cell"><span>b. about 1630, England</span><span>d. May 30th, 1694</span></td></tr>
+                        <tr role="row"><td role="cell">Samuel</td><td role="cell">August 6th, 1660</td><td role="cell">Braintree</td><td role="cell">February 20th, 1739</td><td class="sum" role="cell"><span>b. August 6th, 1660, Braintree</span><span>d. February 20th, 1739</span></td></tr>
+                        <tr role="row"><td role="cell">Samuel, Jr.</td><td role="cell">May 14th, 1690</td><td role="cell"></td><td role="cell">March 6th, 1779</td><td class="sum" role="cell"><span>b. May 14th, 1690</span><span>d. March 6th, 1779</span></td></tr>
+                        <tr role="row"><td role="cell">Ebenezar</td><td role="cell">January 12th, 1719</td><td role="cell"></td><td role="cell">February 11th, 1803</td><td class="sum" role="cell"><span>b. January 12th, 1719</span><span>d. February 11th, 1803</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card ex-card ex-ged">
+                  <h4>In the GEDCOM file</h4>
+                  <pre class="gedcom">0 @IA0049_12_GEN@ INDI
+1 NAME James /Keller/
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">2 GIVN James
+</span><span class="ged-more">2 SURN Keller
+</span><span class="ged-more">1 SEX M
+</span>1 BIRT
+2 DATE 26 FEB 1810
+2 PLAC Lansing, Tompkins, New York, United States
+1 DEAT
+2 DATE 4 AUG 1873
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">1 FAMC @FA0008_11_GEN_A0050_17_GEN@
+</span><span class="ged-more">2 NOTE Mother inferred: the book names only the father, and she is his only spouse.
+</span><span class="ged-more">1 FAMS @FA0049_12_GEN_A0049_13_GEN@
+</span><mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 49</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 61</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 63</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 67</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 68</mark></pre>
+                  <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the pages this person came from.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="ex-book" id="example-weldin">
+            <summary><span class="ex-name"><span class="ex-title">History and Genealogy of the Weldin Family in America</span>
+              <span class="ex-by">Lewis Cass Weldin, 1939<span class="ex-dot">&nbsp;·</span> <span class="ex-count">2,333 people</span></span></span>
+              <span class="ex-see"><span class="when-shut">See this example</span><span class="when-open">Close</span></span></summary>
+            <div class="example-grid">
+              <div class="ex-left">
+                <figure class="card ex-page">
+                  <img src="examples/weldin/page.jpg" width="900" height="1204" loading="lazy" style="--at: 0%"
+                       alt="A typed page of the book: the children of Isaac, Richard and Jacob Weldin, with birth and death dates.">
+                  <figcaption>Page 48 of the scanned PDF</figcaption>
+                </figure>
+                <div class="card ex-dl">
+                  <h4>Download this book</h4>
+                  <ul class="downloads">
+                    <li><a href="examples/weldin/The-Weldin-Family-in-America.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-kind"><span class="dl-type">PDF</span> <span class="dl-size">14 MB</span></span></a></li>
+                    <li><a href="examples/weldin/The-Weldin-Family-in-America-full-text.txt" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-kind"><span class="dl-type">TXT</span> <span class="dl-size">235 KB</span></span></a></li>
+                    <li><a href="examples/weldin/The-Weldin-Family-in-America-extracted.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">275 KB</span></span></a></li>
+                    <li><a href="examples/weldin/The-Weldin-Family-in-America-extracted-merged.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">227 KB</span></span></a></li>
+                    <li><a href="examples/weldin/The-Weldin-Family-in-America.ged" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-kind"><span class="dl-type">GEDCOM</span> <span class="dl-size">742 KB</span></span></a></li>
+                  </ul>
+                  <p class="dl-note">People who may still be living are left out of the spreadsheets and the tree.</p>
+                  <p class="dl-note">Scans from the <a href="https://archive.org/details/historygenealogy00weld">Internet Archive</a>.</p>
+                </div>
+              </div>
+              <div class="ex-out">
+                <div class="card ex-card ex-sheet">
+                  <h4>In the spreadsheet</h4>
+                  <div class="table-scroll">
+                    <table class="ex-rows" role="table" aria-label="Rows from the spreadsheet of History and Genealogy of the Weldin Family in America">
+                      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell">Miss Bullock</td><td role="cell"></td><td role="cell"></td><td role="cell">Sept. 27, 1827</td><td class="sum" role="cell"><span>d. Sept. 27, 1827</span></td></tr>
+                        <tr role="row"><td role="cell">John B.</td><td role="cell">Nov. 2, 1809</td><td role="cell"></td><td role="cell">April 9, 1877</td><td class="sum" role="cell"><span>b. Nov. 2, 1809</span><span>d. April 9, 1877</span></td></tr>
+                        <tr role="row"><td role="cell">Mary C.</td><td role="cell">Jan. 3, 1811</td><td role="cell">Del.</td><td role="cell">Jan. 9, 1890</td><td class="sum" role="cell"><span>b. Jan. 3, 1811, Del.</span><span>d. Jan. 9, 1890</span></td></tr>
+                        <tr role="row"><td role="cell">Hannah Smith</td><td role="cell">Aug. 23, 1812</td><td role="cell"></td><td role="cell">Aug. 23, 1881</td><td class="sum" role="cell"><span>b. Aug. 23, 1812</span><span>d. Aug. 23, 1881</span></td></tr>
+                        <tr role="row"><td role="cell">Sarah</td><td role="cell">Nov. 18, 1814</td><td role="cell">Del</td><td role="cell">Mar. 5, 1901</td><td class="sum" role="cell"><span>b. Nov. 18, 1814, Del</span><span>d. Mar. 5, 1901</span></td></tr>
+                        <tr role="row"><td role="cell">Thomas Bullock</td><td role="cell">July 23, 1816</td><td role="cell">Ohio</td><td role="cell">Sep. 22, 1892</td><td class="sum" role="cell"><span>b. July 23, 1816, Ohio</span><span>d. Sep. 22, 1892</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card ex-card ex-ged">
+                  <h4>In the GEDCOM file</h4>
+                  <pre class="gedcom">0 @IA148@ INDI
+1 NAME Mary C. /Weldin/
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">2 GIVN Mary C.
+</span><span class="ged-more">2 SURN Weldin
+</span><span class="ged-more">1 SEX F
+</span>1 BIRT
+2 DATE 3 JAN 1811
+2 PLAC Delaware, United States
+1 DEAT
+2 DATE 9 JAN 1890
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">1 FAMC @FA0048_1_GEN_A33@
+</span><span class="ged-more">1 FAMS @FA0061_3_GEN_A148@
+</span><mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 48</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 61</mark></pre>
+                  <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the pages this person came from.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="ex-book" id="example-jepson">
+            <summary><span class="ex-name"><span class="ex-title">A History and Genealogy of the Descendants of John Jepson</span>
+              <span class="ex-by">Norton W. Jipson, 1917, with part of G. T. Ridlon’s Milliken family history, 1907<span class="ex-dot">&nbsp;·</span> <span class="ex-count">2,205 people</span></span></span>
+              <span class="ex-see"><span class="when-shut">See this example</span><span class="when-open">Close</span></span></summary>
+            <div class="example-grid">
+              <div class="ex-left">
+                <figure class="card ex-page">
+                  <img src="examples/jepson/page.jpg" width="900" height="1610" loading="lazy" style="--at: 5%"
+                       alt="A page of the book: a Jepson family of Franklin, Kentucky, and the entry for Cassander L. Jepson.">
+                  <figcaption>Page 27 of the scanned PDF</figcaption>
+                </figure>
+                <div class="card ex-dl">
+                  <h4>Download this book</h4>
+                  <ul class="downloads">
+                    <li><a href="examples/jepson/Descendants-of-John-Jepson.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-kind"><span class="dl-type">PDF</span> <span class="dl-size">9.7 MB</span></span></a></li>
+                    <li><a href="examples/jepson/Descendants-of-John-Jepson-full-text.txt" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-kind"><span class="dl-type">TXT</span> <span class="dl-size">538 KB</span></span></a></li>
+                    <li><a href="examples/jepson/Descendants-of-John-Jepson-extracted.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">381 KB</span></span></a></li>
+                    <li><a href="examples/jepson/Descendants-of-John-Jepson-extracted-merged.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">235 KB</span></span></a></li>
+                    <li><a href="examples/jepson/Descendants-of-John-Jepson.ged" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-kind"><span class="dl-type">GEDCOM</span> <span class="dl-size">759 KB</span></span></a></li>
+                  </ul>
+                  <p class="dl-note">Scans from the Internet Archive: <a href="https://archive.org/details/historygenealogy00jips">Jepson</a>, <a href="https://archive.org/details/historyoffamilie00ridl">Milliken</a>.</p>
+                </div>
+              </div>
+              <div class="ex-out">
+                <div class="card ex-card ex-sheet">
+                  <h4>In the spreadsheet</h4>
+                  <div class="table-scroll">
+                    <table class="ex-rows" role="table" aria-label="Rows from the spreadsheet of A History and Genealogy of the Descendants of John Jepson">
+                      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell">PATSEY T.</td><td role="cell">Sept. 20, 1851</td><td role="cell">Franklin, Ky.</td><td role="cell">Oct. 30, 1903</td><td class="sum" role="cell"><span>b. Sept. 20, 1851, Franklin, Ky.</span><span>d. Oct. 30, 1903</span></td></tr>
+                        <tr role="row"><td role="cell">WILLIAM JEPSON</td><td role="cell">July 28, 1854</td><td role="cell">Franklin, Ky.</td><td role="cell"></td><td class="sum" role="cell"><span>b. July 28, 1854, Franklin, Ky.</span></td></tr>
+                        <tr role="row"><td role="cell">Haynes JEPSON</td><td role="cell">Dec. 14, 1888</td><td role="cell">Franklin, Ky.</td><td role="cell">1915</td><td class="sum" role="cell"><span>b. Dec. 14, 1888, Franklin, Ky.</span><span>d. 1915</span></td></tr>
+                        <tr role="row"><td role="cell">Ruthie May JEPSON</td><td role="cell">Sept. 18, 1895</td><td role="cell">Franklin, Ky.</td><td role="cell"></td><td class="sum" role="cell"><span>b. Sept. 18, 1895, Franklin, Ky.</span></td></tr>
+                        <tr role="row"><td role="cell">HELON GILLESPIE</td><td role="cell">Feb. 11, 1857</td><td role="cell">Franklin, Ky.</td><td role="cell"></td><td class="sum" role="cell"><span>b. Feb. 11, 1857, Franklin, Ky.</span></td></tr>
+                        <tr role="row"><td role="cell">Fannie Belle GILLESPIE</td><td role="cell">June 17, 1881</td><td role="cell">Franklin, Ky.</td><td role="cell">March 16, 1905</td><td class="sum" role="cell"><span>b. June 17, 1881, Franklin, Ky.</span><span>d. March 16, 1905</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card ex-card ex-ged">
+                  <h4>In the GEDCOM file</h4>
+                  <pre class="gedcom">0 @IA27_4_GEN@ INDI
+1 NAME Haynes /Jepson/
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">2 GIVN Haynes
+</span><span class="ged-more">2 SURN Jepson
+</span><span class="ged-more">1 SEX M
+</span>1 BIRT
+2 DATE 14 DEC 1888
+2 PLAC Franklin, Simpson, Kentucky, United States
+1 DEAT
+2 DATE 1915
+2 PLAC Jonesburg, Montgomery, Missouri, United States
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">1 FAMC @FA27_2_GEN_A27_3_GEN@
+</span><mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 27</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 125</mark></pre>
+                  <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the pages this person came from.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="ex-book" id="example-dodge">
+            <summary><span class="ex-name"><span class="ex-title">Ancestry of Nathan Dane Dodge and of His Wife Sarah (Shepherd) Dodge</span>
+              <span class="ex-by">Mary A. (Dodge) Parsons, 1896<span class="ex-dot">&nbsp;·</span> <span class="ex-count">706 people</span></span></span>
+              <span class="ex-see"><span class="when-shut">See this example</span><span class="when-open">Close</span></span></summary>
+            <div class="example-grid">
+              <div class="ex-left">
+                <figure class="card ex-page">
+                  <img src="examples/dodge/page.jpg" width="900" height="1501" loading="lazy" style="--at: 25%"
+                       alt="A page of the book: the Brown family of Hampton, New Hampshire, from John to Martha.">
+                  <figcaption>Page 35 of the scanned PDF</figcaption>
+                </figure>
+                <div class="card ex-dl">
+                  <h4>Download this book</h4>
+                  <ul class="downloads">
+                    <li><a href="examples/dodge/Ancestry-of-Nathan-Dane-Dodge.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-kind"><span class="dl-type">PDF</span> <span class="dl-size">4.6 MB</span></span></a></li>
+                    <li><a href="examples/dodge/Ancestry-of-Nathan-Dane-Dodge-full-text.txt" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-kind"><span class="dl-type">TXT</span> <span class="dl-size">165 KB</span></span></a></li>
+                    <li><a href="examples/dodge/Ancestry-of-Nathan-Dane-Dodge-extracted.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">156 KB</span></span></a></li>
+                    <li><a href="examples/dodge/Ancestry-of-Nathan-Dane-Dodge-extracted-merged.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">105 KB</span></span></a></li>
+                    <li><a href="examples/dodge/Ancestry-of-Nathan-Dane-Dodge.ged" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-kind"><span class="dl-type">GEDCOM</span> <span class="dl-size">286 KB</span></span></a></li>
+                  </ul>
+                  <p class="dl-note">Scans from the <a href="https://archive.org/details/ancestryofnathan1896pars">Internet Archive</a>.</p>
+                </div>
+              </div>
+              <div class="ex-out">
+                <div class="card ex-card ex-sheet">
+                  <h4>In the spreadsheet</h4>
+                  <div class="table-scroll">
+                    <table class="ex-rows" role="table" aria-label="Rows from the spreadsheet of Ancestry of Nathan Dane Dodge and of His Wife Sarah (Shepherd) Dodge">
+                      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell">Hannah (Grant) Hazen</td><td role="cell"></td><td role="cell"></td><td role="cell">Feb., 1715-16</td><td class="sum" role="cell"><span>d. Feb., 1715-16</span></td></tr>
+                        <tr role="row"><td role="cell">Edna Hazen</td><td role="cell">June 20, 1667</td><td role="cell"></td><td role="cell"></td><td class="sum" role="cell"><span>b. June 20, 1667</span></td></tr>
+                        <tr role="row"><td role="cell">John Brown</td><td role="cell">1588 or 9</td><td role="cell">England</td><td role="cell">Feb. 28, 1687</td><td class="sum" role="cell"><span>b. 1588 or 9, England</span><span>d. Feb. 28, 1687</span></td></tr>
+                        <tr role="row"><td role="cell">Thomas Brown</td><td role="cell">July 14, 1657</td><td role="cell"></td><td role="cell">June 29, 1744</td><td class="sum" role="cell"><span>b. July 14, 1657</span><span>d. June 29, 1744</span></td></tr>
+                        <tr role="row"><td role="cell">Ebenezer Brown</td><td role="cell">about 1696</td><td role="cell"></td><td role="cell">Oct. 20, 1780</td><td class="sum" role="cell"><span>b. about 1696</span><span>d. Oct. 20, 1780</span></td></tr>
+                        <tr role="row"><td role="cell">Martha Brown</td><td role="cell">Feb. 25, 1730</td><td role="cell"></td><td role="cell"></td><td class="sum" role="cell"><span>b. Feb. 25, 1730</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card ex-card ex-ged">
+                  <h4>In the GEDCOM file</h4>
+                  <pre class="gedcom">0 @I035_11_GEN@ INDI
+1 NAME Thomas /Brown/
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">2 GIVN Thomas
+</span><span class="ged-more">2 SURN Brown
+</span><span class="ged-more">1 SEX M
+</span>1 BIRT
+2 DATE 14 JUL 1657
+1 DEAT
+2 DATE 29 JUN 1744
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">1 FAMC @F035_8_GEN_035_9_GEN@
+</span><span class="ged-more">1 FAMS @F035_11_GEN_035_12_GEN@
+</span><span class="ged-more">1 NOTE Served in 1675-1676 and King William's War.
+</span><span class="ged-more">1 NOTE Page 48: Great-great-great-grandfather of Sarah (Shepherd) Dodge.
+</span><mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 35</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 48</mark></pre>
+                  <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the pages this person came from.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="ex-book" id="example-hogg">
+            <summary><span class="ex-name"><span class="ex-title">The Descendants of Samuel Hogg of Wilmington, Delaware</span>
+              <span class="ex-by">Mildred Hoge Richards, 1959<span class="ex-dot">&nbsp;·</span> <span class="ex-count">644 people</span></span></span>
+              <span class="ex-see"><span class="when-shut">See this example</span><span class="when-open">Close</span></span></summary>
+            <div class="example-grid">
+              <div class="ex-left">
+                <figure class="card ex-page">
+                  <img src="examples/hogg/page.jpg" width="900" height="1259" loading="lazy" style="--at: 2%"
+                       alt="A typed page of the book: Rachel Olivia Hogg, Horatio Waters and their six children.">
+                  <figcaption>Page 41 of the scanned PDF</figcaption>
+                </figure>
+                <div class="card ex-dl">
+                  <h4>Download this book</h4>
+                  <ul class="downloads">
+                    <li><a href="examples/hogg/Descendants-of-Samuel-Hogg.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The scanned book</span><span class="dl-kind"><span class="dl-type">PDF</span> <span class="dl-size">8.7 MB</span></span></a></li>
+                    <li><a href="examples/hogg/Descendants-of-Samuel-Hogg-full-text.txt" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Full text</span><span class="dl-kind"><span class="dl-type">TXT</span> <span class="dl-size">151 KB</span></span></a></li>
+                    <li><a href="examples/hogg/Descendants-of-Samuel-Hogg-extracted.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Every person on every page</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">124 KB</span></span></a></li>
+                    <li><a href="examples/hogg/Descendants-of-Samuel-Hogg-extracted-merged.csv" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">Each person once, pages combined</span><span class="dl-kind"><span class="dl-type">CSV</span> <span class="dl-size">86 KB</span></span></a></li>
+                    <li><a href="examples/hogg/Descendants-of-Samuel-Hogg.ged" download><svg aria-hidden="true"><use href="#i-download"/></svg><span class="dl-name">The family tree</span><span class="dl-kind"><span class="dl-type">GEDCOM</span> <span class="dl-size">222 KB</span></span></a></li>
+                  </ul>
+                  <p class="dl-note">People who may still be living are left out of the spreadsheets and the tree.</p>
+                  <p class="dl-note">Scans from the <a href="https://archive.org/details/descendantsofsam00rich">Internet Archive</a>.</p>
+                </div>
+              </div>
+              <div class="ex-out">
+                <div class="card ex-card ex-sheet">
+                  <h4>In the spreadsheet</h4>
+                  <div class="table-scroll">
+                    <table class="ex-rows" role="table" aria-label="Rows from the spreadsheet of The Descendants of Samuel Hogg of Wilmington, Delaware">
+                      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Born</th><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">Died</th></tr></thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell">Rachel Olivia Hogg</td><td role="cell">March, 1835</td><td role="cell">Frederick</td><td role="cell"></td><td class="sum" role="cell"><span>b. March, 1835, Frederick</span></td></tr>
+                        <tr role="row"><td role="cell">Margaret Waters</td><td role="cell">June 25, 1858</td><td role="cell">129 Market Street, Frederick</td><td role="cell">May 30, 1948</td><td class="sum" role="cell"><span>b. June 25, 1858, 129 Market Street, Frederick</span><span>d. May 30, 1948</span></td></tr>
+                        <tr role="row"><td role="cell">Samuel Waters</td><td role="cell">Sept. 18, 1860</td><td role="cell">129 Market Street, Frederick</td><td role="cell">April 19, 1949</td><td class="sum" role="cell"><span>b. Sept. 18, 1860, 129 Market Street, Frederick</span><span>d. April 19, 1949</span></td></tr>
+                        <tr role="row"><td role="cell">Sophie Elizabeth Lerch</td><td role="cell">1871</td><td role="cell"></td><td role="cell">1933</td><td class="sum" role="cell"><span>b. 1871</span><span>d. 1933</span></td></tr>
+                        <tr role="row"><td role="cell">Minnie Gertrude Waters</td><td role="cell">Dec. 13, 1862</td><td role="cell">129 Market Street, Frederick</td><td role="cell">March 14, 1937</td><td class="sum" role="cell"><span>b. Dec. 13, 1862, 129 Market Street, Frederick</span><span>d. March 14, 1937</span></td></tr>
+                        <tr role="row"><td role="cell">Charles H. Heffner</td><td role="cell">Nov. 6, 1865</td><td role="cell"></td><td role="cell">March 21, 1918</td><td class="sum" role="cell"><span>b. Nov. 6, 1865</span><span>d. March 21, 1918</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="card ex-card ex-ged">
+                  <h4>In the GEDCOM file</h4>
+                  <pre class="gedcom">0 @I041_7_GEN@ INDI
+1 NAME Samuel /Waters/
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">2 GIVN Samuel
+</span><span class="ged-more">2 SURN Waters
+</span><span class="ged-more">1 SEX M
+</span>1 BIRT
+2 DATE 18 SEP 1860
+2 PLAC Frederick, Maryland, United States
+1 DEAT
+2 DATE 19 APR 1949
+<span class="ged-gap" aria-hidden="true">⋮
+</span><span class="ged-more">1 FAMC @F037_20_GEN_037_21_GEN@
+</span><span class="ged-more">1 FAMS @F041_7_GEN_041_8_GEN@
+</span><span class="ged-more">1 NOTE Also called Sam in narrative. Two children.
+</span><span class="ged-more">1 NOTE Page 42: Only son of Horatio and Olivia Waters. Lived in Frederick all of his life.
+</span><mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 41</mark>
+<mark>1 SOUR @S1@</mark>
+<mark>2 PAGE 42</mark></pre>
+                  <p class="ged-note"><span class="ged-key" aria-hidden="true"></span>The highlighted lines cite the pages this person came from.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+        <!-- examples:end -->
+        <div class="ex-yours">
+          <h3>Have a book of your own?</h3>
+          <p>Upload a scanned PDF of it and get files like these. You see the price before you pay.</p>
+          <p><a class="button" href="https://app.book2tree.com/upload">Turn your book into a tree</a></p>
         </div>
       </div>
     </section>
@@ -377,7 +959,5 @@
       <p class="copy">© 2027 GeneFun, Inc.</p>
     </div>
   </footer>
-
-  <script src="assets/sample.js" defer></script>
 </body>
 </html>

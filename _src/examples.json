@@ -1,0 +1,104 @@
+[
+  {
+    "folder": "savage",
+    "file": "Savage-Genealogical-Dictionary",
+    "title": "A Genealogical Dictionary of the First Settlers of New England",
+    "by": "James Savage, 1860–1861, volumes 2 and 3",
+    "page": 240,
+    "person": "@I239_53_GEN@",
+    "picture_at": 5,
+    "alt": "A page of the dictionary: the Hopkins entries, with Stephen Hopkins of the Mayflower and his family.",
+    "scans": [["volume 2", "genealogicaldic02savarich"], ["volume 3", "genealogicaldic03savarich"]]
+  },
+  {
+    "folder": "hawley",
+    "file": "The-Hawley-Record",
+    "title": "The Hawley Record",
+    "by": "Elias S. Hawley, 1890",
+    "page": 232,
+    "person": "@I39_@",
+    "picture_at": 0,
+    "alt": "A page of the book in two columns: Hawley families with their children listed by number.",
+    "scans": [["", "hawleyrecord00hawl"]]
+  },
+  {
+    "folder": "paxton",
+    "file": "The-Paxtons",
+    "title": "The Paxtons: Their Origin in Scotland and Their Migrations",
+    "by": "W. M. Paxton, 1903",
+    "page": 214,
+    "person": "@IE0214_8_GEN@",
+    "picture_at": 64,
+    "alt": "A page of the book: Nathaniel Paxton’s children, each with a short paragraph.",
+    "scans": [["", "paxtonstheirorig00paxt"]]
+  },
+  {
+    "folder": "daniel",
+    "file": "Daniel-Families-of-the-Southern-States",
+    "title": "Daniel Families of the Southern States",
+    "by": "Charles Brunk Heinemann, 1949",
+    "page": 65,
+    "person": "@IB60@",
+    "picture_at": 72,
+    "living_left_out": true,
+    "alt": "A typed page of the book: a list of Daniel men who served in the Revolutionary War, with notes on each.",
+    "scans": [["", "danielfamiliesof00hein"]]
+  },
+  {
+    "folder": "keller",
+    "file": "The-Kellers-of-Hamilton-Township",
+    "title": "The Kellers of Hamilton Township",
+    "by": "David Henry Keller, 1922",
+    "page": 67,
+    "person": "@IA0049_12_GEN@",
+    "picture_at": 10,
+    "alt": "The first page of chapter 14, about the family of James and Nancy (Webb) Keller.",
+    "scans": [["", "kellersofhamilto00kell"]]
+  },
+  {
+    "folder": "weldin",
+    "file": "The-Weldin-Family-in-America",
+    "title": "History and Genealogy of the Weldin Family in America",
+    "by": "Lewis Cass Weldin, 1939",
+    "page": 48,
+    "person": "@IA148@",
+    "picture_at": 0,
+    "living_left_out": true,
+    "alt": "A typed page of the book: the children of Isaac, Richard and Jacob Weldin, with birth and death dates.",
+    "scans": [["", "historygenealogy00weld"]]
+  },
+  {
+    "folder": "jepson",
+    "file": "Descendants-of-John-Jepson",
+    "title": "A History and Genealogy of the Descendants of John Jepson",
+    "by": "Norton W. Jipson, 1917, with part of G. T. Ridlon’s Milliken family history, 1907",
+    "page": 27,
+    "person": "@IA27_4_GEN@",
+    "picture_at": 5,
+    "alt": "A page of the book: a Jepson family of Franklin, Kentucky, and the entry for Cassander L. Jepson.",
+    "scans": [["Jepson", "historygenealogy00jips"], ["Milliken", "historyoffamilie00ridl"]]
+  },
+  {
+    "folder": "dodge",
+    "file": "Ancestry-of-Nathan-Dane-Dodge",
+    "title": "Ancestry of Nathan Dane Dodge and of His Wife Sarah (Shepherd) Dodge",
+    "by": "Mary A. (Dodge) Parsons, 1896",
+    "page": 35,
+    "person": "@I035_11_GEN@",
+    "picture_at": 25,
+    "alt": "A page of the book: the Brown family of Hampton, New Hampshire, from John to Martha.",
+    "scans": [["", "ancestryofnathan1896pars"]]
+  },
+  {
+    "folder": "hogg",
+    "file": "Descendants-of-Samuel-Hogg",
+    "title": "The Descendants of Samuel Hogg of Wilmington, Delaware",
+    "by": "Mildred Hoge Richards, 1959",
+    "page": 41,
+    "person": "@I041_7_GEN@",
+    "picture_at": 2,
+    "living_left_out": true,
+    "alt": "A typed page of the book: Rachel Olivia Hogg, Horatio Waters and their six children.",
+    "scans": [["", "descendantsofsam00rich"]]
+  }
+]
