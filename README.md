@@ -9,8 +9,10 @@ says and why. `terms.html` holds the terms, refund policy and privacy terms; the
 - **Uploads:** the three "Turn your book into a tree" buttons go to the app, https://app.book2tree.com/upload, and "Sign in" goes to
   https://app.book2tree.com. Until the site opened, "Notify me" links went to the Google Form at
   https://forms.gle/DX1Hvcd5wsC8ZeZDA; its responses are in its linked Google Sheet.
-- **Example trees:** two links go to the app's list, https://app.book2tree.com/examples. It must be there before this
-  page is published.
+- **Example trees:** the app is to have a list of 10, at https://app.book2tree.com/examples. On 2026-12-31 it wasn't there
+  yet, and visitors landed on the sign-in page. So for now the link under the first button, and the button in "Look
+  through your tree online", go to "See an example" on this page. When the list is live, revert the commit that wrote
+  this line: that brings both links and their words back.
 - **The January sale ends by itself** (`assets/sale.js`). In February, take out what is marked `in-sale`, unwrap what is
   marked `after-sale`, and remove `assets/sale.js` and its rules in `assets/site.css`.
 - **Fonts are self-hosted** (`assets/fonts.css`, `assets/fonts/` with their OFL licenses), so
