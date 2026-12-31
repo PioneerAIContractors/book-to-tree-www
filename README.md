@@ -3,12 +3,10 @@
 The home page of book2tree (https://book2tree.com), served by GitHub Pages. `BRIEF.md` says what the page
 says and why. `terms.html` holds the terms, refund policy and privacy terms; the price is in both pages.
 
-- **Preview locally:** `python3 -m http.server 8000`, then open http://localhost:8000. Opening
-  `index.html` as a file shows everything except the sample excerpts, which are loaded from
-  `sample/`.
+- **Preview locally:** `python3 -m http.server 8000`, then open http://localhost:8000.
 - **Publish:** GitHub Pages deploys `main` / `(root)` on every push. The `CNAME` file holds the
   custom domain, book2tree.com; keep it, or Pages drops the domain.
-- **Uploads:** both "Turn your book into a tree" buttons go to the app, https://app.book2tree.com/upload, and "Sign in" goes to
+- **Uploads:** the three "Turn your book into a tree" buttons go to the app, https://app.book2tree.com/upload, and "Sign in" goes to
   https://app.book2tree.com. Until the site opened, "Notify me" links went to the Google Form at
   https://forms.gle/DX1Hvcd5wsC8ZeZDA; its responses are in its linked Google Sheet.
 - **Example trees:** two links go to the app's list, https://app.book2tree.com/examples. It must be there before this
@@ -26,27 +24,39 @@ says and why. `terms.html` holds the terms, refund policy and privacy terms; the
 The workbench, the app where a book's owner checks and fixes their family tree, is not here. Its code moved to the
 private repo `book-to-tree-app` on 2026-12-24 and is served at `app.book2tree.com`. This repo holds static pages only.
 
-## The sample
+## The examples
 
-`sample/` holds a real book processed end to end: the *Lineage Book of the National Society of
-Daughters of Founders and Patriots of America*, Volume III (1913). The files are `book.pdf`,
-`page.jpg` (the page shown on the site), `full-text.txt`, `extracted.csv`, `extracted-merged.csv`
-and `tree.ged`.
+"See an example" shows nine real books that our team reviewed, with files to download. (The app's example trees, above,
+are something else: trees to look around online.) The first book is open. The others are listed under it, and each opens
+where it is. `_src/examples.json` is the list, `examples/<folder>/` holds a book's files, and `_src/make_examples.py`
+writes the books into `index.html`, between its `examples:start` and `examples:end` markers.
 
-- **`tree.ged`'s dates were standardized by hand (2026-10-12)**, from `Sept. 2, 1803` to
-  `2 SEP 1803`. The export still writes dates as printed until
-  [book-to-tree#1181](https://github.com/PioneerAIContractors/book-to-tree/issues/1181) lands;
-  then regenerate `tree.ged` from a real export.
-- **The excerpts update themselves.** `assets/sample.js` reads the "See an example" rows and
-  GEDCOM record from those files. Set `data-page` on `#example` in `index.html` to the page number
-  (the CSV's `image` value) that `page.jpg` shows.
-- **The family-tree art does not.** It names the family on the sample page in three places:
+- **To add or change a book:** put its page picture and its five files in `examples/<folder>/`, edit
+  `_src/examples.json`, and run `python3 _src/make_examples.py`. The top of the script says what each field means.
+  Never edit the books in `index.html` by hand: the next run writes over them.
+- **Every number and excerpt on the page is read from the files people download,** so the two cannot disagree.
+- **Page numbers are the PDF's.** Page 240 of the PDF is `image` 240 in the spreadsheets and `PAGE 240` in the
+  GEDCOM file.
+- **Only books that are out of copyright.** The scans come from the Internet Archive, and each book links to its item
+  there. FamilySearch's own images must not be used: its terms don't allow them on another site.
+- **Left out of the spreadsheets and the trees:** people who are on no page of the book, and, in the three books less
+  than 100 years old (Daniel, Weldin and Hogg), anyone who may still be living. Do the same for a new book.
+- **Size:** the folder is about 286 MB, and it stays in git's history. GitHub refuses a file over 100 MB, and Pages
+  allows about 1 GB for the whole site.
+
+## The art's sample
+
+`sample/` holds the book the page's art was drawn from: the *Lineage Book of the National Society of
+Daughters of Founders and Patriots of America*, Volume III (1913). The page uses only `page.jpg` now. The other files
+there, and `assets/sample.js`, belong to the example that was on the page until December 2026, and nothing loads them.
+
+- **The art doesn't follow the files.** It names the family on that page in three places:
   1. **The hand-drawn SVG art** (the opening and the "head start" illustration). Edit `KIDS`,
      `FAMILY` and the circled line in `_src/gen_art_c.py`, then run `python3 _src/gen_art_c.py`.
      It rewrites only the marked SVG blocks in `index.html`.
   2. **The phone version of the opening art**, the `art-phone` block in `index.html`. Edit the
      couple and children by hand.
-  3. **The `alt` text** of both `page.jpg` images in `index.html`.
+  3. **The `alt` text** of the `page.jpg` image in `index.html`.
 
   Then rebuild the link-preview image (`assets/social-card.png`, which reuses that art):
   `python3 _src/make_social_card.py`.

@@ -153,10 +153,10 @@ a:hover { color: var(--terra-dark); }
 
 /* Phone-only pieces (shown in the max-width: 600px block below): the calmer art, the short
    lede, the one-line spreadsheet summary and the GEDCOM "⋮" gaps. */
-.art-phone, .lede-short, .ged-gap, #sample-rows td.sum { display: none; }
+.art-phone, .lede-short, .ged-gap, .ex-rows td.sum { display: none; }
 /* The hidden summary cell is each row's last child, so the Died column needs the
    last-column padding rule spelled out or the table's columns shift. */
-#sample-rows td:nth-child(4) { padding-right: 0; }
+.ex-rows td:nth-child(4) { padding-right: 0; }
 
 /* ---------- price ---------- */
 .price { padding: 30px; text-align: center; }
@@ -226,7 +226,12 @@ a:hover { color: var(--terra-dark); }
 .check-art .t-name { font-family: var(--sans); font-weight: 700; fill: var(--ink); }
 .check-art .t-note { font-family: var(--sans); font-weight: 400; fill: var(--soft); }
 
-/* example */
+/* examples: the first book open, the others listed under it, then the way to send in your own.
+   The books are written into index.html by _src/make_examples.py. */
+.ex-first > h3, .ex-more > h3 { text-align: center; font-size: 1.6rem; margin: 0 auto 8px; max-width: 24em; }
+.ex-by { color: var(--soft); margin: 0; }
+.ex-first > .ex-by { text-align: center; margin-bottom: 26px; }
+.ex-count { font-weight: 700; color: var(--sage-ink); white-space: nowrap; }
 .example-grid {
   display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; align-items: start;
 }
@@ -235,7 +240,36 @@ a:hover { color: var(--terra-dark); }
 .ex-page img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); }
 .ex-page figcaption { text-align: center; color: var(--soft); font-size: 0.95rem; margin-top: 10px; }
 .ex-card, .ex-dl { padding: 24px 24px 26px; min-width: 0; }
-.ex-card h3, .ex-dl h3 { margin-bottom: 14px; }
+.ex-card h4, .ex-dl h4 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.15; margin: 0 0 14px; }
+
+.ex-more { margin-top: 72px; }
+.ex-more > p { text-align: center; color: var(--soft); margin: 0 0 24px; }
+.ex-book + .ex-book { margin-top: 14px; }
+.ex-book summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 18px 24px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow-sm);
+}
+.ex-book summary::-webkit-details-marker { display: none; }
+.ex-book summary:focus-visible { border-radius: 18px; }
+.ex-title { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.2rem; line-height: 1.25; }
+.ex-name .ex-by { display: block; margin-top: 4px; line-height: 1.4; }
+.ex-see {
+  flex: none; color: var(--terra); font-weight: 700;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+}
+.ex-book summary:hover .ex-see { color: var(--terra-dark); }
+.when-open, .ex-book[open] .when-shut { display: none; }
+.ex-book[open] .when-open { display: inline; }
+.ex-book .example-grid { margin: 24px 0 40px; }
+
+.ex-yours {
+  margin-top: 56px; padding: 40px 32px 42px; text-align: center;
+  background: var(--sage-wash); border-radius: 32px;
+}
+.ex-yours h3 { font-size: 1.8rem; margin-bottom: 10px; }
+.ex-yours p { margin: 0; color: var(--soft); }
+.ex-yours p + p { margin-top: 22px; }
 
 .table-scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
@@ -248,7 +282,7 @@ td:first-child { font-weight: 700; }
 tbody tr:last-child td { border-bottom: 0; }
 
 .gedcom {
-  margin: 0; padding: 16px 18px; overflow-x: auto;
+  margin: 0; padding: 16px 18px; white-space: pre-wrap; overflow-wrap: anywhere;
   font-family: var(--mono); font-size: 0.82rem; line-height: 1.55;
   background: var(--cream-2); border-radius: 14px; color: var(--ink);
 }
@@ -270,6 +304,9 @@ tbody tr:last-child td { border-bottom: 0; }
   flex: none; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--sage-ink);
   background: var(--sage-pale); border-radius: 999px; padding: 3px 9px;
 }
+.dl-kind { flex: none; display: grid; justify-items: end; gap: 3px; }
+.dl-size { font-size: 0.85rem; font-weight: 400; color: var(--soft); white-space: nowrap; }
+.dl-note { margin: 14px 0 0; color: var(--soft); font-size: 0.9rem; line-height: 1.45; }
 
 /* questions */
 .faq { display: grid; gap: 14px; }
@@ -382,7 +419,16 @@ tbody tr:last-child td { border-bottom: 0; }
   .check-text { padding-left: 4px; padding-right: 4px; }
   .ex-card { padding: 20px 18px 22px; }
   .ex-page { padding: 12px 12px 10px; }
-  .ex-page img { aspect-ratio: 900 / 800; object-fit: cover; object-position: 50% 14%; }
+  .ex-page img { aspect-ratio: 900 / 800; object-fit: cover; object-position: 50% var(--at, 14%); }
+  .ex-first > h3, .ex-more > h3 { font-size: 1.4rem; }
+  .ex-dot { display: none; }
+  .ex-count { display: block; }
+  .ex-more { margin-top: 56px; }
+  .ex-book summary { display: block; padding: 16px 18px; }
+  .ex-see { display: inline-block; margin-top: 8px; }
+  .ex-book .example-grid { margin: 16px 0 32px; }
+  .ex-yours { margin-top: 44px; padding: 32px 18px 34px; border-radius: 24px; }
+  .ex-yours h3 { font-size: 1.5rem; }
   .gedcom { font-size: 0.84rem; padding: 14px; }
   .faq summary { padding: 12px 16px; font-size: 1rem; }
   .faq details p { padding: 0 16px 18px; }
@@ -390,16 +436,16 @@ tbody tr:last-child td { border-bottom: 0; }
   .closing-panel { padding: 36px 12px 40px; border-radius: 24px; }
 
   /* the spreadsheet excerpt: four people, each a name and one summary line */
-  #sample-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  #sample-rows, #sample-rows tbody, #sample-rows tr { display: block; }
-  #sample-rows tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
-  #sample-rows tr:first-child { padding-top: 0; }
-  #sample-rows tbody tr:nth-child(4) { border-bottom: 0; padding-bottom: 0; }
-  #sample-rows tbody tr:nth-child(n+5) { display: none; }
-  #sample-rows td { display: none; padding: 0; border: 0; white-space: normal; }
-  #sample-rows td:first-child { display: block; font-weight: 700; }
-  #sample-rows td.sum { display: block; color: var(--soft); font-size: 0.95rem; line-height: 1.45; }
-  #sample-rows td.sum span { display: block; }
+  .ex-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ex-rows, .ex-rows tbody, .ex-rows tr { display: block; }
+  .ex-rows tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .ex-rows tr:first-child { padding-top: 0; }
+  .ex-rows tbody tr:nth-child(4) { border-bottom: 0; padding-bottom: 0; }
+  .ex-rows tbody tr:nth-child(n+5) { display: none; }
+  .ex-rows td { display: none; padding: 0; border: 0; white-space: normal; }
+  .ex-rows td:first-child { display: block; font-weight: 700; }
+  .ex-rows td.sum { display: block; color: var(--soft); font-size: 0.95rem; line-height: 1.45; }
+  .ex-rows td.sum span { display: block; }
 
   /* calmer phone version: the art as page, couple, children; fewer boxes and ornaments */
   .lede-long { display: none; }
@@ -439,7 +485,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .outputs { gap: 0; }
   .output { background: none; box-shadow: none; border-radius: 0; padding: 20px 0; border-top: 1px solid var(--rule); }
   .output:last-child { border-bottom: 1px solid var(--rule); }
-  .ex-page, .ex-card, .ex-dl { box-shadow: none; border: 1px solid var(--rule); }
+  .ex-page, .ex-card, .ex-dl, .ex-book summary { box-shadow: none; border: 1px solid var(--rule); }
   .faq details { box-shadow: none; border: 1px solid var(--rule); }
   .panel { padding: 32px 18px; border-radius: 24px; box-shadow: none; border: 1px solid var(--rule); }
   .ged-more { display: none; }

@@ -78,6 +78,16 @@ Internal working notes. `_config.yml` keeps this file off the published site.
 - **Kept:** the book and its results for 64 days after paying (was 30), as the app does. Refunds stay at 30 days.
 - **Link-preview image:** its pill shows the price in place of the opening date.
 
+## Changed 2026-12-31, after the opening (supersedes the lines above where they differ)
+
+- **Examples:** nine real books take the place of the one sample in "See an example". The first is open, and a visitor
+  can open any of the others and download its files. README, "The examples", says how to change them. They are files to
+  download; the app's 10 example trees, linked before the price, are trees to look around online.
+- **What we say about them:** our team did review these nine, and the page says so. Right beside it, the page says that a
+  customer's own book comes as a first draft to check. Nowhere else does a page say our team checks anything.
+- **A third "Turn your book into a tree" button** stands under the examples, where a visitor has just seen what they
+  would get.
+
 ## Facts the page may rely on (checked against book-to-tree, 2026-10-06)
 
 - **Input:** a scanned PDF, meaning each page is an embedded image. A born-digital PDF with
