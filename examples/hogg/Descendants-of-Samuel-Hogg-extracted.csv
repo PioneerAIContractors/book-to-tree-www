@@ -1,0 +1,963 @@
+﻿image,id,level,relationship,child_number,name,inferred_surname,inferred_from_id,father_id,mother_id,sex,birth_date,birth_place,christening_date,christening_place,death_date,death_place,death_age,burial_date,burial_place,marriage_1_date,marriage_1_place,marriage_1_officiator,spouse_1_id,marriage_2_date,marriage_2_place,marriage_2_officiator,spouse_2_id,marriage_3_date,marriage_3_place,marriage_3_officiator,spouse_3_id,baptized_date,endowed_date,sealed_to_parents_date,sealed_to_spouse_date,notes
+9,009-1-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"American progenitor of the family; lived in Wilmington, Delaware, in the early eighteenth century; of Scottish origin."
+9,009-2-GEN,,,,Dellquist,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Author cited regarding the etymology of the name Hogg.
+9,009-3-GEN,,,,Hanna,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Author cited regarding the origin of the name Hogg.
+9,009-4-GEN,,,,"Mary, Queen of Scots",,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned regarding historical context (1558).
+9,009-5-GEN,,,,"Elizabeth, Queen of England",,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Reigned 1558-1603; mentioned regarding historical context.
+9,009-6-GEN,,,,James I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Sovereign of England (1603-1625); initiated Great Plantation in Ulster.
+9,009-7-GEN,,,,Henry II,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned regarding 12th century conquest of Ireland.
+9,009-8-GEN,,,,Henry VIII,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned regarding English authority over Ireland.
+10,010-1-GEN,,,,James I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Per page narrative: Protestant king who disapproved of the independence of the Scotch Irish.
+10,010-2-GEN,,,,Charles I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Per page narrative: (1625 - 1649). Showed favor to Catholics, under whom persecutions occurred until deposed."
+10,010-3-GEN,,,,Cromwell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Per page narrative: (1649 - 1658). Came to power after Charles I was deposed.
+10,010-4-GEN,,,,Charles II,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Per page narrative: (1660 - 1668). Resumed persecutions against Presbyterians.
+10,010-5-GEN,,,,William,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Per page narrative: Mentioned alongside Mary (""time of William and Mary"") and later as continuing confiscation of Irish land."
+10,010-6-GEN,,,,Mary,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Per page narrative: Mentioned alongside William (""time of William and Mary"")."
+11,011-1-GEN,,,,William Penn,,,011-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Grantee of Pennsylvania in 1681; landed in present New Castle, Delaware in 1682."
+11,011-2-GEN,,,,Admiral Penn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of William Penn; Crown owed debt to him.
+11,011-3-GEN,,,,James II,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Referred to as 'the Duke of York, later to become James II'."
+12,012-1-GEN,,,,George Hogg,,,,,M,,,,,1721,,,,,,,,,,,,,,,,,,,,,"Quaker of New Castle County, Delaware. Member of the assembly under Penn in 1696. Lived on north side of Christiana Creek. Died 1721."
+12,012-2-GEN,,,,Penn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in reference to assembly under Penn in 1696.
+12,012-3-GEN,,,,Samuel Hogg,,,,,M,about 1720,,,,about 1797,,,,Wilmington-Brandywine Cemetery,,,,,,,,,,,,,,,,,"Progenitor of the family of this sketch (1720 - 1797). Lived in Christiana Hundred, Delaware. Irish Presbyterian. Tallow chandler by trade."
+14,014-1-GEN,,,,Samuel Hogg,,,,,M,,,,,1797,,,,,,,,014-2-GEN,,,,,,,,,,,,,"Signed Oath of Allegiance of New Castle County in 1778 with mark 'S'. Taxable in Christiana Hundred in 1787. Real estate dealings 1794. Tallow chandler in Wilmington. Will written November 25, 1794."
+14,014-2-GEN,,wife,,Catherine,Hogg,014-3-GEN,,,F,,,,,,,,,,,,,014-1-GEN,,,,,,,,,,,,,Wife of Samuel Hogg.
+14,014-3-GEN,,,1,Samuel Hogg II,,,014-1-GEN,014-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Samuel and Catherine. Member of the Whig Battalion in Wilmington in 1778. Taxable in Christiana Hundred in 1787.
+14,014-4-GEN,,,2,Andrew,Hogg,014-1-GEN,014-1-GEN,014-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Samuel and Catherine. Member of the Whig Battalion in Wilmington in 1778. Taxable in Christiana Hundred in 1787.
+14,014-5-GEN,,,3,James,Hogg,014-1-GEN,014-1-GEN,014-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Youngest son of Samuel and Catherine. Worked as a chandler with his father. Chief heir and executor of Samuel's will.
+14,014-6-GEN,,,4,Eleanor,Hogg,014-1-GEN,014-1-GEN,014-2-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Samuel and Catherine.
+14,014-7-GEN,,,5,Catherine,Hogg,014-1-GEN,014-1-GEN,014-2-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Samuel and Catherine.
+14,014-8-GEN,,,,John Lea,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Officer assigned to secure signers of Oath of Allegiance in New Castle County, 1778."
+14,014-9-GEN,,,,Griffith Minshall,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mason; bought land from and sold land to Samuel Hogg in 1794.
+14,014-10-GEN,,,,James Broom,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Neighboring property owner on Shipley Street mentioned in 1794 land record.
+14,014-11-GEN,,,,John Porter,,,,,M,,,,,,,,,,,,,014-12-GEN,,,,,,,,,,,,,Sold property to Samuel Hogg prior to 1790.
+14,014-12-GEN,,wife,,Betty,Porter,014-11-GEN,,,F,,,,,before 1790,,,,,,,,014-11-GEN,,,,,,,,,,,,,Wife of John Porter; died before 1790.
+15,015-1-GEN,,,,Peter Harden,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Appraiser of estate.
+15,015-2-GEN,,,,William Clark,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Appraiser of estate.
+15,015-3-GEN,,wife,,Catherine Hogg,,,,,F,,,,,"August 22, 1796",,76,,Wilmington Brandywine Cemetery,,,,,,,,015-4-GEN,,,,,,,,,Wife of Samuel Hogg.
+15,015-4-GEN,,husband,,Samuel Hogg,,,,,M,,,,,1797,,77,,Wilmington Brandywine Cemetery,,,,015-3-GEN,,,,,,,,,,,,,"Will probated Oct 13, 1797."
+15,015-5-GEN,,,,Andrew Hogg,,,015-4-GEN,015-3-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Samuel and Catherine Hogg.
+15,015-6-GEN,,,,Samuel Hogg III,,,015-5-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of Andrew Hogg, grandson of Samuel Hogg."
+15,015-7-GEN,,,,Samuel Hogg II,,,015-4-GEN,015-3-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Samuel and Catherine Hogg.
+15,015-8-GEN,,,,John Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of Samuel Hogg II, grandson of Samuel Hogg."
+15,015-9-GEN,,,,Samuel Poak,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandson of Samuel Hogg.
+15,015-10-GEN,,,,Eleanor Lindsey,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Granddaughter of Samuel Hogg.
+15,015-11-GEN,,,,James Hogg,,,015-4-GEN,015-3-GEN,M,,,,,"August 25, 1844",,78,,Wilmington Brandywine Cemetery,,,,015-12-GEN,,,,,,,,,,,,,Son of Samuel and Catherine Hogg. Inherited real estate and personal property.
+15,015-12-GEN,,wife,,Elizabeth,Hogg,015-11-GEN,,,F,,,,,,,,,,,,,015-11-GEN,,,,,,,,,,,,,Wife of James Hogg.
+15,015-13-GEN,,,,Manning Parsons I.,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Great-great-grandson of Samuel Hogg. Described as 'the late'.
+16,016-1-GEN,,,,Samuel I,,,,,M,,,,,,,,,,,,,016-13-GEN,,,,,,,,,,,,,Progenitor; first Samuel. Will made in 1794.
+16,016-2-GEN,II,,,Samuel II,I,016-1-GEN,016-1-GEN,016-13-GEN,M,about 1742,,,,,,,,,"April 9, 1813",,,016-22-GEN,,,,,,,,,,,,,Served in Whig Batallion in 1778. Married 2nd Rebecca Baker.
+16,016-3-GEN,III,,,Andrew,I,016-1-GEN,016-1-GEN,016-13-GEN,M,about 1756,,,,,,,,,,,,,,,,,,,,,,,,,Served in Whig Batallion in 1778.
+16,016-4-GEN,,,,Samuel III,I,016-3-GEN,016-3-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Andrew.
+16,016-5-GEN,V,,,James I,,,016-1-GEN,016-13-GEN,M,1766,,,,1844,,,,,1795,,,016-25-GEN,,,,,,,,,,,,,Younger brother of Eleanor; third son of Samuel I.
+16,016-6-GEN,,,,Samuel Poak,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandson of Samuel I; willed five pounds by his grandfather.
+16,016-7-GEN,,,,Elianor Lindsey,,,,016-8-GEN,F,,,,,,,,,,before 1894,,,016-11-GEN,,,,,,,,,,,,,Granddaughter of Samuel I; married before 1794 (printed '1894'). Daughter of Eleanor.
+16,016-8-GEN,I,,,Eleanor,I,016-1-GEN,016-1-GEN,016-13-GEN,F,,,,,,,,,,,,,016-9-GEN,,,,,,,,,,,,,Older daughter of Samuel I.
+16,016-9-GEN,,,,Andrew McCall,,,,,M,,,,,,,,,,,,,016-8-GEN,,,,,,,,,,,,,Associated in financial dealings with James Hogg.
+16,016-10-GEN,,,,Samuel Lindsey,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Mill Creek Hundred.
+16,016-11-GEN,,,,Lindsey,,,016-10-GEN,,M,,,,,,,,,,before 1894,,,016-7-GEN,,,,,,,,,,,,,Son (or connection) of Samuel Lindsey of Mill Creek Hundred.
+16,016-12-GEN,IV,,,Catherine,I,016-1-GEN,016-1-GEN,016-13-GEN,F,,,,,,,,,,"September 21, 1789",,,016-14-GEN,,,,,,,,,,,,,Younger daughter of Samuel I.
+16,016-13-GEN,,,,Catherine Hogg,,,,,F,,,,,,,,,,,,,016-1-GEN,,,,,,,,,,,,,Wife of Samuel I.
+16,016-14-GEN,,,,Robert Polk,,,,,M,,,,,,,,,,"September 21, 1789",,,016-12-GEN,,,,,,,,,,,,,Of Wilmington.
+16,016-15-GEN,1,,1,John,I,016-2-GEN,016-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,016-16-GEN,2,,2,Samuel IV,I,016-2-GEN,016-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,016-17-GEN,3,,3,William,I,016-2-GEN,016-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Samuel II.
+16,016-18-GEN,4,,4,Robert E.,I,016-2-GEN,016-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,016-19-GEN,5,,5,James II,I,016-2-GEN,016-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,016-20-GEN,6,,6,Eliza Jane,,,016-2-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,016-21-GEN,7,,7,Maria,I,016-2-GEN,016-2-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,016-22-GEN,,2nd wife,,Rebecca Baker,,,,,F,,,,,,,,,,"April 9, 1813",,,016-2-GEN,,,,,,,,,,,,,Second wife of Samuel II.
+16,016-23-GEN,2,,2,William,I,016-3-GEN,016-3-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Andrew.
+16,016-24-GEN,1,,1,Samuel Polk,,,016-14-GEN,016-12-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,016-25-GEN,,,,Elizabeth Robinson,,,,,F,,,,,,,,,,1795,,,016-5-GEN,,,,,,,,,,,,,
+17,017-1-GEN,,,,Samuel Hogg I,,,,,M,1720,,,,1797,,,,,,,,,,,,,,,,,,,,,Head of family line (1720 - 1797).
+17,017-2-GEN,,,,Samuel II,I,017-1-GEN,017-1-GEN,,M,c. 1742,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-3-GEN,,,,Eleanor,I,017-1-GEN,017-1-GEN,,F,,,,,,,,,,,,,017-4-GEN,,,,,,,,,,,,,
+17,017-4-GEN,,,,Andrew McCall,,,,,M,,,,,,,,,,,,,017-3-GEN,,,,,,,,,,,,,
+17,017-5-GEN,,,,Catherine,I,017-1-GEN,017-1-GEN,,F,1720,,,,1796,,,,,,,,,,,,,,,,,,,,,Lifespan 1720 - 1796.
+17,017-6-GEN,,,,John,I,017-1-GEN,017-1-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-7-GEN,,,,Samuel IV,I,017-1-GEN,017-1-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-8-GEN,,,,William I,,,017-1-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-9-GEN,,,,Robert E.,I,017-1-GEN,017-1-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-10-GEN,,,,James II,I,017-1-GEN,017-1-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-11-GEN,,,,Eliza Jane,,,017-1-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-12-GEN,,,,Maria,I,017-1-GEN,017-1-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-13-GEN,,,,Andrew,I,017-1-GEN,017-1-GEN,,M,c. 1756,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-14-GEN,,,,Samuel III,I,017-1-GEN,017-1-GEN,,M,c. 1780,,,,,,,,,,,,,,,,,,,,,,,,,
+17,017-15-GEN,,,,James I,,,017-1-GEN,,M,1766,,,,,,,,,1795,,,017-16-GEN,,,,,,,,,,,,,
+17,017-16-GEN,,,,Elizabeth Robinson,,,,,F,,,,,,,,,,1795,,,017-15-GEN,,,,,,,,,,,,,
+17,017-17-GEN,,,,Catherine,I,017-1-GEN,017-1-GEN,,F,,,,,,,,,,1789,,,017-18-GEN,,,,,,,,,,,,,Married Robert Polk in 1789.
+17,017-18-GEN,,,,Robert Polk,,,,,M,,,,,,,,,,1789,,,017-17-GEN,,,,,,,,,,,,,
+17,017-19-GEN,,,,Samuel Polk,,,017-18-GEN,017-17-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,
+18,018-1-GEN,,,,Jeannette Eckman,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Quoted describing early Wilmington: 'Beginning about 1892 . . . our family lived in the outskirts...'
+18,018-2-GEN,,,,Samuel Hogg I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Father of Samuel and Andrew. Mentioned as Scotch-Irish origin, anti-British, would have been 58 years old in 1778."
+18,018-3-GEN,,,,Samuel,I,018-2-GEN,018-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Older son of Samuel Hogg I. Saw military service in North Division of Militia of Wilmington (second class), assumed to be Samuel II of the Whig Battalion formed in 1778."
+18,018-4-GEN,,,,Andrew,I,018-2-GEN,018-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Older son of Samuel Hogg I. Saw military service in North Division of Militia of Wilmington (eighth class).
+18,018-5-GEN,,,,Washington,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"General Washington, referenced in 'Washington's Army had entered Delaware and was encamped near Newport' (1777)."
+18,018-6-GEN,,,,Cornwallis,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Lord Cornwallis, referenced in 'advanced regiments of Cornwallis' army approached from Maryland' (1777)."
+19,019-1-GEN,,,,Margaret Hogg,,,,,F,,,,,,,,,,1744,,,019-2-GEN,,,,,,,,,,,,,Married John Johnstone in 1744.
+19,019-2-GEN,,,,John Johnstone,,,,,M,,,,,,,,,,1744,,,019-1-GEN,,,,,,,,,,,,,Married Margaret Hogg in 1744.
+19,019-3-GEN,,,,Mary Hogg,,,,,F,,,,,,,,,,1758,,,019-4-GEN,,,,,,,,,,,,,Married John Morton in 1758.
+19,019-4-GEN,,,,John Morton,,,,,M,,,,,,,,,,1758,,,019-3-GEN,,,,,,,,,,,,,Married Mary Hogg in 1758.
+19,019-5-GEN,,,,Thomas Hogg,,,,,M,,,,,,,,,,"March 2, 1775",,,019-6-GEN,,,,,,,,,,,,,"Married Catherine Helms on March 2, 1775."
+19,019-6-GEN,,,,Catherine Helms,,,,,F,1755,,,,1800,,45,,,"March 2, 1775",,,019-5-GEN,,,,,,,,,,,,,Wife of Thomas Hogg. Died in 1800 at 45 years of age.
+19,019-7-GEN,,,,John Hogg,,,019-5-GEN,019-6-GEN,M,,,,,,,,,,,,,,,,,,,,,,"October 13, 1776",,,,"Son of Thomas and Catherine Hogg, baptized October 13, 1776."
+19,019-8-GEN,,,,Samuel Hogg I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Referred to as Samuel I.
+19,019-9-GEN,,,,William Hugg (Hogg),,,,,M,,,,,,,,,,"March 26, 1749",Wilmington,,019-10-GEN,,,,,,,,,,,,,"Married Eleanor Clinton on March 26, 1749 in Wilmington."
+19,019-10-GEN,,,,Eleanor Clinton,,,,,F,,,,,,,,,,"March 26, 1749",Wilmington,,019-9-GEN,,,,,,,,,,,,,"Married William Hugg (Hogg) on March 26, 1749 in Wilmington."
+19,019-11-GEN,,,,Samuel Hogg II,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Referred to as Samuel II. Moved family to Cecil County in 1798 during yellow fever epidemic.
+19,019-12-GEN,,,,John Hogg,,,019-11-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Oldest son of Samuel II; became a victim of yellow fever.
+19,019-13-GEN,,,,Andrew Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Continued to live in Wilmington; descendants later moved to Cecil County.
+19,019-14-GEN,,,,James Hogg I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Younger brother of Andrew; continued to live in Wilmington. Two sons made their home in Elkton.
+20,020-1-GEN,,,,Samuel I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Samuel II and James.
+20,020-2-GEN,,,,James,I,020-1-GEN,020-1-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Samuel I.
+20,020-3-GEN,,,,Henry Pearce,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Commissioner in Cecil County in 1800.
+20,020-4-GEN,,,,Col. John Creswell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Commissioner in Cecil County in 1800.
+20,020-5-GEN,,,,William Alexander,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Commissioner in Cecil County in 1800.
+20,020-6-GEN,,,,Jacob Reynolds,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Commissioner in Cecil County in 1800.
+20,020-7-GEN,,,,Thomas Kean,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Estate sold in Wilmington in 1808.
+20,020-8-GEN,,,,Samuel Hogg II,,,020-1-GEN,,M,approximate birth date - 1742,,,,,,,,,,,,,,,,,,,,,,,,,Also referred to as Samuel II or Samuel Hogg. Married twice; first wife was mother of all 7 children.
+20,020-9-GEN,I,,,John,Hogg,020-8-GEN,020-8-GEN,,M,c. 1762,,,,1802,,,,,c. 1794,,,020-10-GEN,,,,,,,,,,,,,
+20,020-10-GEN,,,,Jane Robinson,,,,,F,1762,,,,"July 6, 1852",,,,,c. 1794,,,020-9-GEN,,,,,,,,,,,,,
+20,020-11-GEN,1,,1,Mary,Hogg,020-9-GEN,020-9-GEN,020-10-GEN,F,c. 1795,,,,,,,,,,,,,,,,,,,,,,,,,
+20,020-12-GEN,II,,,Samuel IV,Hogg,020-8-GEN,020-8-GEN,,M,c. 1764,,,,October 1832,,,,,,,,,,,,,,,,,,,,,Unmarried.
+20,020-13-GEN,III,,,William I,,,020-8-GEN,,M,c. 1770,,,,,,,,,,,,,,,,,,,,,,,,,
+21,021-1-GEN,IV,,,Robert E.,I,021-14-GEN,021-14-GEN,,M,1783,,,,,,,,,"April 9, 1829",Cecil County,Rev. Mr. Duke,021-3-GEN,,,,,,,,,,,,,In Third Company of Delaware Second Regiment in 1810. Had two sons and two daughters according to 1840 census.
+21,021-2-GEN,,,,Rev. Mr. Duke,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Officiated marriage of Robert E. and Catherine Purnell in Cecil County.
+21,021-3-GEN,,,,Catherine Purnell,,,,,F,,,,,,,,,,"April 9, 1829",Cecil County,Rev. Mr. Duke,021-1-GEN,,,,,,,,,,,,,
+21,021-4-GEN,V,,,James II,I,021-14-GEN,021-14-GEN,,M,,Cecil County,,,1887,Elkton,,,,,,,021-5-GEN,,,,,,,,,,,,,Gunner in the U. S. Navy. Had ten children.
+21,021-5-GEN,,,,Sarah Thomas,,,,,F,,,,,,,,,,,,,021-4-GEN,,,,,,,,,,,,,"Of Charleston, Md."
+21,021-6-GEN,1,,1,Caroline,I,021-4-GEN,021-4-GEN,021-5-GEN,F,1856,,,,1945,,,,,,,,021-7-GEN,,,,,,,,,,,,,The eldest child.
+21,021-7-GEN,,,,Frank Boulden,,,,,M,,,,,,,,,,,,,021-6-GEN,,,,,,,,,,,,,Of Chesapeake City.
+21,021-8-GEN,2,,2,Elizabeth,I,021-4-GEN,021-4-GEN,021-5-GEN,F,,,,,,,,,,,,,021-9-GEN,,,,,,,,,,,,,
+21,021-9-GEN,,,,John Banks,,,,,M,,,,,,,,,,,,,021-8-GEN,,,,,,,,,,,,,Of Chesapeake City.
+21,021-10-GEN,3,,3,Ernest,I,021-4-GEN,021-4-GEN,021-5-GEN,M,,,,,1949,,,,,,,,,,,,,,,,,,,,,
+21,021-11-GEN,VI,,,Eliza Jane,,,021-14-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+21,021-12-GEN,VII,,,Maria,I,021-14-GEN,021-14-GEN,,F,c. 1796,,,,,,,,,"December 29, 1814",,,021-13-GEN,,,,,,,,,,,,,
+21,021-13-GEN,,,,George Kidd,,,,,M,,,,,,,,,,"December 29, 1814",,,021-12-GEN,,,,,,,,,,,,,
+21,021-14-GEN,,,,Samuel II,I,021-21-GEN,021-21-GEN,,M,,,,,"November, 1826",,,,,"April 9, 1814",Cecil County,,021-15-GEN,,,,,,,,,,,,,"Proprietor of a store. Will written August 1, 1825 and probated December 11, 1826."
+21,021-15-GEN,,2nd wife,,Rebecca Baker,,,,,F,,,,,,,,,,"April 9, 1814",Cecil County,,021-14-GEN,,,,,,,,,,,,,
+21,021-16-GEN,,,,Mary,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Granddaughter of Samuel II.
+21,021-17-GEN,,,,Isabella Moore,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Niece of Samuel II.
+21,021-18-GEN,,,,Charlotte Baker,,,,021-15-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Rebecca Baker.
+21,021-19-GEN,I,,,John Hogg,,,021-14-GEN,,M,c. 1762,,,,1802,,,,,,Wilmington,,021-20-GEN,,,,,,,,,,,,,"Son of Samuel II, grandson of Samuel I."
+21,021-20-GEN,,,,Jane Robinson,,,021-24-GEN,021-25-GEN,F,1762,,,,1852,,,,,,Wilmington,,021-19-GEN,,,,,,,,,,,,,Daughter of John and Mary Robinson of the Borough of Wilmington.
+21,021-21-GEN,,,,Samuel I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandfather of John Hogg.
+21,021-22-GEN,,,,Samuel III,,,021-23-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Andrew; cousin of John Hogg.
+21,021-23-GEN,,,,Andrew,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Samuel III.
+21,021-24-GEN,,,,John Robinson,,,,,M,,,,,,,,,,,,,021-25-GEN,,,,,,,,,,,,,Of the Borough of Wilmington.
+21,021-25-GEN,,,,Mary Robinson,,,,,F,,,,,,,,,,,,,021-24-GEN,,,,,,,,,,,,,Of the Borough of Wilmington.
+21,021-26-GEN,,,,Elizabeth,Robinson,021-24-GEN,021-24-GEN,021-25-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Younger sister of Jane Robinson.
+22,022-1-GEN,,,,James Hogg I,,,,,M,,,,,,,,,,,,,022-3-GEN,,,,,,,,,,,,,"Uncle of John Hogg; about four years younger than he. Contributed three dollars on September 24, 1798."
+22,022-2-GEN,,,,John,Robinson,022-9-GEN,022-9-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of John Robinson.
+22,022-3-GEN,,,,Jane Robinson Hogg,,,022-9-GEN,022-10-GEN,F,1762,,,,"July 6, 1852",,ninety years,,,,,,022-1-GEN,,,,,,,,,,,,,Baker in Wilmington Directory of 1814; bought property at corner of Orange and Fourth Streets in 1806 and 1814; lower part of body paralyzed two years before death.
+22,022-4-GEN,,,,John Hogg,,,,,M,,,,,"between September 1 and November 2, 1802",Wilmington,,,,,,,,,,,,,,,,,,,,Died during yellow fever epidemic.
+22,022-5-GEN,,,,Andrew Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Gave twenty-seven pounds of beef on September 29, 1798."
+22,022-6-GEN,,,,Dr. John Vaughn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Wrote in newspapers of 1802 regarding yellow fever / autumnal fever.
+22,022-7-GEN,,,,Mary,,,,022-3-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Jane Robinson Hogg. Between 30 and 40 years of age in 1830 Census. Left a substantial sum by her grandfather in 1825.
+22,022-8-GEN,,,,Elizabeth Robinson Hogg,,,022-9-GEN,022-10-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of John Robinson.
+22,022-9-GEN,,,,John Robinson,,,,,M,,,,,,,,,,,,,022-10-GEN,,,,,,,,,,,,,"Street paver of Borough of Wilmington. Will made September 7, 1798 and probated November 17, 1798."
+22,022-10-GEN,,,,Mary,Robinson,022-9-GEN,,,F,,,,,,,,,,,,,022-9-GEN,,,,,,,,,,,,,Wife of John Robinson.
+23,023-1-GEN,,,,Mary,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Wife of named testator in 1798 will; died before March 5, 1816."
+23,023-2-GEN,,,,James Hogg,,,,,M,,,,,,,,,,,,,023-11-GEN,,,,,,,,,,,,,"Of the Borough of Wilmington, tallow chandler. Executor of 1798 will; heir in 1816."
+23,023-3-GEN,,,,"John Robinson, Sr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of heirs in 1816 indenture.
+23,023-4-GEN,,,,Jane Hogg,,,023-3-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Wilmington, Widow in 1816."
+23,023-5-GEN,,,,Mary Black,Robinson,023-3-GEN,023-3-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Wilmington, widow in 1816."
+23,023-6-GEN,,,,Joseph Robinson,,,023-3-GEN,,M,,,,,,,,,,,,,023-7-GEN,,,,,,,,,,,,,Of Philadelphia in 1816.
+23,023-7-GEN,,,,Anna,Robinson,023-6-GEN,,,F,,,,,,,,,,,,,023-6-GEN,,,,,,,,,,,,,Wife of Joseph Robinson in 1816.
+23,023-8-GEN,,,,Esther Serrans,Robinson,023-3-GEN,023-3-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Washington, D. C. in 1816."
+23,023-9-GEN,,,,Edward Dunn,,,,,M,,,,,,,,,,,,,023-10-GEN,,,,,,,,,,,,,"Of Sams Creek, Maryland in 1816."
+23,023-10-GEN,,,,Sarah,Robinson,023-3-GEN,023-3-GEN,,F,,,,,,,,,,,,,023-9-GEN,,,,,,,,,,,,,"Wife of Edward Dunn in 1816; heir of John Robinson, Sr."
+23,023-11-GEN,,,,Elizabeth,Robinson,023-3-GEN,023-3-GEN,,F,,,,,,,,,,,,,023-2-GEN,,,,,,,,,,,,,"Wife of James Hogg in 1816; heir of John Robinson, Sr."
+23,023-12-GEN,,,,John Robinson,,,023-3-GEN,,M,,,,,,,,,,,,,023-13-GEN,,,,,,,,,,,,,Of Baltimore in 1816.
+23,023-13-GEN,,,,Sarah,Robinson,023-12-GEN,,,F,,,,,,,,,,,,,023-12-GEN,,,,,,,,,,,,,Wife of John Robinson of Baltimore in 1816.
+23,023-14-GEN,,,,Thomas Morrison,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Purchased brick dwelling house and lot in 1816.
+23,023-15-GEN,,,,Samuel Hogg IV,,,023-16-GEN,,M,,,,,"October, 1832",,,,,,,,,,,,,,,,,,,,,"Died intestate October, 1832. Brother of James Hogg II."
+23,023-16-GEN,,,,Samuel Hogg II,,,023-17-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Cecil County, Maryland. Will probated abt 1826. Bought property in 1808. Prominent man in Cecil County."
+23,023-17-GEN,,,,Samuel Hogg I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestral line generation.
+23,023-18-GEN,,,,Joseph Dauphin,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Granted letters of administration upon Wilmington real estate.
+23,023-19-GEN,,,,James A. Bayard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Surety in bond of $2,000 for Joseph Dauphin."
+23,023-20-GEN,,,,Mary,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Granddaughter of Samuel Hogg II.
+23,023-21-GEN,,,,James Hogg II,,,023-16-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brought suit July 29, 1833 against other legatees; brother of Samuel Hogg IV."
+23,023-22-GEN,,,,Catherine Hogg,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Charlestown; dated will 1826, probated August 31, 1838."
+24,024-1-GEN,,,,Catherine Purnell,,,,,F,,,,,,,,,,1829,,,024-2-GEN,,,,,,,,,,,,,Also referred to as Catherine Hogg; married Robert E. Hogg in 1829.
+24,024-2-GEN,,,,Robert E. Hogg,,,024-3-GEN,,M,,,,,,,,,,1829,,,024-1-GEN,,,,,,,,,,,,,Fourth son of Samuel II.
+24,024-3-GEN,,,,Samuel Hogg II,,,024-25-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Also referred to as Samuel II.
+24,024-4-GEN,,,,Catherine Hogg,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Catherine of the will; mother of Mary and Thomas Burnsides.
+24,024-5-GEN,,,,Mary,Richardson,024-7-GEN,,024-4-GEN,F,,,,,"November 8, 1859",,in the thirty-ninth year of her age,,,,,,024-7-GEN,,,,,,,,,,,,,Daughter of Catherine Hogg; married William Thomas Richardson.
+24,024-6-GEN,,,,Thomas Burnsides,,,,024-4-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Catherine Hogg by an earlier marriage.
+24,024-7-GEN,,,,William Thomas Richardson,,,,024-4-GEN,M,,,,,,,,,,,,,024-5-GEN,,,,,,,,,,,,,"Married Mary, daughter of Catherine Hogg."
+24,024-8-GEN,,,,Laura,Richardson,024-7-GEN,024-7-GEN,024-5-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Mary and William Thomas Richardson.
+24,024-9-GEN,,,,Sue,Richardson,024-7-GEN,024-7-GEN,024-5-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Mary and William Thomas Richardson.
+24,024-10-GEN,,,,Ella,Richardson,024-7-GEN,024-7-GEN,024-5-GEN,F,,,,,,,,,,,,,024-12-GEN,,,,,,,,,,,,,Daughter of Mary and William Thomas Richardson; married Mr. Logan.
+24,024-11-GEN,,,,Katherine,Richardson,024-7-GEN,024-7-GEN,024-5-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Mary and William Thomas Richardson.
+24,024-12-GEN,,,,Mr. Logan,,,,,M,,,,,,,,,,,,,024-10-GEN,,,,,,,,,,,,,"Married Ella, daughter of Mary Richardson."
+24,024-13-GEN,,,,Mrs. William R. Logan,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter-in-law of Ella and Mr. Logan.
+24,024-14-GEN,,,,Mrs. John B. Astle,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Resident of Rising Sun, Cecil County; granddaughter of Caroline Olivia Hogg."
+24,024-15-GEN,,,,Caroline Olivia Hogg,,,,,F,,,,,,,,,,"July 7, 1858",Charlestown,,024-16-GEN,,,,,,,,,,,,,Grandmother of Mrs. John B. Astle; married John Thompson.
+24,024-16-GEN,,,,John Thompson,,,,,M,,,,,,,,,,"July 7, 1858",Charlestown,,024-15-GEN,,,,,,,,,,,,,Married Caroline Olivia Hogg.
+24,024-17-GEN,,,,George Kidd,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Married daughter of Samuel II.
+24,024-18-GEN,,,,William Hogg,,,,,M,about 1770,,,,,,,,,,,,,,,,,,,,,,,,,Identified as father of James III and William IV; also referenced as William I³ (son of Samuel Hogg II² or Andrew Hogg²).
+24,024-19-GEN,,,,James Hogg III,,,024-18-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Referenced in 1834 legal document in Wilmington as 'James, son of William'; brother of William Hogg (4)."
+24,024-20-GEN,,,,Elizabeth Robinson Hogg,,,,,F,,,,,,,,,,,,,024-21-GEN,,,,,,,,,,,,,Widow of James I.
+24,024-21-GEN,,,,James Hogg I,,,,,M,,,,,,,,,,,,,024-20-GEN,,,,,,,,,,,,,Husband of Elizabeth Robinson Hogg; grandfather of Mrs. Hallie Hogg Parsons.
+24,024-22-GEN,,,,William Hogg,,,024-18-GEN,,M,"October 3, 1803",,,,"December 3, 1867",,,,,"March 23, 1826",Cecil County,,024-23-GEN,,,,,,,,,,,,,"William Hogg ⁴ (William³, ², Samuel I¹). Prosperous farmer of Cecil County."
+24,024-23-GEN,,,,Jane Moffitt,,,,,F,"September 6, 1807",,,,"January 3, 1898",,,,,"March 23, 1826",Cecil County,,024-22-GEN,,,,,,,,,,,,,Also spelled Maffitt or Jane Moffitt Hogg. Lived in Baltimore after husband's death.
+24,024-24-GEN,,,,Andrew Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned as Andrew Hogg².
+24,024-25-GEN,,,,Samuel Hogg I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned as Samuel I¹.
+24,024-26-GEN,,,,Mrs. Hallie Hogg Parsons,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Writer's Aunt, granddaughter of James Hogg I."
+25,025-1-GEN,,wife,,Jane,Hogg,025-10-GEN,,,F,,,,,,,,,"Greenmount Cemetery, Baltimore",,,,025-2-GEN,,,,,,,,,,,,,Jane Moffett Hogg
+25,025-2-GEN,,husband,,William Hogg,,,,,M,,,,,,,,,"Greenmount Cemetery, Baltimore",,,,025-1-GEN,,,,,,,,,,,,,
+25,025-3-GEN,1,,1,Samuel,Hogg,025-2-GEN,025-2-GEN,025-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Travelled widely in Europe and in Asia
+25,025-4-GEN,1,,2,Hannah D.,Hogg,025-2-GEN,025-2-GEN,025-1-GEN,F,,,,,"April 14, 1896",,,,"Greenmount Cemetery, Baltimore",,,,,,,,,,,,,,,,,
+25,025-5-GEN,1,,3,Margaret J.,Hogg,025-2-GEN,025-2-GEN,025-1-GEN,F,1837,,,,"February 25, 1931",,,,"Greenmount Cemetery, Baltimore",,,,,,,,,,,,,,,,,Outlived the rest of her family
+25,025-6-GEN,1,,4,Mary A.,Hogg,025-2-GEN,025-2-GEN,025-1-GEN,F,1838,,,,1909,,,,"Greenmount Cemetery, Baltimore",,,,,,,,,,,,,,,,,
+25,025-7-GEN,,,,William,Hogg,025-2-GEN,025-2-GEN,025-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of William and Jane Hogg
+25,025-8-GEN,,,,Edgerton,Hogg,025-2-GEN,025-2-GEN,025-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of William and Jane Hogg
+25,025-9-GEN,,,,James,Hogg,025-2-GEN,025-2-GEN,025-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of William and Jane Hogg
+25,025-10-GEN,,,,Colonel Hogg,,,025-2-GEN,025-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of William and Jane Hogg; went west to live
+25,025-11-GEN,,,,Mary Waters,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Cousin of Margaret J. Hogg
+25,025-12-GEN,,,,William Hogg,,,,,M,1853,,,,1853,,stillborn,,"Greenmount Cemetery, Baltimore",,,,,,,,,,,,,,,,,Stillborn in 1853
+25,025-13-GEN,,,,J. C. Hogg,,,,,M,,,,,1853,,two and a half years,,"Greenmount Cemetery, Baltimore",,,,,,,,,,,,,,,,,
+25,025-14-GEN,,,,Jan P. Hogg,,,,,M,,,,,1877,,,,"Greenmount Cemetery, Baltimore",,,,,,,,,,,,,,,,,
+25,025-15-GEN,,,,Sophia M. Hogg,,,,,F,,,,,,,,,"Greenmount Cemetery, Baltimore",,,,,,,,,,,,,,,,,Body removed from Presbyterian Grounds
+25,025-16-GEN,,,,George Wall Hogg,,,,,M,,,,,,,,,"Greenmount Cemetery, Baltimore",,,,,,,,,,,,,,,,,Body removed from Presbyterian Grounds
+25,025-17-GEN,,,,Frederick G. Hogg,,,,,M,,,,,,,,,"Greenmount Cemetery, Baltimore",,,,,,,,,,,,,,,,,Body removed from Presbyterian Grounds
+25,025-18-GEN,,,,James Hogg III,,,,,M,1809,Maryland,,,"April 8, 1877",Baltimore,,,,,,,,,,,,,,,,,,,,"Son of William. Lineage: William3, 2, Samuel I1"
+25,025-19-GEN,,,,James I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Great Uncle of James Hogg III
+26,026-1-GEN,,,,James Hogg,,,026-5-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Also referred to as James III. Dealer in Foreign and Domestic Dry Goods at No. 64 Market Street, Wilmington (1853 directory). Described in real estate transaction as 'son of William'. Great uncle was James I. Died in Baltimore, buried from home of sister-in-law Jane Moffitt Hogg."
+26,026-2-GEN,,wife,,Elizabeth Robinson Hogg,,,,,F,,,,,,,,,,,,,026-3-GEN,,,,,,,,,,,,,"Widow of James I (who died 1844). Lived at No. 64 Market Street, Wilmington."
+26,026-3-GEN,,husband,,James Hogg I,,,,,M,,,,,1844,,,,,,,,026-2-GEN,,,,,,,,,,,,,Great uncle of James Hogg (James III). Died 1844.
+26,026-4-GEN,,,,Jane Moffitt Hogg,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Sister-in-law of James Hogg (James III) residing in Baltimore.
+26,026-5-GEN,,,,William,Hogg,026-1-GEN,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of James Hogg (James III).
+26,026-6-GEN,,,,Andrew Hogg,,,026-7-GEN,,M,about 1756,,,,,,,,,,,,,,,,,,,,,,,,,Son of Samuel Hogg I. Member of Whig Battalion 1778. Took Oath of Allegiance to State of Delaware in 1782. Taxable in Christiana Hundred 1787 and on assessment list about 1798.
+26,026-7-GEN,,,,Samuel Hogg I,,,,,M,,,,,1797,,,,,,,,,,,,,,,,,,,,,Father of Andrew Hogg and Samuel Hogg II. Died 1797 (will made 1794). Taxable in Christiana Hundred in 1787.
+26,026-8-GEN,,,,Samuel Hogg II,,,026-7-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brother of Andrew Hogg, son of Samuel Hogg I. Taxable in Christiana Hundred in 1787."
+26,026-9-GEN,,,,Samuel Hogg III,,,026-6-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of Andrew Hogg, grandson and namesake of Samuel Hogg I. Mentioned in grandfather's 1794 will."
+26,026-10-GEN,,,,Robert Armstrong,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Assessor for Christiana Hundred about 1798.
+27,027-1-GEN,,,,Andrew Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Butcher in Wilmington; signed mortgage to Jonathan Beeson on Jan 5, 1799. Wife had died by 1798. Brother of Samuel II."
+27,027-2-GEN,,,,Jonathan Beeson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Glazier of Brandywine Hundred; received mortgage from Andrew Hogg in 1799.
+27,027-3-GEN,,,,Samuel II,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother of Andrew Hogg; moved to Cecil County.
+27,027-4-GEN,,,1,Samuel III,Hogg,027-1-GEN,027-1-GEN,,M,about 1780,,,,"June 1, 1811",,,,,circa 1800,,,027-5-GEN,,,,,,,,,,,,,"Son of Andrew Hogg. Administrator of estate of father-in-law John Peach, Sr. in 1805. Served in Second Regiment, Delaware Militia, in 1808."
+27,027-5-GEN,,,,Mary Peach,,,027-6-GEN,,F,,,,,,,,,,circa 1800,,,027-4-GEN,,,,,,,,,,,,,"Daughter of John Peach, Sr.; wife of Samuel Hogg III."
+27,027-6-GEN,,,,"John Peach, Sr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Late of the Hundred and County of New Castle; estate administered 1805. Presumably a cabinet maker who made coffins. Father of John, Mary, Paul, and William."
+27,027-7-GEN,,,,Andrew McCall,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Uncle of Samuel III; security for bond in 1805.
+27,027-8-GEN,,,,James Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Uncle of Samuel III; security for bond in 1805. Mentioned in John Peach inventory.
+27,027-9-GEN,,,,"John Peach, Jr.",,,027-6-GEN,,M,,,,,1860,,eighty-nine years,,Old Swedes Cemetery,,,,,,,,,,,,,,,,,"Oldest son of John Peach, Sr.; co-administrator of father's estate."
+27,027-10-GEN,,,,Paul Peach,,,027-6-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of John Peach, Sr."
+27,027-11-GEN,,,,William Peach,,,027-6-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of John Peach, Sr."
+27,027-12-GEN,,,,Hezekiah Niles,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Publisher; mentioned in John Peach inventory.
+27,027-13-GEN,,,,Issac Stevenson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Surveyor and conveyancer; mentioned in John Peach inventory.
+27,027-14-GEN,,,,John Pogue,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in John Peach inventory.
+28,028-1-GEN,,,,William Hogg,,,028-5-GEN,,M,,,,,,,,,,"February 12, 1806",New Castle,,028-3-GEN,,,,,,,,,,,,,"Signed a marriage bond at New Castle on Feb 12, 1806. Probably a son of Andrew."
+28,028-2-GEN,,,,Hugh W. Richie,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Issued marriage license to William Hogg and Ellen Harrison on Feb 12, 1806 at New Castle."
+28,028-3-GEN,,,,Ellen Harrison,,,,,F,,,,,,,,,,"February 12, 1806",New Castle,,028-1-GEN,,,,,,,,,,,,,"Marriage bond signed Feb 12, 1806 at New Castle."
+28,028-4-GEN,,,,"William Hogg, carter",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Listed in the Wilmington City Directory of 1845.
+28,028-5-GEN,,,,Andrew,Hogg,028-1-GEN,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Probable father of William Hogg who married Ellen Harrison; older brother of James Hogg I.
+28,028-6-GEN,,,,William C. Hogg,,,028-4-GEN,,M,,,,,1849,Wilmington,thirty-eight,,,,,,,,,,,,,,,,,,,"Of Wilmington; died in 1849 at age 38 (Blue Hen's Chicken, 1849). May have been son of William Hogg, carter."
+28,028-7-GEN,,,,James Hogg I,,,028-8-GEN,,M,1766,region of present Wilmington,,,"August 25, 1844",,,,,"October 15, 1795",,,028-10-GEN,,,,,,,,,,,,,"Youngest son of Samuel I. Member of Delaware First Regiment under Captain Bail in 1799-1800. Lived at 31 Water Street, Wilmington in 1814. Served on committee of vigilance in 2nd district of Wilmington in War of 1812."
+28,028-8-GEN,,,,Samuel I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Father of James Hogg I, Samuel II, and Andrew."
+28,028-9-GEN,,,,Samuel II,I,028-8-GEN,028-8-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Older brother of James Hogg I; served in Whig Battalion during Revolutionary War.
+28,028-10-GEN,,,,Elizabeth Robinson,,,028-11-GEN,028-12-GEN,F,1780 or 1781,,,,,,,,,"October 15, 1795",,,028-7-GEN,,,,,,,,,,,,,"Daughter of John Robinson, Sr. of Wilmington. Mother of nine children."
+28,028-11-GEN,,,,"John Robinson, Sr.",,,,,M,,,,,1798,,,,,,,,028-12-GEN,,,,,,,,,,,,,Of Wilmington. Died in 1798; wife Mary and son-in-law James Hogg were executors.
+28,028-12-GEN,,,,Mary,Robinson,028-11-GEN,,,F,,,,,,,,,,,,,028-11-GEN,,,,,,,,,,,,,"Mother of Elizabeth Robinson; executor of husband John Robinson, Sr.'s estate in 1798."
+28,028-13-GEN,,,,Jane,Robinson,028-11-GEN,028-11-GEN,028-12-GEN,F,1762,,,,,,,,,,,,028-14-GEN,,,,,,,,,,,,,Older sister of Elizabeth Robinson; married John Hogg.
+28,028-14-GEN,,,,John Hogg,,,,,M,,,,,,,,,,,,,028-13-GEN,,,,,,,,,,,,,Nephew of James Hogg I; married Jane Robinson.
+28,028-15-GEN,,,,John Robinson,,,028-11-GEN,028-12-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother of Elizabeth; family tradition says he served in the War of 1812.
+28,028-16-GEN,,,,Samuel Robinson,,,028-7-GEN,028-10-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Evidently oldest of nine children of James Hogg and Elizabeth Robinson.
+28,028-17-GEN,,,,Captain Bail,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Captain of Delaware First Regiment in 1799 and 1800.
+28,028-18-GEN,,,,Major General Ross,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,British General who threatened invasion during War of 1812.
+29,029-1-GEN,,,,James Hogg,,,029-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Tallow chandler; served on borough council of Wilmington 1815-1819, 1821; manumitted slave Sarah in 1821; lost property on Water Street at sheriff's sale in 1829."
+29,029-2-GEN,,,,Samuel I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Father of James Hogg, Samuel II, and Eleanor; willed real estate and tallow chandlery on Water Street to James."
+29,029-3-GEN,,,,Andrew McCall,,,,,M,,,,,,,,,,,,,029-4-GEN,,,,,,,,,,,,,Husband of Eleanor Hogg; bought marsh meadow near Old Swedes Church with James Hogg.
+29,029-4-GEN,,,,Eleanor,I,029-2-GEN,029-2-GEN,,F,,,,,,,,,,,,,029-3-GEN,,,,,,,,,,,,,Sister of James Hogg; wife of Andrew McCall.
+29,029-5-GEN,,,,Sarah,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro slave manumitted by James Hogg on February 7, 1821; purchased from John Pogue."
+29,029-6-GEN,,,,John Pogue,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Sold slave Sarah to James Hogg prior to Feb 7, 1821."
+29,029-7-GEN,,,,Samuel II,I,029-2-GEN,029-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brother of James Hogg; of Cecil County, Maryland; willed slaves to his children."
+29,029-8-GEN,,,,Samuel Rudolph,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Secured court judgment against James Hogg leading to 1829 sheriff's sale.
+29,029-10-GEN,,,,John B. Porter,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Acquired James Hogg's property at sheriff's sale for $2,170 as attorney for William Thompson."
+29,029-11-GEN,,,,William Thompson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Purchased James Hogg's Water Street property via attorney John B. Porter in 1829.
+30,030-1-GEN,,,,James Hogg,,,,,M,,,,,1844,,,,,,,,030-2-GEN,,,,,,,,,,,,,James I (Samuel I). Died 1844.
+30,030-2-GEN,,,,Elizabeth Robinson Hogg,,,,,F,,,,,"March 15, 1856",,,,,,,,030-1-GEN,,,,,,,,,,,,,"Wife of James I. Will dated February 16, 1856, probated March 19, 1856. Had chronic gastritis for ten years before death."
+30,030-3-GEN,,,,James Hogg,,,030-4-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"James III, son of William. Dry goods merchant."
+30,030-4-GEN,,,,William,Hogg,030-3-GEN,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"William III, father of James III."
+30,030-5-GEN,1,,1,Samuel Robinson Hogg,,,030-1-GEN,030-2-GEN,M,"August 19, 1799",,,,"April, 1868",,,,,"June 14, 1825",,,030-6-GEN,"January 25, 1844",,,030-7-GEN,,,,,,,,,Executor of his mother's will.
+30,030-6-GEN,,1st wife,,Rachel Boulden,,,,,F,"February 16, 1804/5",,,,"January 30, 1839",,,,,"June 14, 1825",,,030-5-GEN,,,,,,,,,,,,,
+30,030-7-GEN,,2nd wife,,Barbara Kunkel Tice,,,,,F,"August 13, 1812",,,,"June 22, 1900",,,,,"January 25, 1844",,,030-5-GEN,,,,,,,,,,,,,
+30,030-8-GEN,2,,2,Ann Hogg,,,030-1-GEN,030-2-GEN,F,1802,,,,"September 3, 1892",,,,,,,,,,,,,,,,,,,,,Single.
+30,030-9-GEN,3,,3,Elizabeth Hogg,,,030-1-GEN,030-2-GEN,F,,,,,,,,,,,,,030-10-GEN,,,,,,,,,,,,,Also referred to as Elizabeth Cole.
+30,030-10-GEN,,,,Thomas Cole,,,,,M,,,,,,,,,,,,,030-9-GEN,,,,,,,,,,,,,
+30,030-11-GEN,4,,4,John Robinson Hogg,,,030-1-GEN,030-2-GEN,M,"May 5, 1805",,,,"May 28, 1888",,,,,"February 14, 1829",,,030-12-GEN,,,,,,,,,,,,,
+30,030-12-GEN,,,,Ann Boulden,,,,,F,1803,,,,"November 18, 1881",,,,,"February 14, 1829",,,030-11-GEN,,,,,,,,,,,,,
+30,030-13-GEN,5,,5,Mary Hogg,,,030-1-GEN,030-2-GEN,F,1811,,,,"August 2, 1892",,,,,,,,030-14-GEN,,,,,,,,,,,,,Also referred to as Margaret Jane McVay in prose.
+30,030-14-GEN,,,,McVay,,,,,M,,,,,,,,,,,,,030-13-GEN,,,,,,,,,,,,,
+30,030-15-GEN,6,,6,Thomas Robinson Hogg,,,030-1-GEN,030-2-GEN,M,c. 1812,,,,1887,,,,,,,,,,,,,,,,,,,,,
+30,030-16-GEN,7,,7,Robinson Hogg,,,030-1-GEN,030-2-GEN,M,1813,,,,1886,,,,,,,,030-17-GEN,,,,,,,,,,,,,
+30,030-17-GEN,,,,Ellen F.,Hogg,030-16-GEN,,,F,,,,,c. 1896,,,,,,,,030-16-GEN,,,,,,,,,,,,,
+30,030-18-GEN,8,,8,Margaret Jane Hogg,,,030-1-GEN,030-2-GEN,F,1818,,,,"April 29, 1902",,,,,,,,,,,,,,,,,,,,,Single.
+30,030-19-GEN,9,,9,Ellen Hogg,,,030-1-GEN,030-2-GEN,F,1819,,,,"August 5, 1899",,,,,,,,030-20-GEN,,,,,,,,,,,,,Also referred to as Ellen Ann Higgins.
+30,030-20-GEN,,,,James Higgins,,,,,M,,,,,,,,,,,,,030-19-GEN,,,,,,,,,,,,,
+31,031-1-GEN,,husband,,James Hogg,,,,,M,,,,,,,,,,,,,031-2-GEN,,,,,,,,,,,,,James Robinson Hogg in introductory sentence; also referenced as James I.
+31,031-2-GEN,,wife,,Elizabeth Robinson Hogg,,,,,F,,,,,,,,,,,,,031-1-GEN,,,,,,,,,,,,,Wife of James; maiden name Robinson.
+31,031-3-GEN,,,,Robinson Hogg,,,031-1-GEN,031-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of James and Elizabeth; suspected to have been christened James Robinson.
+31,031-4-GEN,,,,Samuel Robinson Hogg,,,031-1-GEN,031-2-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Oldest child of James and Elizabeth.
+31,031-5-GEN,,,,Ann,Hogg,031-1-GEN,031-1-GEN,031-2-GEN,F,1802,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of James I; remained single; lived in Wilmington.
+31,031-6-GEN,,,,Margaret Jane,Hogg,031-1-GEN,031-1-GEN,031-2-GEN,F,1818,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of James I; remained single; died in a Home for the Aged.
+31,031-7-GEN,,husband,,James Robinson Hogg,,,,,M,,,,,,,,,,,,,031-8-GEN,,,,,,,,,,,,,Nephew of Ann.
+31,031-8-GEN,,wife,,Mary Elizabeth Langley Hogg,,,,,F,,,,,,,,,,,,,031-7-GEN,,,,,,,,,,,,,Wife of James Robinson Hogg.
+31,031-9-GEN,,,,Elizabeth,Hogg,031-1-GEN,031-1-GEN,031-2-GEN,F,,,,,,,,,,,,,031-10-GEN,,,,,,,,,,,,,Daughter of James I; married Thomas Cole.
+31,031-10-GEN,,,,Thomas Cole,,,,,M,,,,,,,,,,,,,031-9-GEN,,,,,,,,,,,,,Husband of Elizabeth Hogg; son of a Wilmington house carpenter.
+31,031-11-GEN,,,1,Ann Elizabeth Cole,,,031-10-GEN,031-9-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Thomas Cole and Elizabeth Hogg.
+31,031-12-GEN,,,2,Sallie Cole,,,031-10-GEN,031-9-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Thomas Cole and Elizabeth Hogg.
+31,031-13-GEN,,,3,William Cole,,,031-10-GEN,031-9-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Thomas Cole and Elizabeth Hogg.
+31,031-14-GEN,,,,Mary Hogg,,,031-1-GEN,031-2-GEN,F,1811,,,,1892,,,,,,,,031-15-GEN,,,,,,,,,,,,,Daughter of James I; married McVay; operated dry goods store in Wilmington.
+31,031-15-GEN,,,,McVay,,,,,M,,,,,,,,,,,,,031-14-GEN,,,,,,,,,,,,,Husband of Mary Hogg.
+31,031-16-GEN,,,,William Blackburn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Tailor who had shop in 1862 at former residence of Mary McVay.
+31,031-17-GEN,,,,Ellen Hogg,,,031-1-GEN,031-2-GEN,F,1819,,,,1899,,,,,,,,031-18-GEN,,,,,,,,,,,,,Daughter of James I; wife of James Higgins.
+31,031-18-GEN,,,,James Higgins,,,,,M,,,,,,,,,,,,,031-17-GEN,,,,,,,,,,,,,Captain of a sailing vessel which was lost at sea.
+32,032-1-GEN,4,,4,John Robinson Hogg,,,032-2-GEN,,M,1805,,,,1888,,,,,"February 14, 1829",New Castle County,Reverend S. W. Prestman,032-5-GEN,,,,,,,,,,,,,"Surveyor for New Castle - Frenchtown Railroad, conductor, farmer in Elkton."
+32,032-2-GEN,,,,James Hogg,,,032-3-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of John Robinson Hogg (James I²).
+32,032-3-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandfather of John Robinson Hogg (Samuel I¹).
+32,032-4-GEN,,,,Reverend S. W. Prestman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Officiated marriage of John Robinson Hogg and Ann Boulden.
+32,032-5-GEN,,wife,,Ann Boulden,,,,,F,,,,,,,,,,"February 14, 1829",New Castle County,Reverend S. W. Prestman,032-1-GEN,,,,,,,,,,,,,Also referred to as Ann Hogg or Mrs. Hogg.
+32,032-6-GEN,,,,William Harrison,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Witness for marriage bond.
+32,032-7-GEN,,,,John Vernon,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Surety for marriage bond.
+32,032-8-GEN,,,,Rachel Boulden,,,,,F,,,,,,,,,,,,,032-9-GEN,,,,,,,,,,,,,"First wife of Samuel Robinson Hogg, cousin of Ann Boulden."
+32,032-9-GEN,,,,Samuel Robinson Hogg,,,,,M,,,,,,,,,,,,,032-8-GEN,,,,,,,,,,,,,Husband of Rachel Boulden.
+32,032-10-GEN,,,,Miss Mollie Ash,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Late genealogist of Cecil County.
+32,032-11-GEN,,,,John R. Jr.,Hogg,032-1-GEN,032-1-GEN,032-5-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ran farm for a while.
+32,032-12-GEN,,,,Martha,Hogg,032-1-GEN,032-1-GEN,032-5-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Sister of John R. Jr., ran farm for a while."
+32,032-13-GEN,,,,Mr. John Perkins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Provided information about the Hogg family.
+32,032-14-GEN,,,,Miss Emma,Hogg,032-1-GEN,032-1-GEN,032-5-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Youngest daughter of John Robinson Hogg.
+32,032-15-GEN,,,,Jefferson Davis,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Historical figure mentioned in connection with pictures buried in garden.
+32,032-16-GEN,,,,General Beauregard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Historical figure mentioned in connection with pictures buried in garden.
+32,032-17-GEN,,,,Samuel R.,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brother of John R. Hogg, of Frederick, staunch Northerner."
+32,032-18-GEN,,,,E. B. Foard,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"Merchant in Elkton from whom Mrs. Hogg bought groceries on August 17, 1837."
+33,033-1-GEN,1,,1,Martha B.,,,,033-5-GEN,F,1831 or '32,,,,"August 28, 1911",,,,,,,,,,,,,,,,,,,,,Child 1 mentioned on page.
+33,033-2-GEN,1,,2,John R. Jr.,,,,033-5-GEN,M,1837 or '38,,,,"September 17, 1912",,,,,,,,,,,,,,,,,,,,,Child 2 mentioned on page.
+33,033-3-GEN,1,,3,Anna,,,,033-5-GEN,F,1840 or '41,,,,"September 26, 1912",,,,,,,,,,,,,,,,,,,,,Child 3 mentioned on page.
+33,033-4-GEN,1,,4,Emma L.,,,,033-5-GEN,F,1849,,,,1924,,,,,,,,,,,,,,,,,,,,,"Youngest child of Ann Boulden Hogg. Will dated June 4, 1924."
+33,033-5-GEN,,,,Ann Boulden Hogg,,,,,F,,,,,1881,,,,,,,,,,,,,,,,,,,,,Mother of Emma. Will probated 1882.
+33,033-6-GEN,,,,Henry L. Comstock,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Executor of the will of Emma L. Hogg.
+33,033-7-GEN,,,,Thomas Robinson Hogg,,,033-8-GEN,,M,1812,,,,1889,,,,,1836,Baltimore,,033-10-GEN,,,,,,,,,,,,,"Per page narrative: dry goods store, carpenter, salesman, cabinet maker."
+33,033-8-GEN,,,,James I,,,033-9-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Thomas Robinson Hogg and Robinson Hogg.
+33,033-9-GEN,,,,Samuel I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandfather of Thomas Robinson Hogg and Robinson Hogg.
+33,033-10-GEN,,wife,,Ann Grove,,,,,F,,,,,,,,,,1836,Baltimore,,033-7-GEN,,,,,,,,,,,,,Married Thomas R. Hogg at Baltimore in 1836.
+33,033-11-GEN,1,,1,John Robinson Hogg,,,033-7-GEN,,M,,,,,"February 6, 1864",,eight months,,,,,,,,,,,,,,,,,,,Died at eight months of age at the residence on East Fourth Street.
+33,033-12-GEN,1,,2,Thomas Hammer Hogg,,,033-7-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,A popular railroad conductor.
+33,033-13-GEN,1,,3,Annie Hogg,,,033-7-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,
+33,033-14-GEN,,,,Robinson Hogg,,,033-8-GEN,,M,1813,,,,1886,,,,,,,,033-15-GEN,,,,,,,,,,,,,Thirty-seven years old in 1850 census.
+33,033-15-GEN,,wife,,Ellen F.,Hogg,033-14-GEN,,,F,,,,,,,,,,,,,033-14-GEN,,,,,,,,,,,,,Wife of Robinson Hogg. Probably died shortly after 1896.
+34,034-1-GEN,1,,1,James Robinson Hogg,,,,,M,1833,,,,,,,,,"December 25, 1859",,,034-2-GEN,,,,,,,,,,,,,"Census data showing him as seventeen years old in 1850 and forty-six in 1880. Laborer, grocer. Discharged at Wilmington in 1863 (Civil War)."
+34,034-2-GEN,,,,Mary Elizabeth Langley,,,,,F,,,,,,,,,,"December 25, 1859",,,034-1-GEN,,,,,,,,,,,,,Opened a dry goods store at her home. Married according to Asbury Church Records.
+34,034-3-GEN,,,,Elizabeth,Hogg,034-1-GEN,034-1-GEN,034-2-GEN,F,about 1866,,,,,,,,,,,,,,,,,,,,,,,,,Daughter born about 1866.
+34,034-4-GEN,,,,Ann Hogg,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Aunt of James Robinson Hogg. Lived with James at various times.
+34,034-5-GEN,2,,2,O. Hogg Robinson,,,,,M,,,,,1899,,,,,,,,,,,,,,,,,,,,,Died 1899 leaving a widow living on East 14th Street.
+34,034-6-GEN,3,,3,William R. Hogg,,,,,M,,,,,,,,,,,,,034-7-GEN,,,,,,,,,,,,,Car builder at Jackson and Sharp plant in 1896. Lived at home of Robinson Hogue 1885-1900.
+34,034-7-GEN,,,,Ida C.,Hogg,034-6-GEN,,,F,,,,,,,,,,,,,034-6-GEN,,,,,,,,,,,,,Wife of William R. Hogg.
+34,034-8-GEN,,,,Andrew C. Hogg,,,,,M,1865,,,,1896,,,,,,,,034-9-GEN,,,,,,,,,,,,,Lifespan 1865 - 1896. Engineer in Wilmington directories. Last to change name to Hogue in 1883-84.
+34,034-9-GEN,,,,Elizabeth,Hogg,034-10-GEN,,,F,,,,,,,,,,,,,034-8-GEN,,,,,,,,,,,,,Widow of Andrew C. Hogg listed in 1897 at 412 East 6th Street.
+34,034-10-GEN,,,,Thomas C.,Hogg,034-8-GEN,034-8-GEN,034-9-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Andrew C. and Elizabeth.
+34,034-11-GEN,,,,George H.,Hogg,034-8-GEN,034-8-GEN,034-9-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of Andrew C. and Elizabeth. Apprentice, then printer."
+34,034-13-GEN,,,,James I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestor mentioned as James I².
+34,034-14-GEN,,,,Andrew,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned as Andrew² (son of Samuel I¹).
+34,034-15-GEN,,,,William,,,034-14-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Andrew².
+34,034-16-GEN,,,,Margaret,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Member of Hogg family whose name appeared in Wilmington directories between 1873-1884.
+34,034-17-GEN,,,,Samuel I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Andrew².
+34,034-18-GEN,,,,Samuel II,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Samuel II², the first to leave to go to Maryland."
+34,034-19-GEN,,,,Samuel Robinson,,,034-13-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of James I².
+34,034-20-GEN,,,,John Robinson,,,034-13-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of James I².
+34,034-21-GEN,,,,James Hoge,,,034-19-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"James⁴, son of Samuel Robinson, changed his name legally to Hoge."
+35,035-1-GEN,,,,Samuel Robinson Hogg,,,035-2-GEN,,M,"August 19, 1799","Wilmington, Delaware",,,"April 1, 1868","Frederick, Maryland",,,Mt. Olivet Cemetery in Frederick,"June 11, 1825",Elkton,,035-5-GEN,"January 25, 1844",,,035-10-GEN,,,,,,,,,"Left Wilmington for Elkton, Cecil County, Maryland; later moved to Frederick City in 1831."
+35,035-2-GEN,,,,James Hogg,,,035-3-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Samuel Robinson Hogg per lineage annotation (James²).
+35,035-3-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandfather of Samuel Robinson Hogg per lineage annotation (Samuel¹).
+35,035-4-GEN,,,,John Hogg,,,035-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brother of Samuel Robinson Hogg; moved to Cecil County, Maryland."
+35,035-5-GEN,,1st wife,,Rachel Boulden,,,035-6-GEN,035-7-GEN,F,,,,,"January 30, 1839",,,,Mt. Olivet Cemetery in Frederick,"June 11, 1825",Elkton,,035-1-GEN,,,,,,,,,,,,,Daughter of William and Harriet Wallace Boulden. Mother of six daughters.
+35,035-6-GEN,,,,William Boulden,,,,,M,,,,,,,,,,,,,035-7-GEN,,,,,,,,,,,,,Lieutenant Colonel in the 49th Regiment during War of 1812.
+35,035-7-GEN,,,,Harriet Wallace,,,,,F,,,,,,,,,,,,,035-6-GEN,,,,,,,,,,,,,"Wife of William Boulden, mother of Rachel Boulden."
+35,035-8-GEN,,,,Ann Hogg,,,035-2-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Sister of Samuel Robinson Hogg; came from Wilmington to care for his children after Rachel's death.
+35,035-9-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Uncle of Samuel Robinson Hogg and John Hogg; commissioner of Cecil County by 1800.
+35,035-10-GEN,,2nd wife,,Barbara Kunkel Tice,,,035-11-GEN,,F,"August 13, 1812",,,,"June 22, 1900",Baltimore,,,,"January 25, 1844",,,035-1-GEN,,,,,,,,,,,,,Young widow who operated a candy shop and had two daughters prior to marrying Samuel R. Hogg.
+35,035-11-GEN,,,,John Kunkel,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Father of Barbara Kunkel; came to Frederick from Lancaster County, Pennsylvania."
+35,035-12-GEN,,,,John Kunkel,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Original immigrant ancestor of Barbara Kunkel's line; came from Germany in 1748 and settled in Lancaster.
+36,036-1-GEN,,,,Samuel Robinson Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"of Frederick, Maryland"
+37,037-1-GEN,,,,Richard Penn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Proprietor of the province of Pennsylvania.
+37,037-2-GEN,,,,Thomas Penn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Proprietor of the province of Pennsylvania.
+37,037-3-GEN,,,,John Kunkel,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Purchased land in PA. Six sons served in the Revolutionary War.
+37,037-4-GEN,,,,William Kunkel,,,037-3-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Barbara's grandfather; served in the Revolutionary War.
+37,037-5-GEN,,,,John Kunkel,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Barbara's father; light horseman in War of 1812.
+37,037-6-GEN,,,,Barbara Kunkel Hogg,,,037-5-GEN,,F,,,,,,,,,,,,,037-7-GEN,,,,037-13-GEN,,,,,,,,,
+37,037-7-GEN,,1st husband,,Henry N. Tice,,,,,M,,,,,,,,,,,,,037-6-GEN,,,,,,,,,,,,,First husband of Barbara Kunkel.
+37,037-8-GEN,,,,Ann Elizabeth Tice,,,037-7-GEN,037-6-GEN,F,1830,,,,1914,,,,,,,,037-9-GEN,,,,,,,,,,,,,
+37,037-9-GEN,,,,G. W. Truman Harley,,,,,M,1830,,,,1891,,,,,,,,037-8-GEN,,,,,,,,,,,,,
+37,037-10-GEN,,,,Ellen B. Tice,,,037-7-GEN,037-6-GEN,F,,,,,1894,,,,,,,,,,,,037-12-GEN,,,,,,,,,
+37,037-12-GEN,,2nd husband,,John A. Wile,,,,,M,,,,,1892,,,,,,,,037-10-GEN,,,,,,,,,,,,,
+37,037-13-GEN,,,,Samuel Robinson Hogg,,,,,M,,,,,,,,,,,,,037-14-GEN,,,,037-6-GEN,,,,,,,,,
+37,037-14-GEN,,,,Rachel Boulden Hogg,,,,,F,,,,,,,,,,,,,037-13-GEN,,,,,,,,,,,,,
+37,037-15-GEN,1,,1,Elizabeth Robinson Hogg,,,037-13-GEN,037-14-GEN,F,"March 22, 1826",,,,"June 3, 1902",,,,,,,,037-16-GEN,,,,,,,,,,,,,No children.
+37,037-16-GEN,,,,Ezra Doub,,,,,M,,,,,,,,,,,,,037-15-GEN,,,,,,,,,,,,,Death preceded wife's by some years.
+37,037-17-GEN,1,,2,Margaret Boulden Hogg,,,037-13-GEN,037-14-GEN,F,1828,,,,,,childhood,,,,,,,,,,,,,,,,,,,Died in childhood.
+37,037-18-GEN,1,,3,Mary Ann Hogg,,,037-13-GEN,037-14-GEN,F,1830,,,,,,childhood,,,,,,,,,,,,,,,,,,,Died in childhood.
+37,037-19-GEN,1,,4,Amelia Jane Hogg,,,037-13-GEN,037-14-GEN,F,"Dec. 29, 1832",,,,"Oct. 17, 1875",Church Home in Baltimore,,,,,,,,,,,,,,,,,,,,Single.
+37,037-20-GEN,1,,5,Rachel Olivia Hogg,,,037-13-GEN,037-14-GEN,F,March 1835,,,,1918,,,,,1857,,,037-21-GEN,,,,,,,,,,,,,One son and five daughters.
+37,037-21-GEN,,,,Horatio Waters,,,,,M,"Oct. 2, 1834",,,,"Jan. 24, 1900",,,,,1857,,,037-20-GEN,,,,,,,,,,,,,
+37,037-22-GEN,1,,6,Harriet Ann Hogg,,,037-13-GEN,037-14-GEN,F,"April 18, 1838",,,,"Aug. 17, 1920",,,,,"Nov. 3, 1863",,,037-23-GEN,,,,,,,,,,,,,Two sons.
+37,037-23-GEN,,,,Simon Parsons,,,,,M,"July 5, 1837",,,,"May 26, 1903",,,,,"Nov. 3, 1863",,,037-22-GEN,,,,,,,,,,,,,
+37,037-24-GEN,1,,7,James Thornton Hogg,,,037-13-GEN,037-6-GEN,M,"Feb. 5, 1846",,,,"July 28, 1915",,,,"Greenmount Cemetery, Baltimore","April 15, 1880",,,037-25-GEN,,,,,,,,,,,,,Two children.
+37,037-25-GEN,,,,Fannie Stead Dix,,,,,F,"Feb. 24, 1854",,,,"Dec. 24, 1902",,,,"Greenmount Cemetery, Baltimore","April 15, 1880",,,037-24-GEN,,,,,,,,,,,,,
+37,037-26-GEN,1,,8,John Kunkel Hogg,,,037-13-GEN,037-6-GEN,M,"Oct. 11, 1848",,,,"March 17, 1920",,,,"Mt. Olivet Cemetery, Frederick","Nov. 11, 1869",,,037-27-GEN,,,,,,,,,,,,,Two children.
+37,037-27-GEN,,,,Elizabeth Myers,,,,,F,"May 21, 1846",,,,"May 18, 1929",,,,"Mt. Olivet Cemetery, Frederick","Nov. 11, 1869",,,037-26-GEN,,,,,,,,,,,,,
+37,037-28-GEN,1,,9,Emma Hogg,,,037-13-GEN,037-6-GEN,F,"Dec. 16, 1849",,,,"Aug. 31, 1932",,,,"Mt. Olivet Cemetery, Frederick","Oct. 16, 1879",,,037-29-GEN,,,,,,,,,,,,,No children.
+37,037-29-GEN,,,,John Barke,,,,,M,,,,,1881,,,,,"Oct. 16, 1879",,,037-28-GEN,,,,,,,,,,,,,
+38,038-1-GEN,X,,,"Samuel R. Hogg, Jr.",,,038-3-GEN,038-8-GEN,M,"Feb. 25, 1855",,,,"Nov. 24, 1924",,,,"Mt. Olivet Cemetery, Frederick","Dec. 15, 1884",,,038-2-GEN,,,,,,,,,,,,,No children.
+38,038-2-GEN,,,,Marcella Virginia Parsons,,,,,F,"April 1, 1852",,,,"May 10, 1937",,,,"Mt. Olivet Cemetery, Frederick","Dec. 15, 1884",,,038-1-GEN,,,,,,,,,,,,,
+38,038-3-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,038-8-GEN,,,,,,,,,,,,,"Had ten children, eight lived to maturity, last five moved to Baltimore. Tallow chandler by trade, learned from his father. Issued 'Broadside' calling for mass meeting on March 26, 1861."
+38,038-4-GEN,,,,Simon Parsons,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Future son-in-law of Samuel Hogg; signed 'Broadside' for Union mass meeting March 26, 1861."
+38,038-5-GEN,,,,Governor Hicks,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Convened the Maryland legislature at Frederick City on April 24, 1861."
+38,038-6-GEN,,,,Lincoln,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,President of the United States; legislature sent committees to him in 1861.
+38,038-7-GEN,,,,Davis,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,President of the Confederacy; legislature sent committees to him in 1861.
+38,038-8-GEN,,,,Barbara,Hogg,038-1-GEN,,,F,,,,,,,,,,,,,038-3-GEN,,,,,,,,,,,,,Wife of Samuel Hogg; Kunkel family background; helped care for Federal and Confederate soldiers.
+39,039-1-GEN,,,,Jacob Bear,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-2-GEN,,,,R. Potts,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-3-GEN,,,,L. J. Brengle,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-4-GEN,,,,John Loats,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-5-GEN,,,,Chas E Trail,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-6-GEN,,,,Wm P Maulsby,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-7-GEN,,,,James Cooper,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-8-GEN,,,,Frederick Schley,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-9-GEN,,,,Grayson Eichelberger,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-10-GEN,,,,James Whitehill,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-11-GEN,,,,Edward Shriver,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-12-GEN,,,,Adam Wolfe,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-13-GEN,,,,Nicholas Whitmore,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-14-GEN,,,,Wm D Reese,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-15-GEN,,,,J W L Carty,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-16-GEN,,,,Basil Norris,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-17-GEN,,,,"W Tyler, Sr",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-18-GEN,,,,Jacob Markell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-19-GEN,,,,R Y Stokes,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-20-GEN,,,,John Schreiner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-21-GEN,,,,R H Macgill,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-22-GEN,,,,F L Storm,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-23-GEN,,,,Q B Tyler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-24-GEN,,,,Francis Markell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-25-GEN,,,,P M Englebrecht,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-26-GEN,,,,George Markell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-27-GEN,,,,Lewis Markell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-28-GEN,,,,Emanuel Mantz,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-29-GEN,,,,John Ramsburgh,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-30-GEN,,,,Jacob Knauff,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-31-GEN,,,,George A. Abbott,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-32-GEN,,,,John McPherson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-33-GEN,,,,Saml B. Preston,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-34-GEN,,,,Dewalt Williard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-35-GEN,,,,Samuel Carmack,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-36-GEN,,,,"J McPherson, of W",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-37-GEN,,,,Sebast'n Ramsburg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-38-GEN,,,,Jacob Grove,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-39-GEN,,,,Jacob Riehl,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-40-GEN,,,,John T. Green,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-41-GEN,,,,Hiram Schlosser,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-42-GEN,,,,Philip Cramer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-43-GEN,,,,Otho Norris,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-44-GEN,,,,J D Getzendanner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-45-GEN,,,,Ulysses Hobbs,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-46-GEN,,,,Charles Cole,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-47-GEN,,,,J A Simmons,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-48-GEN,,,,Frederick Keefer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-49-GEN,,,,Christian Steiner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-50-GEN,,,,Charles Lease,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-51-GEN,,,,James T Smith,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-52-GEN,,,,D C Winebrenner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-53-GEN,,,,James Hopwood,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-54-GEN,,,,Barney Fisher,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-55-GEN,,,,James Hergesheimer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-56-GEN,,,,Zephaniah Harrison,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-57-GEN,,,,A Gault,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-58-GEN,,,,Edward Buckey,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-59-GEN,,,,Thos M Holbrunner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-60-GEN,,,,John Mackechney,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-61-GEN,,,,Edward Sinn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-62-GEN,,,,Val S Brunner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-63-GEN,,,,Wm G Cole,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-64-GEN,,,,Tobias Haller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-65-GEN,,,,Jacob Himmell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-66-GEN,,,,John J Woodward,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-67-GEN,,,,L M Schaeffer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-68-GEN,,,,Wm G Schaeffer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-69-GEN,,,,M Keefer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-70-GEN,,,,T J McGill,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-71-GEN,,,,George Salmon,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-72-GEN,,,,Jonathan T. Wilson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-73-GEN,,,,William H. James,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-74-GEN,,,,Wm B Tabler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-75-GEN,,,,Wm. T. Gittings,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-76-GEN,,,,Isaac Keller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-77-GEN,,,,Wm T. Preston,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-78-GEN,,,,James Williamson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-79-GEN,,,,Wm. H. Derr,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-80-GEN,,,,John M Ebert,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-81-GEN,,,,William H. Grove,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-82-GEN,,,,David K. Schaeffer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-83-GEN,,,,Charles H Keefer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-84-GEN,,,,George W Cramer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-85-GEN,,,,Jacob Sahm,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-86-GEN,,,,Jacob Reifsnider,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-87-GEN,,,,Charles E Mealey,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-88-GEN,,,,Charles W Haller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-89-GEN,,,,Frederick Main,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-90-GEN,,,,Geo C Johnson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-91-GEN,,,,Charles Mantz,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-92-GEN,,,,E Y Goldsborough,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-93-GEN,,,,Samuel R Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-94-GEN,,,,Jacob Fox,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-95-GEN,,,,David Weaver,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-96-GEN,,,,Wm Johnston,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-97-GEN,,,,Edward Trail,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-98-GEN,,,,W G Moran,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-99-GEN,,,,Daniel Haller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-100-GEN,,,,George Engelbrecht,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-101-GEN,,,,Thomas M Markell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-102-GEN,,,,William T Haller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-103-GEN,,,,John E Sifford,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-104-GEN,,,,John Goldsborough,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-105-GEN,,,,George F Webster,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-106-GEN,,,,G W Delaplane,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-107-GEN,,,,Daniel Sweadner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-108-GEN,,,,E Albaugh,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-109-GEN,,,,George W. Ulrich,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-110-GEN,,,,Abraham Haff,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-111-GEN,,,,Charles E Albaugh,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-112-GEN,,,,D T Ronner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-113-GEN,,,,Andrew Boyd,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-114-GEN,,,,Hiram H. Mullen,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-115-GEN,,,,John H. Abbott,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-116-GEN,,,,W. Loehner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-117-GEN,,,,H. G. McPherson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-118-GEN,,,,William Stokes,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-119-GEN,,,,B. A Cunningham,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-120-GEN,,,,John H. Keller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-121-GEN,,,,James M. Harding,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-122-GEN,,,,Henry M. Nixdorff,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-123-GEN,,,,Henry B. Fessler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-124-GEN,,,,Samuel B. Ebert,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-125-GEN,,,,Chas E. Campbell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-126-GEN,,,,Philip H Sinn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-127-GEN,,,,Fairfax Schley,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-128-GEN,,,,Hiram M. Nusz,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-129-GEN,,,,John Fauble,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-130-GEN,,,,N. D. Hauer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-131-GEN,,,,John S. Burucker,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-132-GEN,,,,G. P. Ramsburg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-133-GEN,,,,John T. Moore,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-134-GEN,,,,Mason R. Marsh,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-135-GEN,,,,Lewis Meiltart,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-136-GEN,,,,Edward Young,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-137-GEN,,,,Ephraim Creager,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-138-GEN,,,,Spencer C Jones,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-139-GEN,,,,Grafton W Elliott,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-140-GEN,,,,John Poole,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-141-GEN,,,,Frederick Kehler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-142-GEN,,,,Jacob Detre,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-143-GEN,,,,Wilson R Boyd,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-144-GEN,,,,Erasmus West,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-145-GEN,,,,L A Scholl,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-146-GEN,,,,G R Kephart,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-147-GEN,,,,Daniel H Rohr,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-148-GEN,,,,George K Birely,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-149-GEN,,,,D W Brooks,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-150-GEN,,,,John Lyeth,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-151-GEN,,,,W Suman I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-152-GEN,,,,C T Albaugh,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-153-GEN,,,,John T Schley,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-154-GEN,,,,Isaiah Mealey,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-155-GEN,,,,John Sanner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-156-GEN,,,,George S Groshon,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-157-GEN,,,,John H Mumford,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-158-GEN,,,,Robert Boone,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-159-GEN,,,,"David Boyd, Sr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-160-GEN,,,,Levi Vanfossen,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-161-GEN,,,,Dennis Scholl,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-162-GEN,,,,William H. Brish,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-163-GEN,,,,Isacher Himbury,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-164-GEN,,,,William Higgins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-165-GEN,,,,Richard T. Dixon,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-166-GEN,,,,Lewis H. Dill,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-167-GEN,,,,John J. Suman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-168-GEN,,,,Grafton Fout,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-169-GEN,,,,George Metzger,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-170-GEN,,,,Adam Custard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-171-GEN,,,,G. W. Dertzbaugh,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-172-GEN,,,,T. E. Getzentanner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-173-GEN,,,,Benjamin Ebert,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-174-GEN,,,,H. F. Schindler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-175-GEN,,,,Samuel Haller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-176-GEN,,,,George W. Custard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-177-GEN,,,,N. B. Pitts,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-178-GEN,,,,Lewis H. Bennett,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-179-GEN,,,,P. Jefferson Hawman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-180-GEN,,,,Lloyd Dorsey,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-181-GEN,,,,Robert Shafer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-182-GEN,,,,George W. Summiers,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-183-GEN,,,,Henry C. Steiner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-184-GEN,,,,John J. Kantner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-185-GEN,,,,Lawrence Bentz,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-186-GEN,,,,Daniel A. Staley,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-187-GEN,,,,Anthony Kimmel,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-188-GEN,,,,Francis T. Rhodes,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-189-GEN,,,,George W. Derr,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-190-GEN,,,,Isaac P. Suman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-191-GEN,,,,George W. L. Bartgis,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-192-GEN,,,,John Wilson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-193-GEN,,,,George Gittinger,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-194-GEN,,,,James Bruner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-195-GEN,,,,H. K. Hilton,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-196-GEN,,,,Michael Englebrecht,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-197-GEN,,,,William Glessner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-198-GEN,,,,George Kantner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-199-GEN,,,,A. H. Hunt,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-200-GEN,,,,Thos. T. Cromwell,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-201-GEN,,,,W. R. Sanderson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-202-GEN,,,,W. J. Lynn Smith,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-203-GEN,,,,Simon Parsons,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-204-GEN,,,,Frederick Shipley,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-205-GEN,,,,Abraham Kemp,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-206-GEN,,,,George M. Tyler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-207-GEN,,,,Maurice Albaugh,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-208-GEN,,,,William T. Duvall,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-209-GEN,,,,Charles W. Eader,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-210-GEN,,,,Jacob Leilich,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-211-GEN,,,,Michael H. Haller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-212-GEN,,,,John Stimmel,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-213-GEN,,,,Charles W. Miller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-214-GEN,,,,Benjamin Routzahn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-215-GEN,,,,George D. Miller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-216-GEN,,,,A. P. Kessler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-217-GEN,,,,William H. Rice,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-218-GEN,,,,Henry A. Cole,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-219-GEN,,,,Jacob Ramsburg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-220-GEN,,,,George Buhrman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-221-GEN,,,,Henry C. Frazier,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-222-GEN,,,,William Mahony,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-223-GEN,,,,John H. Young,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-224-GEN,,,,B. G. Fitzhugh,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-225-GEN,,,,Henry Schley,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-226-GEN,,,,A. H. Reinhart,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-227-GEN,,,,Christian Woerner,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-228-GEN,,,,George Hoskins,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-229-GEN,,,,Daniel S. Loy,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-230-GEN,,,,William Dean,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-231-GEN,,,,W. H. C. Dean,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-232-GEN,,,,Josiah Harrison,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-233-GEN,,,,Conley Harrison,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-234-GEN,,,,Nicholas T. Haller,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-235-GEN,,,,J. M. Englebrecht,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-236-GEN,,,,James W. Phebus,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-237-GEN,,,,William Lorentz,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-238-GEN,,,,John T. Martin,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-239-GEN,,,,Henry Lorentz,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-240-GEN,,,,John Routzahn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-241-GEN,,,,Mathias Ahalt,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-242-GEN,,,,John Sifford,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-243-GEN,,,,Geo T. Williard,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-244-GEN,,,,Thomas Hooper,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-245-GEN,,,,John Cramer,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-246-GEN,,,,James W. Houck,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-247-GEN,,,,J George Sinn,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-248-GEN,,,,J. R. Marken,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-249-GEN,,,,John Hooper,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-250-GEN,,,,William Hooper,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-251-GEN,,,,James Hooper,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-252-GEN,,,,W. H. R. Kelly,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-253-GEN,,,,O. F. Butler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-254-GEN,,,,Gideon Bantz,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-255-GEN,,,,David Kenega,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-256-GEN,,,,Upton Buheman,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-257-GEN,,,,W. L. Hays,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-258-GEN,,,,A. E. Smith,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-259-GEN,,,,Clark Eldridge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-260-GEN,,,,M. G. Arnold,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-261-GEN,,,,Hanson L C Green,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-262-GEN,,,,J. J. Moran,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-263-GEN,,,,George R. Dennis,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-264-GEN,,,,Dr. J. Boone,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-265-GEN,,,,"L. A. Brengle, Jr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-266-GEN,,,,G. J. Doll,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-267-GEN,,,,Isaac Wisong,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+39,039-268-GEN,,,,"T. M. Morgan, jr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Signatory of Union Mass Convention invitation.
+40,040-1-GEN,,,,Barbara,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Sent her step-daughter, Hallie, to the Presbyterian Church with food for soldiers."
+40,040-2-GEN,,,,Hallie,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Step-daughter of Barbara.
+40,040-3-GEN,,,,James,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,A boy of sixteen years who walked into a meeting of Federal generals.
+40,040-4-GEN,,,,General McClelland,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Federal general studying maps.
+40,040-5-GEN,,,,General Reno,,,,,M,,,,,"September 14, 1862",Battle of South Mountain near Frederick,,,,,,,,,,,,,,,,,,,,Federal general killed at the Battle of South Mountain.
+40,040-6-GEN,,,,Samuel Robinson Hogg,,,,,M,,"Wilmington, Del.",,,"April, 1868",,,,,,,,,,,,,,,,,,,,,"Resided at Elkton, Md., came to Frederick City in 1831. Ruling elder in the Frederick Presbyterian Church."
+41,041-1-GEN,,,,Rachel Olivia Hogg,,,041-2-GEN,041-3-GEN,F,"March, 1835",Frederick,,,,,,,,1857,,,041-5-GEN,,,,,,,,,,,,,Fifth daughter of Samuel Robinson Hogg and Rachel Boulden Hogg. Called Levie at home.
+41,041-2-GEN,,,,Samuel Robinson Hogg,,,,,M,,,,,,,,,,,,,041-3-GEN,,,,041-4-GEN,,,,,,,,,
+41,041-3-GEN,,,,Rachel Boulden Hogg,,,,,F,,,,,,,,,,,,,041-2-GEN,,,,,,,,,,,,,Died when daughter Rachel Olivia was 4 years old (abt 1839).
+41,041-4-GEN,,,,Barbara Tice,,,,,F,,,,,,,,,,,,,041-2-GEN,,,,,,,,,,,,,Married Samuel Robinson Hogg when Levie was 9.
+41,041-5-GEN,,,,Horatio Waters,,,,,M,,,,,,,,,,1857,,,041-1-GEN,,,,,,,,,,,,,Educated at Frederick College.
+41,041-6-GEN,1,,1,Margaret Waters,,,041-5-GEN,041-1-GEN,F,"June 25, 1858","129 Market Street, Frederick",,,"May 30, 1948",,,,,,,,,,,,,,,,,,,,,Unmarried. Also called Maggie.
+41,041-7-GEN,1,,2,Samuel Waters,,,041-5-GEN,041-1-GEN,M,"Sept. 18, 1860","129 Market Street, Frederick",,,"April 19, 1949",,,,,"April 6, 1893",,,041-8-GEN,,,,,,,,,,,,,Also called Sam in narrative. Two children.
+41,041-8-GEN,,,,Sophie Elizabeth Lerch,,,,,F,1871,,,,1933,,,,,"April 6, 1893",,,041-7-GEN,,,,,,,,,,,,,
+41,041-9-GEN,1,,3,Minnie Gertrude Waters,,,041-5-GEN,041-1-GEN,F,"Dec. 13, 1862","129 Market Street, Frederick",,,"March 14, 1937",,,,,,,,041-10-GEN,,,,,,,,,,,,,No children.
+41,041-10-GEN,,,,Charles H. Heffner,,,,,M,"Nov. 6, 1865",,,,"March 21, 1918",,,,,,,,041-9-GEN,,,,,,,,,,,,,
+41,041-11-GEN,1,,4,Sarah Kate Waters,,,041-5-GEN,041-1-GEN,F,"May 7, 1865","129 Market Street, Frederick",,,"Jan. 18, 1946",,,,,,,,,,,,,,,,,,,,,Unmarried. Referred to as Kate in narrative.
+41,041-12-GEN,1,,5,Mary M. Waters,,,041-5-GEN,041-1-GEN,F,"July 27, 1867","129 Market Street, Frederick",,,"July 13, 1954",,,,,,,,,,,,,,,,,,,,,Unmarried.
+41,041-13-GEN,1,,6,Hallie Ann Waters,,,041-5-GEN,041-1-GEN,F,"April 18, 1870","129 Market Street, Frederick",,,"March 9, 1953",,,,,"March 30, 1896",,,041-14-GEN,,,,,,,,,,,,,Referred to as Harriet Ann in text. Moved to Hagerstown after her marriage. Five children.
+41,041-14-GEN,,,,Jacob M. Wilhide,,,,,M,"April 20, 1872",,,,"Aug. 14, 1956",,,,,"March 30, 1896",,,041-13-GEN,,,,,,,,,,,,,
+42,042-1-GEN,,,,Mary,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Employed for thirty-seven years as a sales lady for the Walker-Bennett Co.
+42,042-2-GEN,,,,Minnie,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Lived in the Heffner home.
+42,042-3-GEN,,,,Samuel Waters,,,042-4-GEN,042-5-GEN,M,,,,,,,,,,"April 6, 1893",,,042-6-GEN,,,,,,,,,,,,,Only son of Horatio and Olivia Waters. Lived in Frederick all of his life.
+42,042-4-GEN,,,,Horatio Waters,,,,,M,,,,,,,,,,,,,042-5-GEN,,,,,,,,,,,,,Father of Samuel Waters.
+42,042-5-GEN,,,,Olivia Waters,,,,,F,,,,,,,,,,,,,042-4-GEN,,,,,,,,,,,,,Mother of Samuel Waters.
+42,042-6-GEN,,,,Sophie Lerch,,,,,F,,,,,1933,,,,,"April 6, 1893",,,042-3-GEN,,,,,,,,,,,,,Also referred to as Sophie Lerch Waters.
+42,042-7-GEN,1,,1,Ethel Sherman Waters,,,042-3-GEN,042-6-GEN,F,"Jan. 2, 1894",Frederick,,,"June 27, 1958",,,,,"Jan. 16, 1923",,,042-8-GEN,,,,,,,,,,,,,"Attended Hood College, graduated 1913. Commercial artist. Death resulted from lung cancer. No children."
+42,042-8-GEN,,,,Harry Castle,,,,,M,"June 3, 1887",,,,,,,,,"Jan. 16, 1923",,,042-7-GEN,,,,,,,,,,,,,Collector of water rents for the city of Frederick.
+42,042-10-GEN,,,,Agnes Nolan Power,,,,,F,"June 17, 1899",,,,,,,,,"Nov. 5, 1924",,,,,,,,,,,,,,,,Also referred to as Nolan Waters. Attended Immaculate Conception School and St. Mary's of the Woods.
+43,043-1-GEN,,,,Shirley Imogene Perkins,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Married 25, 1955."
+43,043-2-GEN,,,,Hallie Ann Waters,,,043-4-GEN,043-3-GEN,F,,,,,,,,,,1897,,,043-5-GEN,,,,,,,,,,,,,Youngest child of Olivia and Horatio Waters.
+43,043-3-GEN,,,,Olivia Waters,,,,,F,,,,,,,,,,,,,043-4-GEN,,,,,,,,,,,,,
+43,043-4-GEN,,,,Horatio Waters,,,,,M,,,,,,,,,,,,,043-3-GEN,,,,,,,,,,,,,
+43,043-5-GEN,,,,Jacob M. Wilhide,,,,,M,,,,,,,,,,1897,,,043-2-GEN,,,,,,,,,,,,,Candy manufacturer of Hagerstown.
+43,043-6-GEN,1,,1,Olivia Wilhide,,,043-5-GEN,043-2-GEN,F,"July 5, 1897",,,,,,,,,,,,043-7-GEN,,,,,,,,,,,,,Secretary to a physician in Hagerstown.
+43,043-7-GEN,,,,Charles William Martz,,,,,M,"Feb. 9, 1895",,,,"Dec. 2, 1925",,,,,,,,043-6-GEN,,,,,,,,,,,,,Electrician in Hagerstown.
+43,043-12-GEN,2,,2,Horatio Waters Wilhide,,,043-5-GEN,043-2-GEN,M,"Oct. 12, 1899",,,,,,,,,,,,043-13-GEN,,,,,,,,,,,,,In electrical business in Hagerstown.
+43,043-13-GEN,,,,Nellie Emert,,,,,F,"Aug. 26, 1904",,,,,,,,,,,,043-12-GEN,,,,,,,,,,,,,
+43,043-14-GEN,3,,3,O. Milton Wilhide,,,043-5-GEN,043-2-GEN,M,"Feb. 24, 1901",,,,,,,,,,,,043-15-GEN,,,,,,,,,,,,,
+43,043-15-GEN,,,,Helen Boyd,,,,,F,"Aug. 31, 1911",,,,,,,,,,,,043-14-GEN,,,,,,,,,,,,,
+43,043-18-GEN,,1st wife,,Mary Harbaugh,,,,,F,"June 6, 1913",,,,,,,,,,,,,,,,,,,,,,,,,
+43,043-20-GEN,,2nd wife,,Gale Gsell,,,,,F,"Sept. 10, 1910",,,,,,,,,"Oct. 21, 1957",,,,,,,,,,,,,,,,
+44,044-1-GEN,5,,,Dorothy Evelyn Wilhide,,,,,F,"June 30, 1915",,,,,,,,,,,,044-2-GEN,,,,,"May 14, 1957",,,044-5-GEN,,,,,m. first Edward Lease; m. second William Mundy; m. third Bryant C. Harget
+44,044-2-GEN,,husband,,Edward Lease,,,,,M,"June 30, 1916",,,,,,,,,,,,044-1-GEN,,,,,,,,,,,,,First husband of Dorothy Evelyn Wilhide
+44,044-5-GEN,,husband,,Bryant C. Harget,,,,,M,Oct. 1901,,,,,,,,,"May 14, 1957",,,044-1-GEN,,,,,,,,,,,,,Third husband of Dorothy Evelyn Wilhide
+44,044-9-GEN,,,,Harriet Ann Hogg VI,,,,,F,"April 18, 1838","Frederick, Maryland",,,"August 17, 1920",Baltimore,,,,"November 3, 1863","Frederick, Maryland",,044-13-GEN,,,,,,,,,,,,,"Lineage given: (Samuel Robinson³, James², Samuel¹). Also referred to as Hallie and Harriet Ann Parsons."
+44,044-10-GEN,,,,Samuel Robinson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestor of Harriet Ann Hogg VI
+44,044-11-GEN,,,,Mason Parsons,,,,,M,,,,,,,,,,,,,044-12-GEN,,,,,,,,,,,,,Father of Simon Parsons
+44,044-12-GEN,,,,Charlotte McGilbert Parsons,,,,,F,,,,,,,,,,,,,044-11-GEN,,,,,,,,,,,,,Mother of Simon Parsons
+44,044-13-GEN,,husband,,Simon Parsons,,,044-11-GEN,044-12-GEN,M,,,,,,,,,,"November 3, 1863","Frederick, Maryland",,044-9-GEN,,,,,,,,,,,,,Trustee of Frederick Presbyterian Church (1876). Signed Broadside in March 1861.
+44,044-14-GEN,I,,1,Archer Jennings Parsons,,,044-13-GEN,044-9-GEN,M,Feb. 1866,,,,"May 4, 1947",,,,,"Nov. 30, 1892",,,044-15-GEN,"Dec. 14, 1929",,,044-17-GEN,,,,,,,,,Also referred to as Archer Parsons and Arch. In dry goods business.
+44,044-15-GEN,,1st wife,,Nettie Beck,,,044-18-GEN,044-19-GEN,F,1864,,,,"Oct. 6, 1928",,,,,"Nov. 30, 1892",,,044-14-GEN,,,,,,,,,,,,,Daughter of Franklin and Elizabeth Beck. Also referred to as Nettie Parsons.
+44,044-16-GEN,1,,1,Annette Jennings Parsons,,,044-14-GEN,044-15-GEN,F,"March 11, 1895",,,,"March 26, 1903",,,,,,,,,,,,,,,,,,,,,"Died two months before the death of her grandfather, Simon Parsons."
+44,044-17-GEN,,2nd wife,,Adele M. Harrison,,,,,F,1881,,,,"Dec. 27, 1938",,,,,"Dec. 14, 1929",,,044-14-GEN,,,,,,,,,,,,,Second wife of Archer Jennings Parsons
+44,044-18-GEN,,,,Franklin Beck,,,,,M,,,,,,,,,,,,,044-19-GEN,,,,,,,,,,,,,Father of Nettie Beck
+44,044-19-GEN,,,,Elizabeth Beck,,,,,F,,,,,,,,,,,,,044-18-GEN,,,,,,,,,,,,,Mother of Nettie Beck
+44,044-20-GEN,II,,2,Ira Manning Parsons,,,044-13-GEN,044-9-GEN,M,"Sept. 10, 1868",,,,"April 6, 1947",,,,,"Nov. 7, 1900",,,044-21-GEN,,,,,,,,,,,,,Also referred to as Manning.
+44,044-21-GEN,,wife,,Margaret Brian,,,,,F,"Feb. 27, 1871",,,,"May 26, 1947",,,,,"Nov. 7, 1900",,,044-20-GEN,,,,,,,,,,,,,Wife of Ira Manning Parsons
+45,045-1-GEN,,,,Arch,,,,,M,,,,,"May 4, 1947",,,,,,,,,,,,,,,,,,,,,"Brother of Ira Manning Parsons. Dubbed ""The Mayor of Bolton Street""."
+45,045-2-GEN,II,,,Ira Manning Parsons,,,,,M,,,,,"April 6, 1947",,,,,1900,,,045-3-GEN,,,,,,,,,,,,,President of John E. Hurst Company. Died suddenly of a heart attack.
+45,045-3-GEN,,,,Margaret Brian,,,,,F,,,,,"May 26, 1947",,,,,1900,,,045-2-GEN,,,,,,,,,,,,,Of Baltimore. Member and officer of United States Daughters of 1812.
+45,045-4-GEN,1,,1,Ira Manning Parsons II,,,045-2-GEN,045-3-GEN,M,"Aug. 30, 1904",,,,,,,,,"Sept. 14, 1929",,,045-5-GEN,,,,,,,,,,,,,"Also referred to as Manning Parsons II. Graduated Boys Latin School 1923, attended Lehigh University. Owned department stores in Annapolis, Frederick, and Westminster."
+45,045-5-GEN,,,,Martha Hughes Maccoun,,,,,F,"Jan. 6, 1909",,,,,,,,,"Sept. 14, 1929",,,045-4-GEN,,,,,,,,,,,,,"Of Braddock, Pennsylvania."
+45,045-6-GEN,1,,2,Thomas Brian Parsons,,,045-2-GEN,045-3-GEN,M,"Sept. 26, 1907",,,,"July 8, 1953",,,,,1934,,,045-7-GEN,,,,,,,,,,,,,Had two children.
+45,045-7-GEN,,,,Fanny Glenn Whitman,,,,,F,"Feb. 14, 1908",,,,,,,,,1934,,,045-6-GEN,,,,,,,,,,,,,
+46,046-5-GEN,,,2,Thomas Brian Parsons,,,,,M,,,,,"July 8, 1953",,,,,1934,,,046-6-GEN,,,,,,,,,,,,,"Also referred to as Brian Parsons. Attended Boy's Latin School, Cornell University (1930). Worked for Aluminum Company of America. Died of a heart attack."
+46,046-6-GEN,,,,Fannie Glenn Whitman,,,,,F,,,,,,,,,,1934,,,046-5-GEN,,,,,,,,,,,,,Also referred to as Fannie Whitman Parsons and Mrs. J. William Hill. Of Baltimore.
+47,047-1-GEN,,,,Peggy,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Debut in Baltimore at Bachelor's Cotillon winter of '53-'54. Student at Smith College, lived at Parsons' House. Working for Mr. Hill's real estate firm."
+47,047-2-GEN,,,,Mr. Hill,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Had real estate firm Hill and Co.
+47,047-3-GEN,b,,,Frances Parsons,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Called Francie. Student at Bryn Mawr School in Baltimore.
+47,047-4-GEN,,,,James Thornton Hogg,,,047-5-GEN,047-6-GEN,M,1846,Frederick,,,,,,,,,,,,,,,,,,,,,,,,"First child of Samuel R. Hogg and second wife Barbara Kunkel Hogg, 7th child of Samuel. Attended West Nottingham Academy at Colora, MD."
+47,047-5-GEN,,,,Samuel Robinson Hogg,,,,,M,,,,,,,,,,,,,047-6-GEN,,,,,,,,,,,,,Also referenced as Samuel R. Hogg and Samuel.
+47,047-6-GEN,,second wife,,Barbara Kunkel Hogg,,,,,F,,,,,,,,,,,,,047-5-GEN,,,,,,,,,,,,,Second wife of Samuel R. Hogg.
+47,047-7-GEN,,,,"Reverend Samuel Finley, D. D.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Founded West Nottingham Academy in 1741; pastor of Nottingham Presbyterian Church, later president of College of New Jersey at Princeton."
+47,047-8-GEN,,,,Dr. Benjamin Rush,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Signer of the Declaration of Independence, attended West Nottingham Academy."
+47,047-9-GEN,,,,Hon. Richard Stockton,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Signer of the Declaration of Independence, attended West Nottingham Academy."
+47,047-10-GEN,,,,James Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Listed on student record at West Nottingham Academy, of Frederick."
+47,047-11-GEN,,,,S. Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Listed on student record at West Nottingham Academy.
+47,047-12-GEN,,,,Captain Wm. Owen,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Captain of steamboat arriving at Port Deposit from Baltimore (newspaper clipping 1837).
+47,047-13-GEN,,,,Mrs. Hogg,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Opened a new boarding house near West Nottingham Academy (1837 clipping).
+47,047-14-GEN,,,,Miss McMinns,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Opened a new boarding house near West Nottingham Academy with Mrs. Hogg (1837 clipping).
+47,047-15-GEN,,,,S. M. Magraw,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Principal of West Nottingham Academy (1837 clipping).
+48,048-1-GEN,,,,Reverend Robert H. Williams,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Pastorate began in 1864 at Frederick Presbyterian Church.
+48,048-2-GEN,,,,Simon Parsons,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,In charge of mission Sabbath school.
+48,048-3-GEN,,,,James T. Hoge,,,,,M,,,,,"July 28, 1915","Bloomington, Indiana",,,,"April 15, 1880",,,048-4-GEN,,,,,,,,,,,,,Also referred to as James Hogg / Dr. Hogg / James Hoge. Graduated Baltimore College of Dental Surgery 1867. Surname changed legally from Hogg to Hoge. Died of a heart attack.
+48,048-4-GEN,,,,Fannie Stead Dix,,,048-5-GEN,048-6-GEN,F,,,,,,,48,,,"April 15, 1880",,,048-3-GEN,,,,,,,,,,,,,Also referred to as Fannie Dix Hoge. Died of cancer at age forty-eight after a six month illness.
+48,048-5-GEN,,,,Joseph Franklin Dix,,,,,M,,,,,,,,,,,,,048-6-GEN,,,,,,,,,,,,,Of Baltimore.
+48,048-6-GEN,,,,Rebecca Jenks Dix,,,,,F,,,,,,,,,,,,,048-5-GEN,,,,,,,,,,,,,Of Baltimore.
+48,048-7-GEN,,,,Sammie,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Brother of James T. Hoge; lived at 1006 West Lanvale Street.
+48,048-8-GEN,1,,1,Joseph Franklin Dix Hoge,,,048-3-GEN,048-4-GEN,M,"April 18, 1881",,,,"Sept. 5, 1955",,,,,"May 10, 1928",,,048-9-GEN,,,,,,,,,,,,,Also referred to in narrative prose as Frank. Attended Cornell University. No children.
+48,048-9-GEN,,,,Cele Mendel,,,,,F,"Jan. 18, 1884",,,,"May 23, 1956",,,,,"May 10, 1928",,,048-8-GEN,,,,,,,,,,,,,
+48,048-10-GEN,1,,2,Mildred Albro Hoge,,,048-3-GEN,048-4-GEN,F,"July 7, 1885",,,,,,,,,"Dec. 19, 1917",,,048-11-GEN,,,,,,,,,,,,,"Taught at Indiana University at Bloomington, Indiana. Two children."
+48,048-11-GEN,,,,Aute Richards,,,,,M,"Oct. 31, 1885",,,,,,,,,"Dec. 19, 1917",,,048-10-GEN,,,,,,,,,,,,,
+49,049-1-GEN,I,,,J. Franklin D. Hoge,,,,,M,,,,,"September 5, 1955",,,,,1928,,,049-2-GEN,,,,,,,,,,,,,"Attended private and public schools in Baltimore, Johns Hopkins, Cornell (1906, Mechanical Engineer). Worked in NYC 40 yrs. Died of a heart attack."
+49,049-2-GEN,,,,Cele Mendel,,,,,F,,New York City,,,May 1956,,,,,1928,,,049-1-GEN,,,,,,,,,,,,,Native of New York City; successfully operated a business there. Died a year after her husband in May.
+49,049-3-GEN,II,,,Mildred Albro Hoge,,,,,F,,,,,,,,,,"December 17, 1917",,,049-4-GEN,,,,,,,,,,,,,"Graduated Western High School (1904), Goucher College (1908), Columbia (A.M. 1912, Ph.D. 1914). Taught zoology at Indiana Univ, Univ of Oklahoma. Moved to Tucson, Arizona 1950. Belongs to Protestant Episcopal Church. Also referred to as Mildred Hoge Richards."
+49,049-4-GEN,,,,Aute Richards,,,,,M,,,,,,,,,,"December 17, 1917",,,049-3-GEN,,,,,,,,,,,,,"Dr. Aute Richards, Professor of Zoology at Wabash College; formerly faculty at Univ of Texas; head of zoology dept at Univ of Oklahoma. Retired 1950. Also called 'Dick'."
+51,051-7-GEN,,,,Issac Bradford Clarke,,,,,M,,,,,,,,,,,,,051-8-GEN,,,,,,,,,,,,,"Of Tucson, Arizona, formerly Glen Ellyn, Illinois."
+51,051-8-GEN,,,,Elsie Melville Clarke,,,,,F,,,,,,,,,,,,,051-7-GEN,,,,,,,,,,,,,"Of Tucson, Arizona, formerly Glen Ellyn, Illinois."
+52,052-4-GEN,,,,John Kunkel Hogg,,,052-5-GEN,,M,1848,Frederick,,,March 1920,,,,,"November 11, 1869",Frederick,,052-8-GEN,,,,,,,,,,,,,"Also called ""J. K."". Founded Union Soap Company with brother Samuel R. Hogg, Jr. Celebrated golden wedding November 11, 1919 and died four months later."
+52,052-5-GEN,,,,Samuel Robinson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestral line listed in lineage string: Samuel Robinson³
+52,052-7-GEN,,,,Samuel,Robinson,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Ancestral line listed in lineage string: Samuel¹
+52,052-8-GEN,,,,Elizabeth Myers Hogg,,,,,F,,Frederick,,,1929,,,,,"November 11, 1869",Frederick,,052-4-GEN,,,,,,,,,,,,,"Also referred to as ""Lizzie"". Survived husband John by nine years."
+52,052-9-GEN,,,,"Samuel R. Hogg, Jr.",,,052-5-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brother of John Kunkel Hogg; called ""Sammie""."
+52,052-10-GEN,I,,1,John Robert Hogg,,,052-4-GEN,052-8-GEN,M,"Oct. 17, 1871",Frederick,,,"July 31, 1938","Los Angeles, California",,,"Forest Lawn Cemetery, Glendale, California","March 11, 1896",,,052-11-GEN,"Oct. 7, 1908",,,052-12-GEN,,,,,,,,,"Also called ""Rob"". Employed by Barker Bros. Retail Home Furnishings in Los Angeles."
+52,052-11-GEN,,1st wife,,Clara Tudor,,,,,F,"Feb. 8, 1874",,,,"Sept. 6, 1905",,,,"Louden Park Cemetery, Baltimore","March 11, 1896",,,052-10-GEN,,,,,,,,,,,,,
+52,052-12-GEN,,2nd wife,,Bessie Watson Foster,,,,,F,"Oct. 1, 1882",,,,"Oct. 17, 1933",,,,"Forest Lawn Cemetery, Glendale, California","Oct. 7, 1908",,,052-10-GEN,,,,,,,,,,,,,Also named as Bessie W. Foster.
+52,052-13-GEN,II,,2,Minna Hogg,,,052-4-GEN,052-8-GEN,F,"July 13, 1876",,,,,,,,,"Sept. 25, 1907",,,052-14-GEN,,,,,,,,,,,,,
+52,052-14-GEN,,,,Willy Benny,,,,,M,"Oct. 5, 1864",,,,"Oct. 28, 1948",,,,,"Sept. 25, 1907",,,052-13-GEN,,,,,,,,,,,,,
+52,052-15-GEN,,,,Hazel Evelyn Benny,,,052-14-GEN,052-13-GEN,F,"June 18, 1915",,,,"June 21, 1915",,,,,,,,,,,,,,,,,,,,,
+52,052-16-GEN,,,,John Wilson,,,052-10-GEN,052-11-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Also referred to as ""Wilson"". Moved to Los Angeles, California."
+52,052-17-GEN,,,,Roberta,Hogg,052-10-GEN,052-10-GEN,052-11-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of John Robert Hogg and Clara Tudor.
+52,052-18-GEN,,,,Frederick Rawlings,Hogg,052-10-GEN,052-10-GEN,052-12-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Child of Rob and Bessie.
+53,053-1-GEN,,,,Robert Hogg,,,,,M,,,,,,,,,,,,,053-2-GEN,,,,053-8-GEN,,,,,,,,,Robert Hogg⁵
+53,053-2-GEN,,,,Clara Tudor Hogg,,,,,F,,,,,,,,,,,,,053-1-GEN,,,,,,,,,,,,,
+53,053-3-GEN,1,,1,John Wilson Hogg,,,053-1-GEN,053-2-GEN,M,"Feb. 19, 1898",,,,"Nov. 2, 1954",,,,,"Jan. 24, 1928",,,053-4-GEN,,,,,,,,,,,,,"John Wilson Hogg⁶. Educated in Baltimore at Polytechnic Institute. WWI veteran in Battery F, 58th Field Artillery."
+53,053-4-GEN,,,,Loween Adele Faul,,,,,F,"Aug. 13, 1904",,,,,,,,,"Jan. 24, 1928",,,053-3-GEN,,,,,,,,,,,,,"Came to Los Angeles from Denison, Iowa. Attended USC."
+53,053-5-GEN,1,,2,Roberta Louise Hogg,,,053-1-GEN,053-2-GEN,F,"Nov. 4, 1904",,,,"August, 1928",,,,"Greenmount Cemetery, Baltimore",1922,,,053-6-GEN,,,,,,,,,,,,,Roberta Louise Hogg⁶
+53,053-6-GEN,,,,Arthur Taylor,,,,,M,,,,,,,,,,1922,,,053-5-GEN,,,,,,,,,,,,,Of Baltimore.
+53,053-8-GEN,,,,Bessie Foster Hogg,,,,,F,,,,,,,,,,,,,053-1-GEN,,,,,,,,,,,,,
+53,053-11-GEN,1,,3,Frederick Rawlings Hogg,,,053-1-GEN,053-8-GEN,M,"April 19, 1910",Baltimore,,,"Feb. 29, 1940",,thirty years,,Rosedale Cemetery,"Nov. 1, 1933",,,,,,,,,,,,,,,,"Frederick Rawlings Hogg⁶. Graduated from Los Angeles High School, worked as salesman in Los Angeles."
+54,054-1-GEN,,,,Wilson Hogg,,,,,M,,,,,"November 2, 1954",Yosemite Park,,,,,,,,,,,,,,,,,,,,"Called ""Jack"" by friends in Los Angeles. Served in World Wars I and II. Lieutenant Commander in Naval Reserve. Died suddenly of a heart attack while on vacation."
+54,054-3-GEN,,,,Emma Virginia Hogg,,,054-4-GEN,,F,1849,Frederick,,,1932,,,,,"October 16, 1879",,,054-8-GEN,,,,,,,,,,,,,"Educated at Frederick Female Seminary (graduated 1868). Called ""Queen of the Kitchen"" by her brothers. Died after a long illness."
+54,054-4-GEN,,,,Samuel Robinson,,,054-5-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Father of Emma Virginia Hogg and Sammie.
+54,054-5-GEN,,,,James,Robinson,054-4-GEN,054-6-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandfather of Emma Virginia Hogg.
+54,054-6-GEN,,,,Samuel,Robinson,054-5-GEN,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Great-grandfather of Emma Virginia Hogg.
+54,054-7-GEN,,,,Sammie,Robinson,054-4-GEN,054-4-GEN,,M,,,,,1924,,,,,,,,054-9-GEN,,,,,,,,,,,,,Brother of Emma Virginia Hogg.
+54,054-8-GEN,,,,John D. Barke,,,,,M,,,,,,,,,,"October 16, 1879",,,054-3-GEN,,,,,,,,,,,,,Husband of Emma Virginia Hogg. Died of tuberculosis within two years of marriage.
+54,054-9-GEN,,,,Virginia (Jennie),,,,,F,,,,,,,,,,,,,054-7-GEN,,,,,,,,,,,,,Wife of Sammie.
+55,055-1-GEN,,,,"Samuel Robinson Hogg, Jr.",,,055-3-GEN,,M,1855,,,,"November 15, 1924",,,,Mt. Olivet Cemetery in Frederick,"December 15, 1884",,,055-2-GEN,,,,,,,,,,,,,Co-owner of Union Soap Company. Elder at Lafayette Square Presbyterian Church. Died of cancer.
+55,055-2-GEN,,wife,,Marcella Virginia Parsons,,,,,F,,,,,,,,,Mt. Olivet Cemetery in Frederick,"December 15, 1884",,,055-1-GEN,,,,,,,,,,,,,Also called Jennie. Survived husband thirteen years. President of Ladies Aid Society.
+55,055-3-GEN,,,,Samuel Robinson,,,055-4-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Father of Samuel Robinson Hogg, Jr. (from generation lineage: Samuel Robinson Hogg, Jr.⁴ (Samuel Robinson³, James², Samuel¹))."
+55,055-4-GEN,,,,James,Robinson,055-3-GEN,055-5-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandfather in lineage.
+55,055-5-GEN,,,,Samuel,Robinson,055-4-GEN,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Great-grandfather in lineage.
+55,055-6-GEN,,,,John,Robinson,055-3-GEN,055-3-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brother of Samuel Robinson Hogg, Jr. Co-owner of Union Soap Company."
+56,056-1-GEN,,,,Samuel Hogg I,,,,,M,1720,,,,1797,,,,,,,,,,,,,,,,,,,,,Target of search for immigrant ancestor; will and appraised lists of personal property recorded.
+56,056-2-GEN,,,,George Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of New Castle County, Delaware."
+56,056-3-GEN,,,,James Hogg I,,,,,M,,,,,,,,,,,,,056-6-GEN,,,,,,,,,,,,,"Of Somerset County, Maryland. Made purchases and sales by indentures."
+56,056-4-GEN,,,,William Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Cecil County, Maryland."
+56,056-5-GEN,,,,Samuel Hogg II,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Will listed in appendix.
+56,056-6-GEN,,wife,,Elizabeth Robinson Hogg,,,,,F,,,,,,,,,,,,,056-3-GEN,,,,,,,,,,,,,Wife of James Hogg I. Will listed in appendix.
+58,058-1-GEN,,,,George Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Granted a lot in New Castle on January 28, 1701. Active Quaker. Taxed as non-resident in New Garden Township 1720-21. Also referred to as George Hogg, Sr."
+58,058-2-GEN,,,,John Hussey,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Settled in/near New Castle in 1684.
+58,058-3-GEN,,,,John Richardson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Settled in/near New Castle in 1684.
+58,058-4-GEN,,,,Edward Blake,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Settled in/near New Castle in 1684.
+58,058-5-GEN,,,,Benjamin Sweet,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Settled in/near New Castle in 1684.
+58,058-6-GEN,,,,John Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Signed 1735 petition. Taxed in East Nottingham Township 1718, 1724, 1725, 1727, 1729, 1730, 1732, 1734, 1735. Non-resident tax 1722. Spelled also Hogge / Hoge."
+58,058-7-GEN,,,,James Hogg,,,058-1-GEN,,M,,,,,1729,Kent County,,,,,,,058-8-GEN,,,,,,,,,,,,,Youngest son of George Hogg. Moved to Kent County.
+58,058-8-GEN,,,,Johannah Hogg,,,,,F,,,,,,,,,,,,,058-7-GEN,,,,,,,,,,,,,"Wife of James Hogg. Granted administration of his estate Dec 29, 1729. Returned inventory Jan 31, 1731. Will made Jan 11, 1731."
+58,058-9-GEN,,,,Joseph Gregory,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Brother of Johannah Hogg. Of Salem, West New Jersey. Justice in court of Salem County in 1717. Executor of Johannah's will."
+58,058-10-GEN,,,,William Parsons,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Kent County, Delaware. Executor of Johannah Hogg's will."
+58,058-11-GEN,,,,John Hogg,,,058-7-GEN,058-8-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Eldest son of James Hogg and Johannah Hogg.
+58,058-12-GEN,,,,James Hogg,,,058-7-GEN,058-8-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of James Hogg and Johannah Hogg.
+58,058-13-GEN,,,,Elizabeth Hogg,,,058-7-GEN,058-8-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of James Hogg and Johannah Hogg.
+58,058-14-GEN,,,,Susannah Hogg,,,058-7-GEN,058-8-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of James Hogg and Johannah Hogg.
+58,058-15-GEN,,,,Rebecca Hogg,,,058-7-GEN,058-8-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Youngest daughter of James Hogg and Johannah Hogg; heir to residue of estate.
+59,059-1-GEN,,,,Samuel Hogg I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Scotch-Irish Presbyterian; not related to Quaker family.
+59,059-2-GEN,,,,James Hogg,,,,,M,,,,,"29 January, 1725",,,,,,,,059-8-GEN,,,,,,,,,,,,,"Planter of Somerset County, Maryland. Signed administration paper in 1721. Will dated 29 January, 1725, proved 5 July, 1728."
+59,059-3-GEN,,,,James,Hogg,059-2-GEN,059-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Eldest son of James Hogg; inherited plantation called 'Showel's Addition'.
+59,059-4-GEN,,,,John,Hogg,059-2-GEN,059-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of James Hogg; inherited residue of Showel's Addition on north side of Church Branch.
+59,059-5-GEN,,,,Catherine,Hogg,059-2-GEN,059-2-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of James Hogg; left personal property jointly owned with Edward Moore.
+59,059-6-GEN,,,,Edward Moore,,,059-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Owned personal property jointly with Catherine, daughter of James Hogg."
+59,059-7-GEN,,,,Andrew,Hogg,059-2-GEN,059-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of James Hogg; left 100 acres of land plus personal property to receive at age sixteen.
+59,059-8-GEN,,wife,,Sarah,Hogg,059-2-GEN,,,F,,,,,,,,,,,,,059-2-GEN,,,,,,,,,,,,,Wife of James Hogg; left residue of his estate.
+59,059-9-GEN,,,,William Robinson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Witness to the will of James Hogg.
+59,059-10-GEN,,,,Jeanet Robinson,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Witness to the will of James Hogg.
+59,059-11-GEN,,,,Rachel Williams,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Witness to the will of James Hogg.
+59,059-12-GEN,,,,Robert Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"In Somerset County, Maryland in 1716 and 1719; possibly a relative of James Hogg."
+59,059-13-GEN,,,,Daniel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Signed a petition in 1745 against building another chapel of ease in Coventry Parish, Somerset County."
+60,060-1-GEN,,,,Patrick Hoge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Named as a Squire in 1425 in history by James Hoge Tyler.
+60,060-2-GEN,,,,Gilbert Hoge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Named as a Squire in 1425 in history by James Hoge Tyler.
+60,060-3-GEN,,,,Sir Andrew Haig,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Laird of Bemersyde presiding in 1425.
+60,060-4-GEN,,,,Petrus deHaga,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Also referred to as Peter of the Dyke. Came from Normandy about 1150.
+60,060-5-GEN,,,,George Hoge,,,,,M,,"Musselboro, Scotland",,,,,,,,,,,,,,,,,,,,,,,,"Of Musselboro, Scotland."
+60,060-6-GEN,,,,Sir James Hoge,,,060-5-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Son of George Hoge of Musselboro, Scotland."
+60,060-7-GEN,,,,William Hoge,,,060-6-GEN,,M,,,,,,,,,,,New York,,060-8-GEN,,,,,,,,,,,,,Son of Sir James Hoge. Came to America about 1682 on the Caledonia.
+60,060-8-GEN,,,,Barbara Hume,,,,,F,,"Paisley, Scotland",,,,,,,,,New York,,060-7-GEN,,,,,,,,,,,,,"Daughter of Hume family from Paisley, Scotland. Parents died on voyage on the Caledonia."
+60,060-9-GEN,,,,Johnson,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Physician in New York; uncle of Barbara Hume.
+60,060-10-GEN,,,,John Hoge,,,060-7-GEN,060-8-GEN,M,,,,,,,,,,about 1722,,,060-11-GEN,,,,,,,,,,,,,Eldest son of William Hoge. Founded Hogetown in 1734.
+60,060-11-GEN,,,,Gwentholyn Bowen Davis,,,,,F,,,,,,,,,,about 1722,,,060-10-GEN,,,,,,,,,,,,,Welsh heiress; married John Hoge.
+60,060-12-GEN,,,,David Hoge,,,060-10-GEN,060-11-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of John Hoge. Purchased land from Indian chief Catfish.
+60,060-13-GEN,,,,Catfish,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Indian chief who made a treaty with David Hoge.
+60,060-14-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of the sketch; of Scotch Irish descent. Also referred to as Samuel I.
+60,060-15-GEN,,,,James Hoge Tyler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author of ""The Family of Hoge""."
+61,061-1-GEN,,,,William Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Cecil County, Maryland. Died intestate; estate administered by Elinor Hogg in 1759."
+61,061-2-GEN,,,,Elinor Hogg,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Administered estate of William Hogg in 1759.
+61,061-3-GEN,,,,Patrick Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Nearest of kin to William Hogg in 1759.
+61,061-4-GEN,,,,Samuel I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in connection with relatives leaving Wilmington for Cecil County.
+61,061-5-GEN,,,,John Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Owned 500 acres in Philadelphia County in 1682.
+61,061-6-GEN,,,,Ezechell Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"In Dorchester, Maryland in 1682."
+61,061-7-GEN,,,,Ambrose Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,In Baltimore in 1682.
+61,061-8-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Of Delaware.
+61,061-9-GEN,,,,Samuel Hugg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Mentioned in will of William Grow, Oct 8, 1736; also brother/executor of Jacob Hugg in 1759."
+61,061-10-GEN,,,,William Grow,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Will dated October 8, 1736 in Gloucester County, NJ."
+61,061-11-GEN,,,,Jacob Hugg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of Gloucester Township and County, yeoman; will dated November 24, 1759."
+61,061-12-GEN,,,,Samuel Hogg I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned regarding possible kinship.
+61,061-13-GEN,,,,James Beatty,,,,,M,about 1670,"Ayrshire, Scotland",,,,,,,,,,,,,,,,,,,,,,,,Emigrated to Ireland in 1690.
+61,061-14-GEN,,,,John Beatty,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in Beatty lineage lineage generation 1.
+61,061-15-GEN,,,,James Beatty,,,061-14-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in Beatty lineage generation 2.
+61,061-16-GEN,,,,William Beatty,,,061-15-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in Beatty lineage generation 3.
+61,061-17-GEN,,,,George Beatty,,,061-16-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in Beatty lineage generation 4.
+61,061-18-GEN,,,,Ann Beatty,,,061-17-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned in Beatty lineage generation 5.
+61,061-19-GEN,,,,Susannah Beatty,,,,061-18-GEN,F,1795,,,,1869,,,,,,,,061-20-GEN,,,,,,,,,,,,,Mentioned in Beatty lineage generation 6; married Samuel Hogg.
+61,061-20-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,061-19-GEN,,,,,,,,,,,,,Married Susannah Beatty.
+61,061-21-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Of the Borough of Wilmington in Christiana Hundred, County of New Castle, Delaware State; Tallow-Chandler; subject of will section."
+62,062-1-GEN,,,,Catherine,Hogg,062-2-GEN,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Beloved wife mentioned in 1794 will.
+62,062-2-GEN,,,,Andrew Hogg,,,,062-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son mentioned in 1794 will.
+62,062-3-GEN,,,,Samuel Hogg,,,062-2-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"A minor, son of Andrew Hogg, mentioned in 1794 will."
+62,062-4-GEN,,,,John Hogg,,,062-3-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Grandson, son of Samuel Hogg, mentioned in 1794 will."
+62,062-5-GEN,,,,Samuel Poak,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Grandson mentioned in 1794 will.
+62,062-6-GEN,,,,Elianor Lindsay,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Granddaughter mentioned in 1794 will.
+62,062-7-GEN,,,,James Hogg,,,,062-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son and sole Executor of 1794 will.
+62,062-8-GEN,,,,Samuel Hogg II,,,,,M,,,,,,"Charlestown, Maryland",,,,,,,,,,,,,,,,,,,,"Will dated August 1, 1825 and probated December 11, 1826."
+62,062-9-GEN,,,,Samuel,Hogg,062-8-GEN,062-8-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son and Executor of Samuel Hogg II.
+62,062-10-GEN,,,,William,Hogg,062-8-GEN,062-8-GEN,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son and Executor of Samuel Hogg II.
+63,063-1-GEN,,,,William Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of testator.
+63,063-2-GEN,,,,Celia,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro woman, to be freed in ten years."
+63,063-3-GEN,,,,Nathan,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro man, above forty-five years, cannot be liberated."
+63,063-4-GEN,,,,Robert Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of testator.
+63,063-5-GEN,,,,Jane,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro girl, to be freed in sixteen years."
+63,063-6-GEN,,,,James Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of testator.
+63,063-7-GEN,,,,Isaac,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro boy, to be freed in thirteen years."
+63,063-8-GEN,,,,Eliza Jane Hogg,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of testator.
+63,063-9-GEN,,,,Rachel,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro girl, to be freed in twenty years."
+63,063-10-GEN,,,,Levi,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro man, to be freed in one year."
+63,063-11-GEN,,,,Joseph,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro man, to be freed in six years after decease."
+63,063-12-GEN,,,,Moriah,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro woman, to be freed in four years."
+63,063-13-GEN,,,,Stephen,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Negro boy, to be freed in twenty-six years."
+63,063-14-GEN,,,,Isabelle Moore,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Niece of testator.
+63,063-15-GEN,,,,Charlotte Baker,,,,063-16-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of testator's late wife Rebecca.
+63,063-16-GEN,,,,Rebecca,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Late wife of testator.
+63,063-17-GEN,,,,Rev. James McGraw,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Legatee.
+63,063-18-GEN,,,,Maria Kidd,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of testator.
+63,063-19-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of testator.
+63,063-20-GEN,,,,Mary Hogg,,,063-21-GEN,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Granddaughter of testator; daughter of John Hogg.
+63,063-21-GEN,,,,John Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Late son of testator; father of Mary Hogg.
+64,064-1-GEN,,,,Elizabeth Robinson Hogg,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Will dated February 16, 1856, probated March 19, 1856 (New Castle Wills Book W - 1 - 307)."
+64,064-2-GEN,,,,Ann Hogg,,,,064-1-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Elizabeth Robinson Hogg.
+64,064-3-GEN,,,,Mary McVay,,,,064-1-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Elizabeth Robinson Hogg.
+64,064-4-GEN,,,,Margaret Jane Hogg,,,,064-1-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Elizabeth Robinson Hogg.
+64,064-5-GEN,,,,Ellen Ann Higgins,,,,064-1-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Elizabeth Robinson Hogg.
+64,064-6-GEN,,,,Eliza Cole,,,,064-1-GEN,F,,,,,,,,,,,,,,,,,,,,,,,,,,Daughter of Elizabeth Robinson Hogg.
+64,064-7-GEN,,,,Samuel R. Hogg,,,,064-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Elizabeth Robinson Hogg; made executor of her will.
+64,064-8-GEN,,,,John R. Hogg,,,,064-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Elizabeth Robinson Hogg.
+64,064-9-GEN,,,,Robinson Hogg,,,,064-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Elizabeth Robinson Hogg.
+64,064-10-GEN,,,,Thomas R. Hogg,,,,064-1-GEN,M,,,,,,,,,,,,,,,,,,,,,,,,,,Son of Elizabeth Robinson Hogg.
+64,064-11-GEN,,,,Samuel Hogg I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of personal property appraisal list; had a store in addition to candle and soap-making.
+64,064-12-GEN,,,,James Hogg I,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Made purchases and sales in 1802 and 1803; son-in-law of Widow Mary Robinson.
+64,064-13-GEN,,,,Widow Mary Robinson,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Mother-in-law of James Hogg I.
+65,065-1-GEN,,,,James Hogg,,,065-12-GEN,,M,,,,,,,,,,,,,065-3-GEN,,,,,,,,,,,,,"'James Hogg and Andrew McCall bought as tenants in common... 1803, July 26'; bought land from two heirs of Peter Hardden 1807 and 1812; sold land with wife Elizabeth to John Pogue 1805 and Martha Boyd 1803; sold marsh to William Kirk 1807 which he bought from James and Elizabeth Lea."
+65,065-2-GEN,,,,Andrew McCall,,,,,M,,,,,,,,,,,,,065-11-GEN,,,,,,,,,,,,,"'James Hogg and Andrew McCall bought as tenants in common... 1803, July 26'; sold marsh with wife Eleanor to John Pogue."
+65,065-3-GEN,,,,Elizabeth,Hogg,065-1-GEN,,,F,,,,,,,,,,,,,065-1-GEN,,,,,,,,,,,,,Wife of James Hogg.
+65,065-4-GEN,,,,Peter Hardden,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Mentioned regarding his 'two heirs' from whom James Hogg bought a large lot.
+65,065-5-GEN,,,,John Pogue,,,,,M,,,,,,,,,,,,,065-9-GEN,,,,,,,,,,,,,"Bought land from James and Elizabeth Hogg 1805; sold marsh with wife Phebe to Thomas Lea, Jr. 1816."
+65,065-6-GEN,,,,Martha Boyd,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,Bought land from James and Elizabeth Hogg 1803.
+65,065-7-GEN,,,,William Kirk,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Bought Brandywine Marsh piece from James and Elizabeth Hogg 1807.
+65,065-8-GEN,,,,James Lea,,,,,M,,,,,,,,,,,,,065-13-GEN,,,,,,,,,,,,,Sold marsh to James Hogg with wife Elizabeth.
+65,065-9-GEN,,,,Phebe,Pogue,065-5-GEN,,,F,,,,,,,,,,,,,065-5-GEN,,,,,,,,,,,,,Wife of John Pogue.
+65,065-10-GEN,,,,"Thomas Lea, Jr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Bought marsh from John Pogue and wife Phebe 1816, August 21."
+65,065-11-GEN,,,,Eleanor,McCall,065-2-GEN,,,F,,,,,,,,,,,,,065-2-GEN,,,,,,,,,,,,,Wife of Andrew McCall.
+65,065-12-GEN,,,,Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Father of James Hogg, mentioned in 'property he had from his father'."
+65,065-13-GEN,,,,Elizabeth Lea,,,,,F,,,,,,,,,,,,,065-8-GEN,,,,,,,,,,,,,Wife of James Lea; sold marsh to James Hogg.
+66,066-1-GEN,,,,A. W. Dellquist,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"Author, These Names of Ours (1938)."
+66,066-2-GEN,,,,Charles Augustus Hanna,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author, The Scotch Irish (1902)."
+66,066-3-GEN,,,,Wayland F. Dunaway,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author, The Scotch Irish of Pennsylvania (1944)."
+66,066-4-GEN,,,,Maude Glasgow,,,,,F,,,,,,,,,,,,,,,,,,,,,,,,,,"Author, The Scotch Irish of Northern Ireland and the American Colonies (1936)."
+66,066-5-GEN,,,,Patrick W. Joyce,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author, History of Nations - Ireland (1928)."
+66,066-6-GEN,,,,John Thomas Scharf,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author, History of Delaware (1888)."
+66,066-7-GEN,,,,"Leon de Valinger, Jr.",,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Compiler and Editor, Delaware, The Diamond State (1948)."
+66,066-8-GEN,,,,Samuel Hogg,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Subject of Last Will and Testament reference.
+67,067-1-GEN,,,,Dr. Horace Burr,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Translated Records of Holy Trinity (Old Swedes) Church.
+67,067-2-GEN,,,,George Johnston,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author of History of Cecil County, Maryland (1881)."
+67,067-3-GEN,,,,John Thomas Scharf,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of History of Western Maryland (1882).
+67,067-4-GEN,,,,John Smith Futhy,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author of History of Chester County, Pennsylvania (1881)."
+67,067-5-GEN,,,,Gilbert Cope,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,"Author of History of Chester County, Pennsylvania (1881)."
+67,067-6-GEN,,,,James Hoge Tyler,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Author of The Family of Hoge.
+67,067-7-GEN,,,,James Fulton Hoge,,,,,M,,,,,,,,,,,,,,,,,,,,,,,,,,Edited posthumously The Family of Hoge (1927).
