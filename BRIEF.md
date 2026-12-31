@@ -82,7 +82,9 @@ Internal working notes. `_config.yml` keeps this file off the published site.
 
 - **Examples:** nine real books take the place of the one sample in "See an example". The first is open, and a visitor
   can open any of the others and download its files. README, "The examples", says how to change them. They are files to
-  download; the app's 10 example trees, linked before the price, are trees to look around online.
+  download; the app's 10 example trees are trees to look around online.
+- **The app's example trees aren't live yet,** so no link promises them. Both links that did go to "See an example" for
+  now. README, "Example trees", says how to bring them back.
 - **What we say about them:** our team did review these nine, and the page says so. Right beside it, the page says that a
   customer's own book comes as a first draft to check. Nowhere else does a page say our team checks anything.
 - **A third "Turn your book into a tree" button** stands under the examples, where a visitor has just seen what they
