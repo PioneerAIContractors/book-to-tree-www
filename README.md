@@ -8,9 +8,13 @@ says and why. `terms.html` holds the terms, refund policy and privacy terms; the
   `sample/`.
 - **Publish:** GitHub Pages deploys `main` / `(root)` on every push. The `CNAME` file holds the
   custom domain, book2tree.com; keep it, or Pages drops the domain.
-- **Uploads:** both "Upload your book" buttons go to the app, https://app.book2tree.com/upload, and "Sign in" goes to
+- **Uploads:** both "Turn your book into a tree" buttons go to the app, https://app.book2tree.com/upload, and "Sign in" goes to
   https://app.book2tree.com. Until the site opened, "Notify me" links went to the Google Form at
   https://forms.gle/DX1Hvcd5wsC8ZeZDA; its responses are in its linked Google Sheet.
+- **Example trees:** two links go to the app's list, https://app.book2tree.com/examples. It must be there before this
+  page is published.
+- **The January sale ends by itself** (`assets/sale.js`). In February, take out what is marked `in-sale`, unwrap what is
+  marked `after-sale`, and remove `assets/sale.js` and its rules in `assets/site.css`.
 - **Fonts are self-hosted** (`assets/fonts.css`, `assets/fonts/` with their OFL licenses), so
   a visit sends nothing to Google. `_src/vendor_fonts.py` re-downloads them if they change.
 - **Internal notes stay off the site.** Pages builds with Jekyll, which skips `_src/` and

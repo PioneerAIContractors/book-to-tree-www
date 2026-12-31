@@ -21,6 +21,8 @@
        headings, Nunito Sans 400 and 700 for text, Pinyon Script for the wordmark's "2" only. -->
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/site.css">
+  <!-- Ends the January sale by itself. In the head, so the page never shows a sale that is over. -->
+  <script src="assets/sale.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the page</a>
@@ -57,12 +59,11 @@
     </symbol>
   </svg>
 
+  <p class="sale-bar in-sale"><strong>30% off every book</strong> through January 31</p>
+
   <header class="site-header">
     <div class="wrap header-in">
-      <div class="brand">
-        <a class="wordmark" href="./"><svg class="mark" aria-hidden="true"><use href="#i-sprout"/></svg><span class="wm-text">book<span class="two">2</span>tree</span></a>
-        <p class="by">by <a href="https://genefun.com">GeneFun</a></p>
-      </div>
+      <a class="wordmark" href="./"><svg class="mark" aria-hidden="true"><use href="#i-sprout"/></svg><span class="wm-text">book<span class="two">2</span>tree</span></a>
       <a class="sign-in" href="https://app.book2tree.com/">Sign in</a>
     </div>
   </header>
@@ -74,9 +75,10 @@
         <p class="lede"><span class="lede-long">Upload a scanned PDF of the book. Within two business days, check a first draft of the tree online, then download it as a GEDCOM file, with the full text and spreadsheets of everyone in it.</span><span class="lede-short">Upload a scanned PDF of the book. Within two business days, check a first draft of its family tree.</span></p>
         <p class="cta">
           <!-- The app's upload page; the same link is used once more, at the foot of the page. -->
-          <a class="button" href="https://app.book2tree.com/upload">Upload your book</a>
+          <a class="button" href="https://app.book2tree.com/upload">Turn your book into a tree</a>
         </p>
-        <p class="fine">$19 a book plus 10¢ a page.<br>You see the price before you pay.</p>
+        <p class="fine">$19 a book plus 10¢ a page.<strong class="in-sale"> 30% off in January.</strong><br>You see the price before you pay.</p>
+        <p class="look"><a href="https://app.book2tree.com/examples">Or look around 10 example trees</a></p>
 
         <figure class="art">
           <figcaption class="art-label"><strong>Example:</strong> a real page, a real family</figcaption>
@@ -158,6 +160,31 @@
       </div>
     </section>
 
+    <!-- The app's list of example trees, which anyone may look through and nobody can change. -->
+    <section class="section trees-sec" aria-labelledby="trees-h">
+      <div class="wrap">
+        <div class="panel trees">
+          <div class="panel-text">
+            <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+            <h2 id="trees-h">Look around 10 example trees</h2>
+            <p>Open one in the same online workbench you’ll use to check your own. The examples are for
+              looking only, so click anything you like.</p>
+          </div>
+          <ul class="panel-list">
+            <li><strong>Find anyone in the book</strong> Type a name, and see their parents, their marriage and
+              their children.</li>
+            <li><strong>See where it came from</strong> Every person links to the page of the book they came from,
+              so you can compare the two.</li>
+            <li><strong>In your own tree, fix what’s wrong</strong> Correct a name or a date, or move someone to
+              the right family. Then download it.</li>
+          </ul>
+          <div class="panel-act">
+            <p><a class="button button-line" href="https://app.book2tree.com/examples">See the example trees</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section price-sec" id="price" aria-labelledby="price-h">
       <div class="wrap narrow">
         <div class="section-head">
@@ -165,10 +192,11 @@
         </div>
         <div class="card price">
           <p class="price-main"><strong>$19</strong> a book, plus <strong>10¢</strong> for each page</p>
+          <p class="price-sale in-sale"><strong>30% off</strong> every book you pay for by January 31, 2027. No code needed.</p>
           <ul class="price-examples">
-            <li><span>150 pages</span> <strong>$34.00</strong></li>
-            <li><span>300 pages</span> <strong>$49.00</strong></li>
-            <li><span>550 pages</span> <strong>$74.00</strong></li>
+            <li><span>150 pages</span> <span><s class="in-sale"><span class="heard">usually </span>$34.00</s> <strong class="in-sale">$23.80</strong><strong class="after-sale">$34.00</strong></span></li>
+            <li><span>300 pages</span> <span><s class="in-sale"><span class="heard">usually </span>$49.00</s> <strong class="in-sale">$34.30</strong><strong class="after-sale">$49.00</strong></span></li>
+            <li><span>550 pages</span> <span><s class="in-sale"><span class="heard">usually </span>$74.00</s> <strong class="in-sale">$51.80</strong><strong class="after-sale">$74.00</strong></span></li>
           </ul>
           <p class="price-note">You see the exact price before you pay. Sales tax is added where it applies. Not happy with the result? Tell us within 30 days and we’ll <a href="terms.html#refunds">refund you in full</a>.</p>
         </div>
@@ -242,14 +270,14 @@
     <!-- For organizations: the one place the page speaks to GeneFun's consulting clients. -->
     <section class="section org-sec" aria-labelledby="org-h">
       <div class="wrap">
-        <div class="org">
-          <div class="org-text">
+        <div class="panel">
+          <div class="panel-text">
             <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
             <h2 id="org-h">Have a whole collection?</h2>
             <p>book2tree is built by GeneFun, an AI consulting firm. If you’re a library, archive,
               genealogy society or publisher, we take on bigger projects too.</p>
           </div>
-          <ul class="org-list">
+          <ul class="panel-list">
             <li><strong>Many books at once</strong> Run a whole shelf through book2tree, from your own scans
               or an online library.</li>
             <li><strong>Other kinds of records</strong> Get the people, dates and places out of registers,
@@ -257,7 +285,7 @@
             <li><strong>Answers from your collection</strong> A chatbot that answers questions from your
               books and documents.</li>
           </ul>
-          <div class="org-act">
+          <div class="panel-act">
             <p><a class="button button-line" href="https://genefun.com">See GeneFun’s work</a></p>
             <p class="org-mail">Or email Dallan Quass at <a href="mailto:dallan&#64;genefun.com">dallan&#64;genefun.com</a>.</p>
           </div>
@@ -300,7 +328,7 @@
           </details>
           <details>
             <summary>What will it cost?</summary>
-            <p>$19 a book, plus 10¢ for each page. A 300-page book is $49, plus sales tax where it applies. You see the price before you pay.</p>
+            <p>$19 a book, plus 10¢ for each page. A 300-page book is $49, plus sales tax where it applies.<span class="in-sale"> Pay by January 31, 2027 and it’s 30% off: $34.30 for that book.</span> You see the price before you pay.</p>
           </details>
           <details>
             <summary>What if I’m not happy with the result?</summary>
@@ -308,7 +336,7 @@
           </details>
           <details>
             <summary>How long do you keep my book?</summary>
-            <p>For 30 days after you pay. Then we delete the book and everything made from it, so download
+            <p>For 64 days after you pay. Then we delete the book and everything made from it, so download
               your results before then.</p>
           </details>
           <details>
@@ -333,8 +361,8 @@
           <svg class="sapling" viewBox="0 0 120 96" aria-hidden="true"><defs><filter id="sp-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#sp-rough)"><path d="M60 74C48 66 30 64 12 67V84C30 81 48 83 60 91 72 83 90 81 108 84V67C90 64 72 66 60 74Z" fill="#fffdf8" stroke="#86684e" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 74V91" stroke="#86684e" stroke-width="2" stroke-linecap="round"/><path d="M22 72.5C32 71 44 72 52 75.5M22 78C32 76.5 44 77.5 52 81M98 72.5C88 71 76 72 68 75.5M98 78C88 76.5 76 77.5 68 81" fill="none" stroke="#c9bba5" stroke-width="1.6" stroke-linecap="round"/><path d="M62.1 73.7 61.9 72.2 61.7 70.7 61.6 69.1 61.5 67.5 61.5 66 61.4 64.4 61.4 62.8 61.5 61.2 61.5 59.5 61.6 57.9 61.6 56.2 61.7 54.5 61.8 52.8 61.9 51.1 62 49.4 62.1 47.6 62.2 45.8 62.3 44 62.3 42.1 62.4 40.3 62.4 38.4 62.4 36.4 62.4 34.5 62.3 32.5 62.3 30.5 62.1 28.4 62 26.3 61.8 24.2 61.5 22 61.2 19.8 58.8 20.2 59.1 22.3 59.2 24.4 59.4 26.5 59.5 28.6 59.6 30.6 59.6 32.6 59.6 34.5 59.5 36.4 59.5 38.3 59.4 40.2 59.3 42 59.2 43.8 59 45.6 58.9 47.4 58.7 49.1 58.6 50.9 58.4 52.6 58.3 54.3 58.1 56 58 57.7 57.9 59.3 57.8 61 57.7 62.7 57.6 64.3 57.6 66 57.6 67.6 57.6 69.3 57.7 70.9 57.8 72.6 57.9 74.3Z" fill="#86684e"/><circle cx="60" cy="20" r="1.2" fill="#86684e"/><circle cx="60" cy="74" r="2.1" fill="#86684e"/><g transform="translate(59.5 56) rotate(-150)"><path d="M0 0C5.3 -6.3 14.9 -6.1 24 0C14.9 6.1 5.3 6.3 0 0Z" fill="#8fa984"/><path d="M1.5 0H18.7" stroke="#5e7a55" stroke-width="1" stroke-linecap="round" opacity=".5"/></g><g transform="translate(61 46) rotate(-32)"><path d="M0 0C5.3 -6.3 14.9 -6.1 24 0C14.9 6.1 5.3 6.3 0 0Z" fill="#7c9771"/><path d="M1.5 0H18.7" stroke="#5e7a55" stroke-width="1" stroke-linecap="round" opacity=".5"/></g><g transform="translate(61.5 34) rotate(-146)"><path d="M0 0C4.4 -5.2 12.4 -5 20 0C12.4 5 4.4 5.2 0 0Z" fill="#a7bd9a"/><path d="M1.5 0H15.6" stroke="#5e7a55" stroke-width="1" stroke-linecap="round" opacity=".5"/></g><g transform="translate(60.5 24) rotate(-58)"><path d="M0 0C4 -4.6 11.2 -4.4 18 0C11.2 4.4 4 4.6 0 0Z" fill="#8fa984"/><path d="M1.5 0H14" stroke="#5e7a55" stroke-width="1" stroke-linecap="round" opacity=".5"/></g></g></svg>
           <!-- sapling:end -->
           <h2 id="close-h">Ready to grow your tree?</h2>
-          <p><a class="button" href="https://app.book2tree.com/upload">Upload your book</a></p>
-          <p class="fine">You see the price before you pay.</p>
+          <p><a class="button" href="https://app.book2tree.com/upload">Turn your book into a tree</a></p>
+          <p class="fine"><strong class="in-sale">30% off through January 31. </strong>You see the price before you pay.</p>
         </div>
       </div>
     </section>
@@ -346,7 +374,7 @@
         tools like this for other organizations.</p>
       <p>Questions? Email Dallan Quass at <a href="mailto:dallan&#64;genefun.com">dallan&#64;genefun.com</a>.</p>
       <p class="legal"><a href="terms.html#terms">Terms</a> · <a href="terms.html#refunds">Refunds</a> · <a href="terms.html#privacy">Privacy</a></p>
-      <p class="copy">© 2026 GeneFun, Inc.</p>
+      <p class="copy">© 2027 GeneFun, Inc.</p>
     </div>
   </footer>
 
