@@ -12,6 +12,7 @@
   },
   {
     "folder": "hawley",
+    "try": true,
     "file": "The-Hawley-Record",
     "title": "The Hawley Record",
     "by": "Elias S. Hawley, 1890",
@@ -69,6 +70,7 @@
   },
   {
     "folder": "jepson",
+    "try": true,
     "file": "Descendants-of-John-Jepson",
     "title": "A History and Genealogy of the Descendants of John Jepson",
     "by": "Norton W. Jipson, 1917, with part of G. T. Ridlon’s Milliken family history, 1907",
@@ -80,6 +82,7 @@
   },
   {
     "folder": "dodge",
+    "try": true,
     "file": "Ancestry-of-Nathan-Dane-Dodge",
     "title": "Ancestry of Nathan Dane Dodge and of His Wife Sarah (Shepherd) Dodge",
     "by": "Mary A. (Dodge) Parsons, 1896",
