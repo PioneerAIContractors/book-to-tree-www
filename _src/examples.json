@@ -11,19 +11,8 @@
     "scans": [["volume 2", "genealogicaldic02savarich"], ["volume 3", "genealogicaldic03savarich"]]
   },
   {
-    "folder": "hawley",
-    "try": true,
-    "file": "The-Hawley-Record",
-    "title": "The Hawley Record",
-    "by": "Elias S. Hawley, 1890",
-    "page": 232,
-    "person": "@I39_@",
-    "picture_at": 0,
-    "alt": "A page of the book in two columns: Hawley families with their children listed by number.",
-    "scans": [["", "hawleyrecord00hawl"]]
-  },
-  {
     "folder": "paxton",
+    "try": true,
     "file": "The-Paxtons",
     "title": "The Paxtons: Their Origin in Scotland and Their Migrations",
     "by": "W. M. Paxton, 1903",
@@ -35,6 +24,7 @@
   },
   {
     "folder": "daniel",
+    "try": true,
     "file": "Daniel-Families-of-the-Southern-States",
     "title": "Daniel Families of the Southern States",
     "by": "Charles Brunk Heinemann, 1949",
@@ -47,6 +37,7 @@
   },
   {
     "folder": "keller",
+    "try": true,
     "file": "The-Kellers-of-Hamilton-Township",
     "title": "The Kellers of Hamilton Township",
     "by": "David Henry Keller, 1922",
@@ -58,6 +49,7 @@
   },
   {
     "folder": "weldin",
+    "try": true,
     "file": "The-Weldin-Family-in-America",
     "title": "History and Genealogy of the Weldin Family in America",
     "by": "Lewis Cass Weldin, 1939",
@@ -94,6 +86,7 @@
   },
   {
     "folder": "hogg",
+    "try": true,
     "file": "Descendants-of-Samuel-Hogg",
     "title": "The Descendants of Samuel Hogg of Wilmington, Delaware",
     "by": "Mildred Hoge Richards, 1959",
@@ -103,5 +96,17 @@
     "living_left_out": true,
     "alt": "A typed page of the book: Rachel Olivia Hogg, Horatio Waters and their six children.",
     "scans": [["", "descendantsofsam00rich"]]
+  },
+  {
+    "folder": "hawley",
+    "try": true,
+    "file": "The-Hawley-Record",
+    "title": "The Hawley Record",
+    "by": "Elias S. Hawley, 1890",
+    "page": 232,
+    "person": "@I39_@",
+    "picture_at": 0,
+    "alt": "A page of the book in two columns: Hawley families with their children listed by number.",
+    "scans": [["", "hawleyrecord00hawl"]]
   }
 ]
