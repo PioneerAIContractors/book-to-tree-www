@@ -239,8 +239,8 @@ a:hover { color: var(--terra-dark); }
 .ex-page { margin: 0; padding: 16px 16px 12px; }
 .ex-page img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); }
 .ex-page figcaption { text-align: center; color: var(--soft); font-size: 0.95rem; margin-top: 10px; }
-.ex-card, .ex-dl { padding: 24px 24px 26px; min-width: 0; }
-.ex-card h4, .ex-dl h4 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.15; margin: 0 0 14px; }
+.ex-card, .ex-dl, .ex-try { padding: 24px 24px 26px; min-width: 0; }
+.ex-card h4, .ex-dl h4, .ex-try h4 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.15; margin: 0 0 14px; }
 
 .ex-more { margin-top: 72px; }
 .ex-more > p { text-align: center; color: var(--soft); margin: 0 0 24px; }
@@ -393,6 +393,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .example-grid { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
   .ex-left, .ex-out { display: contents; }
   .ex-page { order: 1; max-width: 520px; width: 100%; margin: 0 auto; }
+  .ex-try { order: 1; }
   .ex-sheet { order: 2; }
   .ex-ged { order: 3; }
   .ex-dl { order: 4; }

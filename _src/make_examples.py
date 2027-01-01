@@ -16,6 +16,7 @@ Its entry in examples.json says which folder and file name, the title, who wrote
     picture_at       which part of the page picture a phone shows, from 0 (its top) to 100 (its foot)
     alt              what the page picture shows, for people who can't see it
     scans            the Internet Archive items the scans come from, each with a name for its link
+    try              true when the app has the book to try (app.book2tree.com/examples/<folder>)
     living_left_out  true when people who may still be living were left out of the spreadsheets and the tree
 """
 import csv
@@ -128,8 +129,16 @@ def example(book, ged):
            f' style="--at: {book["picture_at"]}%"',
            f'           alt="{escape(book["alt"])}">',
            f"      <figcaption>Page {page} of the scanned PDF</figcaption>",
-           "    </figure>",
-           '    <div class="card ex-dl">',
+           "    </figure>"]
+    if book.get("try"):
+        out += ['    <div class="card ex-try">',
+                "      <h4>Try this book</h4>",
+                "      <p>Use it as if it were yours: look people up, read the pages, fix a name or a date. It is a "
+                "demonstration, so nothing you change is saved.</p>",
+                f'      <p><a class="button" href="https://app.book2tree.com/examples/{book["folder"]}">'
+                "Open it in the workbench</a></p>",
+                "    </div>"]
+    out += ['    <div class="card ex-dl">',
            "      <h4>Download this book</h4>",
            '      <ul class="downloads">']
     for name, kind, end in DOWNLOADS:

@@ -33,6 +33,9 @@ are something else: trees to look around online.) The first book is open. The ot
 where it is. `_src/examples.json` is the list, `examples/<folder>/` holds a book's files, and `_src/make_examples.py`
 writes the books into `index.html`, between its `examples:start` and `examples:end` markers.
 
+- **"Try this book"** shows on a book with `"try": true`: its link is the workbench on that book,
+  https://app.book2tree.com/examples/<folder>, where nothing a visitor changes is saved. Set it only once the app has the
+  book (the app's README, "The examples").
 - **To add or change a book:** put its page picture and its five files in `examples/<folder>/`, edit
   `_src/examples.json`, and run `python3 _src/make_examples.py`. The top of the script says what each field means.
   Never edit the books in `index.html` by hand: the next run writes over them.
